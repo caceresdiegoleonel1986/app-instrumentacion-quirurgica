@@ -2,7 +2,7 @@
 
 App para practicar instrumentación quirúrgica, siguiendo los temas de la Tecnicatura de la UBA. Funciona en el celular y en la computadora, y sin internet después de abrirla una vez.
 
-> **Primera versión.** El contenido no está revisado por un docente. Lo que se cotejó con un libro muestra la fuente y la página ([docs/fuentes.md](docs/fuentes.md)). Ver [PENDIENTES.md](PENDIENTES.md). No es una app oficial de la UBA.
+> **Primera versión.** El contenido no está revisado por un docente. Lo que se cotejó muestra la fuente ([docs/fuentes.md](docs/fuentes.md)). Ver [PENDIENTES.md](PENDIENTES.md). No es una app oficial de la UBA.
 
 ## Qué hace
 
@@ -35,6 +35,6 @@ tests/             pruebas del contenido y recorrido en el navegador
 docs/fuentes.md    de dónde salió cada cosa
 ```
 
-Probar: `node tests/calculos.mjs`, y con `node tests/servidor.mjs` abierto, `node tests/recorrido.mjs` (con una palabra al final corre solo esa parte). Al cambiar algo de `public/`, subir el número de `mesa-3` en `sw.js` para que llegue a quienes ya la instalaron.
+Probar: `node tests/calculos.mjs`, y con `node tests/servidor.mjs` abierto, `node tests/recorrido.mjs` (con una palabra al final corre solo esa parte). Al cambiar algo de `public/`, subir el número de `mesa-4` en `sw.js` para que llegue a quienes ya la instalaron.
 
 Publicar: Cloudflare Pages, carpeta `public`, sin comando de compilación. No usa base de datos: el progreso queda en cada navegador.

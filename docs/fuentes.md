@@ -15,6 +15,16 @@
 
 - Fuller, J. K., *Instrumentación quirúrgica: principios y práctica*, 2012. Consulta por temas, no lectura completa, en una copia escaneada que aportó Diego. Se usó solo para comprobar datos: no se copiaron textos ni figuras. Se cita la página impresa. Respalda las clases, las láminas, las posiciones, las fichas de las cirugías y las preguntas, instrumentos e imprevistos que lo citan. Para las cirugías de especialidades se leyeron las técnicas de cadera, tobillo, túnel carpiano, riñón, próstata, várices, carótida, pulmón, bypass coronario, amígdalas, traqueostomía, catarata y mama; para microbiología y fisiología, partes de los capítulos de microbiología, anestesia, herida quirúrgica y las introducciones de cada especialidad. Difiere de Guerreiro en el lavado: la app muestra las dos versiones.
 
+**De la web (26/12/2026).** Se leyó solo la parte que se cita. Los enlaces están en la app, en Programa. Número de página: el del PDF, salvo que diga otra cosa.
+
+- Ministerio de Salud (Argentina): Resolución 28/2012 (lista de cirugía segura: profilaxis, identidad, recuento, rótulo de muestras y orden de las fases), recomendaciones de residuos de 2021 (descartador; se escribieron para la pandemia) y guía de señalética de residuos (bolsa roja). No se encontró el anexo de la Resolución 134/2016, que es la norma general de residuos.
+- ISID, guía para el control de infecciones: capítulos de quirófano (presión positiva, ropa por zona) y de aislamiento (higiene de manos, precauciones estándar).
+- Gobierno Vasco, recomendaciones sobre VIH y hepatitis en el trabajo sanitario: primeros pasos ante un pinchazo. Es de 2001 o anterior. Las resoluciones argentinas 19/1998 y 18/2000 no dicen cómo lavar la herida; la de 1998 sí pide empezar la profilaxis rápido.
+- OIEA (rayos X), Ríos-Blanquet 2010 (dióxido de carbono), Jiménez Tobón 2012 (biopsia por congelación: habla de tejido fresco y de que la biopsia común va en formol; no da una regla de envío) e IntraMed (contraabertura).
+- Manual MSD (prevención, farmacocinética, shock, adrenalina con lidocaína) y diccionario médico de la Clínica Universidad de Navarra (biopsia, sonda, craneoplastia, clip, neurorrafia). Que la adrenalina se evita en dedos, nariz, orejas y pene sale de la ficha técnica de la AEMPS (España) de lidocaína con adrenalina Aguettant.
+
+**Se buscó y no se encontró fuente que lo diga con claridad:** las preguntas y los instrumentos que figuran en `PENDIENTES.md`. Quedan marcados como "sin cotejar".
+
 **Revisados y no usados:** un trabajo de "instrumental por especialidad" y *Abordajes neuroquirúrgicos* (Campero, Ajler y Emmerich, 2013) son copias de libros en venta.
 
 **No leídos:** Brotto y Delor, Martinez y el resto de los libros, ni los apuntes de cátedra de la UBA. Fuera de Fuller, no se usaron copias escaneadas de libros en venta.
