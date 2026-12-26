@@ -4,7 +4,7 @@
 
 ## Antes de que la usen estudiantes
 
-- [ ] 👤 Un docente o instrumentador matriculado revisa `datos.js`, `especialidades.js`, `clases.js`, `casos.js` y `anatomia.js` (en `public/`): respuestas, cirugías, clases, láminas, imprevistos, secuencias y suturas. Es lo más importante: ahora hay el doble de contenido.
+- [ ] 👤 Un docente o instrumentador matriculado revisa `datos.js`, `especialidades.js`, `clases.js`, `casos.js`, `jornada.js` y `anatomia.js` (en `public/`): respuestas, cirugías, clases, láminas, imprevistos, secuencias y suturas. Es lo más importante: ahora hay el doble de contenido.
 - [ ] 👤 Mostrarle a un instrumentador del lugar de práctica las señas del cirujano, el orden de la mesa por sectores y los imprevistos: cambian según el equipo. Las señas ya tienen fuente (Saldaña).
 - [ ] 👤 Probar el pedido con voz en varios teléfonos. La voz la pone cada navegador y se probó solo con una simulada.
 - [ ] 👤 Conseguir los apuntes de cátedra (son la bibliografía obligatoria) y los libros, y cotejar el resto del contenido. Lo cotejado hasta ahora está en `docs/fuentes.md`.
@@ -17,6 +17,7 @@
 
 ## Mejoras posibles
 
+- [ ] Cirugía completa: hoy está solo la apendicectomía. Sumar otras es escribir su caso en `public/jornada.js`; la app ya las muestra sola.
 - [ ] Más cirugías de Procedimientos Quirúrgicos I y II (hay 32). Faltan, entre otras, más de plástica y pediátrica (hay una de cada una), colon, ginecología por vía baja y trasplantes (de donación y trasplante hay una clase y preguntas, no una cirugía paso a paso).
 - [ ] Parasitología: hay una clase y cuatro preguntas. Faltan cisticercosis, miasis y tunguiasis. Más láminas: hombro, nariz y oído.
 - [ ] Usuarios con Supabase: progreso en varios dispositivos sin pasar un archivo, y panel para docentes.

@@ -49,6 +49,8 @@
 
 **Instrumental de traumatología:** la lista de nombres sale de unas fichas con la marca "Enfermeros Quirófano Alcázar", que solo traen foto y nombre. No se copiaron las fotos: los dibujos son propios. La función de cinco de los once que se sumaron está en Fuller; los otros seis quedan "sin cotejar". No se sumaron los que no se pudieron describir con seguridad: Morris, Mathieu, Russell Taylor, Casper, Denton, Semb, Williger, coronita, palpador, extractor de cabezas, separador de tendones, separador vertebral y pinza de menisco.
 
+**Cirugía completa (`jornada.js`):** la paciente, el relato y las respuestas equivocadas son inventados. Cada decisión con fuente la muestra al responder: la técnica sale de Fuller, p. 531, y el orden general de la jornada, de Fuller, p. 321 a 323 y 339. Las decisiones sin fuente dicen "todavía sin cotejar": probar la sala antes de abrir las cajas, qué hacer cuando sangra o no aspira, dos líquidos sin rótulo ya mezclados en la mesa y los instrumentos del cierre.
+
 **Redacción propia, sin cotejar:** las preguntas que no muestran fuente, el detalle paso a paso de las cirugías (Fuller se usó para lo general), los instrumentos y los imprevistos que dicen "sin cotejar", cómo reconocer cada uno, suturas y secuencias (salvo las etapas del acto quirúrgico y las que citan a Fuller). Tampoco tiene fuente la mayor parte de la escena de errores. Los sectores de la mesa son propios; Sánchez Leal respalda solo ordenarla según los tiempos.
 
 **Dibujos:** propios. **Letra:** Source Sans 3, licencia en `licencia-letra.txt`.

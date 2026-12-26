@@ -85,6 +85,6 @@ const Aguja = ([f, punta]) => { const a = Math.PI * f, q = 34, P = (z, k = q) =>
 /* ---------- señas: Saldaña, p. 77 y 78 ---------- */
 const SENAS = [['Mano hacia abajo, como si sostuviera un lápiz, con un golpe corto de muñeca', 'Bisturí'], ['Índice y mayor estirados, que se abren y se cierran', 'Tijera'], ['Mano abierta con la palma hacia arriba, esperando las anillas', 'Pinza hemostática'], ['Pulgar e índice que se juntan y se separan', 'Pinza de disección'], ['Mano cerrada que gira, como quien da un punto', 'Portaagujas con sutura'], ['Mano levantada y quieta, con la palma hacia vos', 'Ligadura'], ['Palma hacia abajo y dedos doblados, que tiran hacia atrás', 'Separador'], ['Pulgar que empuja, como quien aprieta un émbolo', 'Jeringa']];
 
-const X = { IMPREVISTOS, SECTORES, sector, ESCENA, Escena, POSICIONES, Posicion, USOS, COSER, Aguja, SENAS };
+const X = { IMPREVISTOS, SECTORES, sector, ESCENA, Escena, POSICIONES, Posicion, USOS, COSER, Aguja, SENAS, PINCEL: { r, c, t, p, cara, gorro, barbijo, PIEL, GUANTE, BATA, CAMPO, METAL } };
 if (typeof window === 'undefined' || !window.document) globalThis.Casos = X; else window.Casos = X;
 }

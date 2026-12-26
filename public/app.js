@@ -1,7 +1,7 @@
 'use strict';
 {
 const $ = (s) => document.querySelector(s), esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
-const D = window.Datos, C = window.Core, dib = window.Dibujo, An = window.Anatomia, Cl = window.Clases, Cs = window.Casos, L = An.LAMINAS, I = D.INSTRUMENTAL, IDS = Object.keys(I), el = (id) => (/^(Mango|Separador|Estilete|Histerómetro|Portaagujas|Periostótomo|Disector|Clamp|Abrebocas|Costótomo|Escariador|Escoplo|Calibrador|Espéculo|Gancho)/.test(I[id][0]) ? 'el' : 'la'), NEURO = 15, nom = (id) => (I[id] || D.MATERIAL[id])[0], plu = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+const D = window.Datos, C = window.Core, dib = window.Dibujo, An = window.Anatomia, Cl = window.Clases, Cs = window.Casos, Jo = window.Jornada, L = An.LAMINAS, I = D.INSTRUMENTAL, IDS = Object.keys(I), el = (id) => (/^(Mango|Separador|Estilete|Histerómetro|Portaagujas|Periostótomo|Disector|Clamp|Abrebocas|Costótomo|Escariador|Escoplo|Calibrador|Espéculo|Gancho)/.test(I[id][0]) ? 'el' : 'la'), NEURO = 15, nom = (id) => (I[id] || D.MATERIAL[id])[0], plu = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 
 /* ---------- progreso: solo en este navegador ---------- */
 const SIM = { pide: 'que', voz: false, oido: false, reloj: false, imp: true }; // cómo pide el cirujano
@@ -50,11 +50,12 @@ function inicio() {
 
 /* ---------- practicar ---------- */
 const bCir = (c) => fila('ficha', c.id, c.n, `${c.p.length} pasos, ${pide(c).length} elementos en la mesa`, P.j['p-' + c.id] ? mejor('p-' + c.id) : 'Sin hacer');
+const bJor = (k) => fila('jornada', k, Jo.JORNADAS[k].n, `${Jo.JORNADAS[k].pasos.filter((p) => !p.si).length} decisiones en ${Jo.JORNADAS[k].etapas.length} etapas, y las que provoques`, P.jor?.[k] ? 'A medias' : mejor('d-' + k));
 const bOrden = (s) => fila('orden', s[0], s[1], `${s[4].length} pasos`, mejor('s-' + s[0]));
 const chips = (a, l, v) => `<div class="chips">${l.map(([k, n]) => `<button class="chip" data-a="${a}" data-v="${k}" aria-pressed="${v === k}">${n}</button>`).join('')}</div>`;
 function practicar() {
   const cs = E ? D.ESPECIALIDADES[E].map(cir) : D.CIRUGIAS;
-  return `<div class="w"><h1>Practicar</h1><div class="dos">
+  return `<div class="w"><h1>Practicar</h1><section><h2>Cirugía completa</h2><p class="suave">Desde que preparás la sala hasta que el paciente se va. Lo que decidís al principio puede volver más tarde.</p><div class="lista">${Object.keys(Jo.JORNADAS).map(bJor).join('')}</div></section><div class="dos">
     <section><h2>Cirugías paso a paso</h2><p class="suave">Leé la ficha, armá la mesa y pasá el instrumental mientras el cirujano avanza. Hay ${D.CIRUGIAS.length}.</p>${chips('esp', [...Object.keys(D.ESPECIALIDADES).map((k) => [k, k]), ['', 'Todas']], E)}<div class="lista">${cs.map(bCir).join('')}</div></section>
     <div class="pila"><section><h2>En el quirófano</h2><div class="lista">${fila('imprevistos', '', 'Imprevistos', 'Se rompe un guante, falta una gasa, hay fuego: qué hacés', mejor('imprevistos'))}${fila('error', '', 'Encontrá el error', 'Un quirófano con cuatro fallas, distintas cada vez', mejor('errores'))}${fila('recuento', '', 'Recuento antes de cerrar', '¿Está todo o falta algo?', mejor('recuento'))}${fila('posis', '', 'Posiciones del paciente', 'Reconocerlas y saber cuándo se usan', mejor('posiciones'))}</div></section>
     <section><h2>Instrumental</h2><div class="lista">${fila('nombres10', '', '¿Cómo se llama?', 'Ves el dibujo y elegís el nombre', mejor('nombres'))}${fila('duelos', '', 'Los que se confunden', 'Dos nombres parecidos, un solo dibujo', mejor('duelos'))}${fila('funciones', '', '¿Para qué sirve?', '10 instrumentos, por función', mejor('funciones'))}${fila('coser', '', 'Agujas e hilos', 'Elegir según el tejido', mejor('coser'))}${fila('senas', '', 'Señas del cirujano', 'Entender el pedido sin palabras', mejor('senas'))}</div></section>
@@ -66,7 +67,7 @@ function practicar() {
 /* ---------- ficha de una cirugía ---------- */
 function vFicha() {
   const c = J.c, f = Cl.FICHAS[c.id], l = L[f.lam];
-  return `<div class="w"><div class="fila"><h1>${c.n}</h1>${volver}</div><p>${f.q}</p>
+  return `<div class="w"><div class="fila"><h1>${c.n}</h1>${volver}</div><p>${f.q}</p>${Jo.JORNADAS[c.id] ? `<div class="lista">${fila('jornada', c.id, 'Cirugía completa', 'De la sala vacía a que el paciente se va, con todas las decisiones', P.jor?.[c.id] ? 'A medias' : mejor('d-' + c.id))}</div>` : ''}
     <div class="acc"><button class="btn" data-a="mesa" data-v="${c.id}">1. Elegir qué va</button><button class="btn" data-a="ordena" data-v="${c.id}">2. Ordenar la mesa</button><button class="btn" data-a="pasaje" data-v="${c.id}">3. Pasar el instrumental</button></div>
     <p class="suave">Elegir: ${min(mejor('m-' + c.id))}. Ordenar: ${min(mejor('o-' + c.id))}. Pasaje: ${min(mejor('p-' + c.id))}.</p>${opciones()}
     <div class="dos"><section><h2>Antes de empezar</h2><dl class="datos"><dt>Posición</dt><dd>${f.pos}</dd><dt>Incisión</dt><dd>${f.inc}</dd></dl><h3>Lo que conviene tener previsto</h3><ul class="libros">${f.ant.map((x) => `<li>${x}</li>`).join('')}</ul>
@@ -278,10 +279,33 @@ function programa() {
     <h2>Tu progreso</h2><p>Se guarda solo en este navegador. Si borrás sus datos, se pierde. Guardá una copia para tenerla a mano o para pasarla a otro teléfono: al traerla se suma a lo que ya hiciste.</p><div class="acc"><button class="btn" data-a="copia">Guardar una copia</button><label class="btn alt archivo">Traer una copia<input type="file" data-c="trae" accept=".json,application/json"></label></div><div class="acc"><button class="btn alt" data-a="borrar">${borrar ? 'Tocá otra vez para borrar todo' : 'Borrar mi progreso'}</button></div></div>`;
 }
 
+/* ---------- cirugía completa ---------- */
+const causa = (j, p) => Jo.camino(j, J.r).l.find((x) => x.op[J.r[x.id]]?.[2] === p.si);
+function vJornada() {
+  const j = Jo.JORNADAS[J.id], n = j.pasos.length;
+  if (J.fin) return vLinea(j);
+  if (!J.p) { const va = P.jor?.[J.id]; return `<section class="campo"><div class="w"><div class="fila"><h1>${j.n} completa</h1>${volver}</div>${Jo.Sala(0)}<p>${j.caso}</p><dl class="datos">${j.datos.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><p>Sos quien instrumenta. Vas a tomar todas las decisiones, desde la sala vacía hasta que ${j.quien} se va. Algunas vuelven más tarde.</p>
+    <div class="acc">${va ? '<button class="btn" data-a="empieza" data-v="sigue">Seguir donde quedaste</button><button class="btn alt" data-a="empieza" data-v="">Empezar de nuevo</button>' : '<button class="btn" data-a="empieza" data-v="">Empezar</button>'}</div></div></section>` }
+  const p = j.pasos.find((x) => x.id === J.p), r = J.r[p.id], ya = r !== undefined, o = p.op[r], de = p.si && causa(j, p), cl = (i) => (ya && i === r ? (i ? 'no' : 'si') : '');
+  return `<section class="campo"><div class="w">${cabe(j.n, j.pasos.indexOf(p), n)}${Jo.Sala(p.e)}<div><p>Etapa ${p.e + 1} de ${j.etapas.length}: ${min(j.etapas[p.e])}</p><h2 style="font-size:26px">${p.t}</h2>${de ? `<p class="viene">Viene de antes. En «${de.t}» elegiste: ${esc(min(textoOp(de, J.r[de.id])))}.</p>` : ''}<p>${p.q}${/\?$/.test(p.q) ? '' : p.dib ? ' ¿Qué entregás?' : ' ¿Qué hacés?'}</p></div>
+    ${p.dib ? `<div class="bandeja cuatro">${J.b.map((i, k) => `<button class="pieza ${cl(i)}" data-a="decide" data-v="${i}" ${ya ? 'disabled' : ''} aria-label="${P.nombres || ya ? esc(nom(p.op[i][0])) : 'Elemento ' + (k + 1)}">${dib(p.op[i][0])}${P.nombres || ya ? `<span>${esc(nom(p.op[i][0]))}</span>` : ''}</button>`).join('')}</div>` : `<div class="ops">${J.b.map((i, k) => `<button class="op ${cl(i)}" data-a="decide" data-v="${i}" ${ya ? 'disabled' : ''}><kbd aria-hidden="true">${k + 1}</kbd>${p.op[i][0]}</button>`).join('')}</div>`}
+    <div role="status">${ya ? `<div class="nota"><p><b class="${r ? 'mal' : 'bien'}">${r ? 'No era lo mejor.' : 'Bien.'}</b> ${o[1]}</p><p class="suave">${p.fu ? 'Fuente: ' + p.fu : 'Todavía sin cotejar con una fuente.'}</p></div>` : ''}</div>
+    ${ya ? `<div class="acc"><button class="btn" data-a="siguej">${Jo.camino(j, J.r).sig ? 'Seguir' : 'Ver todas tus decisiones'}</button></div>` : ''}</div></section>`;
+}
+const textoOp = (p, i) => (p.dib ? nom(p.op[i][0]) : p.op[i][0]);
+/* El final: cada decisión en orden, lo que causó y lo que convenía. */
+function vLinea(j) {
+  const l = Jo.camino(j, J.r).l, mal = l.filter((p) => J.r[p.id]), vino = l.filter((p) => p.si).length;
+  return `<div class="w"><h1>${j.n}: tus decisiones</h1><p><b class="puntaje">${J.nota} %</b> ${mal.length ? `Tomaste ${l.length} decisiones y ${mal.length === 1 ? 'una no fue la mejor' : mal.length + ' no fueron las mejores'}.${vino ? ` ${vino === 1 ? 'Un problema apareció' : vino + ' problemas aparecieron'} por algo que habías decidido antes.` : ''}` : `Tomaste ${l.length} decisiones y todas fueron las mejores. ${j.quien} salió sin sobresaltos.`}</p>${J.re ? '<p class="suave">Volviste a decidir en el medio, así que esta vez no cambia tu nota guardada.</p>' : ''}
+    ${j.etapas.map((e, n) => { const ps = l.filter((p) => p.e === n); return ps.length ? `<section><h2>${n + 1}. ${e}</h2><ol class="linea">${ps.map((p) => { const r = J.r[p.id], o = p.op[r], de = p.si && causa(j, p), ev = Jo.evita(p);
+      return `<li class="${r ? 'peor' : ''}"><b>${p.t}</b>${de ? `<span class="suave">Apareció por lo que decidiste en «${de.t}».</span>` : ''}<span>${r ? '<b class="mal">Elegiste:</b>' : '<b class="bien">Bien:</b>'} ${esc(textoOp(p, r))}. ${o[1]}</span>${r ? `${o[2] ? `<span><b>Provocó:</b> ${Jo.EFECTOS[o[2]]}.</span>` : ''}<span><b>Convenía:</b> ${esc(textoOp(p, 0))}. ${p.op[0][1]}</span><button class="btn alt" data-a="revive" data-v="${p.id}">Volver a decidir desde acá</button>` : ev.length ? `<span class="suave">Evitaste: ${ev.map((x) => Jo.EFECTOS[x]).join(', o ')}.</span>` : ''}</li>` }).join('')}</ol></section>` : '' }).join('')}
+    <div class="acc"><button class="btn" data-a="jornada" data-v="${J.id}">Hacerla de nuevo</button>${volver}</div><p class="suave">Es una técnica simplificada para practicar: cada equipo tiene su orden y sus preferencias.</p></div>`;
+}
+
 /* ---------- navegación ---------- */
 const TABS = [['inicio', 'Inicio', 'M4 11l8-7 8 7v9h-6v-6h-4v6H4z'], ['aprender', 'Aprender', 'M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14'], ['practicar', 'Practicar', 'M4 20L15 9M13 7l4 4 3-3-4-4zM4 20h7'], ['anatomia', 'Anatomía', 'M12 3a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M5 11h14M12 11v5M9 21l3-6 3 6'], ['instrumental', 'Instrumental', 'M6 20l10-13M18 20L8 7M4 20a2 2 0 1 0 4 0 2 2 0 0 0-4 0M16 20a2 2 0 1 0 4 0 2 2 0 0 0-4 0M16 7l1-4M8 7L7 3']];
 const SUB = { preguntas: 'practicar', glosario: 'aprender', programa: 'aprender', posiciones: 'aprender', plan: 'inicio' }, PAG = { inicio, aprender, practicar, anatomia, instrumental, preguntas, glosario, programa, posiciones, plan };
-const VISTA = { pasaje: vPasaje, sectores: vSectores, error: vError, mesa: vMesa, recuento: vRecuento, orden: vOrden, preg: vPreg, ficha: vFicha, clase: vClase, lam: vLam, inst: vInst };
+const VISTA = { pasaje: vPasaje, sectores: vSectores, error: vError, mesa: vMesa, recuento: vRecuento, orden: vOrden, preg: vPreg, jornada: vJornada, ficha: vFicha, clase: vClase, lam: vLam, inst: vInst };
 /* Todo lo que se abre va por acá: así el botón Atrás del teléfono cierra el ejercicio y no la app. */
 const entrada = () => { try { history.pushState({ j: 1 }, '') } catch { /* sin historial: igual anda Volver */ } };
 const abre = (n) => { calla(); const caja = J && ['ficha', 'inst', 'lam'].includes(J.t0) && J.t0 !== n.t0; n.padre = J ? (caja ? J : J.padre) : null; if (!J) { n.y = scrollY; entrada() } else n.y = J.y; J = n; pinta(true) };
@@ -313,6 +337,11 @@ const A = {
   paso(v) { if (vale().includes(v)) { J.bien = v; if (J.o.reloj) J.t += segs() - J.queda; if (J.err.length || J.tarde) J.mal.push(J.i) } else J.err.push(v); pinta(); if (J.bien) foco('[data-a=sigue]'); else $('.mal')?.scrollIntoView({ block: 'center' }) },
   sigue() { J.i++; J.err = []; J.bien = null; J.texto = J.tarde = false; J.queda = undefined; const c = J.c, n = c.p.length; J.imp = J.imps.find((x) => x.en === J.i) || null;
     if (J.i === n) { const t = n + J.imps.length; termino('p-' + c.id, J.nota = C.pct(t - J.mal.length - J.imps.filter((x) => x.r).length, t)) } pinta(true); pideYa() },
+  jornada(v) { abre({ t0: 'jornada', id: v, r: {}, p: null, b: [], fin: false, re: false, nota: 0 }) },
+  empieza(v) { J.r = v ? Jo.sana(Jo.JORNADAS[J.id], P.jor?.[J.id]) : {}; A.siguej() },
+  decide(v) { const { id } = J; J.r[J.p] = +v; if (!J.re) { P.jor = { ...P.jor, [id]: J.r }; guardar() } pinta(); foco('[data-a=siguej]') },
+  siguej() { const j = Jo.JORNADAS[J.id], s = Jo.camino(j, J.r).sig; if (s) { J.p = s.id; J.b = C.baraja(s.op.map((_, i) => i)) } else { J.fin = true; J.nota = Jo.nota(j, J.r); if (!J.re) { const { [J.id]: _, ...x } = P.jor || {}; P.jor = x; termino('d-' + J.id, J.nota) } } pinta(true) },
+  revive(v) { J.r = Jo.hasta(Jo.JORNADAS[J.id], J.r, v); J.re = true; J.fin = false; A.siguej() },
   salva(v) { J.imp.r = +v; pinta(); foco('[data-a=retoma]') }, retoma() { J.imp = null; pinta(true); pideYa() }, repite() { di(pedido()) }, texto() { J.texto = true; pinta() },
   ordena(v) { const c = cir(v), b = C.baraja(pide(c)); abre({ t0: 'sectores', c, b, pos: {}, sel: b[0], r: null }) },
   ubica(v) { J.pos[J.sel] = v; J.sel = J.b.find((x) => !J.pos[x]) || null; pinta(); if (!J.sel) foco('[data-a=controla]') }, saca(v) { delete J.pos[v]; J.sel = v; pinta(); scrollTo(0, 0) },

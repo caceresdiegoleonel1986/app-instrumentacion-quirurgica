@@ -59,6 +59,9 @@ a.fila-a{color:inherit;text-decoration:none}a.fila-a:hover{background:var(--pane
 .op{display:flex;gap:12px;align-items:center}.op kbd{display:none;font:inherit;font-size:14px;color:var(--suave);border:1.5px solid var(--linea);border-radius:6px;min-width:26px;text-align:center}.op.si kbd,.op[aria-pressed=true] kbd{color:inherit;border-color:currentColor}@media(hover:hover) and (min-width:900px){.op kbd{display:inline-block}}.op[aria-pressed=true]{background:var(--accion);border-color:var(--accion);color:var(--sobre)}
 @media(max-width:420px){nav a{font-size:12.5px}.tarjeta p{font-size:18px}.tarjeta h2{font-size:25px}}
 @media(max-width:375px){nav a{font-size:11.5px}}
+/* cirugía completa */
+.campo .op:not(.si) kbd{color:#dff0ee}.sala{width:100%;max-width:640px;border-radius:12px}.sala~div h2{margin:2px 0 8px}.campo .datos dt{color:#a9d8d4}.campo .datos{font-size:18px}.viene{border-left:4px solid #ffd27a;padding-left:12px;margin:8px 0}
+.linea{list-style:none;padding:0;margin:12px 0 0 8px;border-left:3px solid var(--linea)}.linea li{position:relative;display:grid;gap:5px;justify-items:start;padding:0 0 22px 22px}.linea li::before{content:"";position:absolute;left:-10px;top:3px;width:17px;height:17px;border-radius:50%;background:var(--ok)}.linea li.peor::before{background:var(--rojo);border-radius:4px}.linea li>b{font-size:18px}
 /* simulador */
 .opc{gap:12px}.opc h2{font-size:19px}.reloj{height:12px;border-radius:6px;background:#ffffff33;overflow:hidden}.reloj i{display:block;height:100%;background:#ffd27a;transition:width .25s linear}#tarde:empty{display:none}#tarde{color:#ffd27a;font-weight:600}
 .campo .op{background:#ffffff14;border-color:#ffffff3d}.campo .op:hover:not(:disabled){border-color:#fff}.campo .op.si{background:#fff;color:#0f6b4a;border-color:#fff}.campo .nota .suave{color:#dff0ee}
