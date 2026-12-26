@@ -31,6 +31,8 @@
 
 - **Tanda de Fuller (26/12/2026).** Tumor cerebral (p. 1036 a 1039), aneurisma (p. 1040 a 1043), hipófisis (p. 1049 y 1050), labio leporino (p. 971 y 979 a 981), injerto de piel (p. 754 y 755), rodilla (p. 842, 843 y 846 a 848); clases de anestesia (p. 240, 241 y 247 a 250), suturas mecánicas (p. 361, 362 y 510) y pacientes especiales (p. 18 a 21, 971, 978 y 979). Son agregado propio: los campos con Backhaus; en rodilla, los separadores de Hohmann, el uso del calibrador y avisar al colocar el cemento; en aneurisma, contar los clips; en injerto, que se tira por error y que el mallado deja salir el líquido; en labio, la bipolar; en las grapadoras, decir el tamaño en voz alta; y cómo reconocer cada instrumento. Fuller es de 2012: anestesia y pediatría conviene cotejarlas con algo más nuevo. No se pusieron dosis.
 
+- **Fuller, 8.ª edición (2023).** Se consultaron unas veinte páginas sueltas en Scribd, sin descargar el libro. Es una copia subida por un usuario: conviene volver a cotejar con un ejemplar de la biblioteca. De ahí salen el alcohol en las manos (p. 139), cuándo contar (p. 381 a 383), el incendio (p. 88), el exceso de calor en bebés (p. 937), los dos aplicadores (p. 986) y la clase de robótica (p. 457, 458, 466 y 469 a 472). En lo que se comparó no contradice a la de 2012. La p. 157 pide estar "lo más lejos posible" del campo, sin dar los 30 cm. Son agregado propio: repetir el pedido en voz alta y avisar el cambio en robótica, y la razón de tener dos aplicadores.
+
 **De la web (26/12/2026).** Se leyó solo la parte que se cita. Los enlaces están en la app, en Programa. Número de página: el del PDF, salvo que diga otra cosa.
 
 - Ministerio de Salud (Argentina): Resolución 28/2012 (lista de cirugía segura: profilaxis, identidad, recuento, rótulo de muestras y orden de las fases), recomendaciones de residuos de 2021 (descartador; se escribieron para la pandemia) y guía de señalética de residuos (bolsa roja). No se encontró el anexo de la Resolución 134/2016, que es la norma general de residuos.
@@ -43,7 +45,7 @@
 
 **Revisados y no usados:** un trabajo de "instrumental por especialidad" y *Abordajes neuroquirúrgicos* (Campero, Ajler y Emmerich, 2013) son copias de libros en venta.
 
-**No leídos:** Brotto y Delor, Martinez y el resto de los libros, ni los apuntes de cátedra de la UBA. Fuera de Fuller, no se usaron copias escaneadas de libros en venta.
+**No leídos:** Brotto y Delor, Martinez y el resto de los libros, ni los apuntes de cátedra de la UBA. Fuera de Fuller (las dos ediciones), no se usaron copias escaneadas de libros en venta.
 
 **Instrumental de traumatología:** la lista de nombres sale de unas fichas con la marca "Enfermeros Quirófano Alcázar", que solo traen foto y nombre. No se copiaron las fotos: los dibujos son propios. La función de cinco de los once que se sumaron está en Fuller; los otros seis quedan "sin cotejar". No se sumaron los que no se pudieron describir con seguridad: Morris, Mathieu, Russell Taylor, Casper, Denton, Semb, Williger, coronita, palpador, extractor de cabezas, separador de tendones, separador vertebral y pinza de menisco.
 

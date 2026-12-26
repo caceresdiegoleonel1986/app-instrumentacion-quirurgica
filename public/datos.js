@@ -318,6 +318,7 @@ const PREGUNTAS = [
 /* Con qué se cotejó. Las páginas de Fuller, del manual de la OPS y del de suturas son las impresas; en los apuntes, las del PDF. */
 const FUENTES = {
   Fuller: 'Fuller, J. (2012) Instrumentación Quirúrgica: Principios y práctica. 5.ª edición. Panamericana. Páginas impresas.',
+  'Fuller 8.ª': 'Fuller, J. (2023) Instrumentación quirúrgica. 8.ª edición. Panamericana. Páginas impresas. Se consultaron solo algunas.',
   OPS: 'Acosta-Gnass, S.; Andrade Stempliuk, V. de (2008) Manual de esterilización para centros de salud. OPS.',
   'Manual de suturas': 'Manual sobre suturas, ligaduras, nudos y drenajes, para médicos residentes.',
   Guerreiro: 'Guerreiro, N. Fundamentos de Instrumentación Quirúrgica I, unidad 3: Técnica aséptica. Apunte de clase; no es de la UBA, hasta donde se sabe.',

@@ -46,9 +46,9 @@ const CLASES = [
     q: [['¿Cómo se entrega una pinza hemostática, en general?', 'Cerrada y con firmeza', ['Abierta', 'Apoyada en el campo', 'Con la punta hacia la mano'], 'Así se toma sin mirar y sin acomodarla.'],
       ['¿Qué conviene mejorar primero?', 'La coordinación', ['La velocidad', 'La fuerza', 'La cantidad de pinzas en la mesa'], 'La rapidez aparece después, sola.'],
       ['El bisturí se entrega…', 'En una bandeja o zona neutra', ['De mano a mano, rápido', 'Apoyado sobre el paciente', 'Dentro de una gasa'], 'Evita que dos manos estén a la vez cerca del filo.']] },
-  { id: 'recuento', n: 'El recuento', de: 'En la mesa', fu: 'Fuller, p. 328 a 330', t: [
+  { id: 'recuento', n: 'El recuento', de: 'En la mesa', fu: 'Fuller, p. 328 a 330; Fuller 8.ª, p. 381 a 383', t: [
     ['Para qué', 'Para que nada quede adentro del paciente. Un objeto olvidado puede causar infección, perforación, otra cirugía o la muerte.'],
-    ['Cuándo', 'Antes de empezar, antes de cerrar un órgano hueco, antes de cerrar una cavidad, antes de cerrar la piel, cuando cambia el personal y cada vez que haya una duda.'],
+    ['Cuándo', 'Antes de empezar, cada vez que se suma material, antes de cerrar un órgano hueco o una cavidad, al empezar a cerrar la herida, al cerrar la piel, cuando cambia el personal y si alguien lo pide.'],
     ['En qué orden', 'Campo, mesa de Mayo, mesa de instrumental y, al final, lo descartado. Siempre igual, por tipo de material y en voz alta.'],
     ['Trampas comunes', 'Un paquete de diez puede traer nueve: se cuenta gasa por gasa. Si viene mal, el paquete entero sale del quirófano, aparte. Las gasas no se cortan.'],
     ['Si no cierra', 'Se avisa al cirujano y se recuenta. Se busca en campos, piso, basura y suelas. Si no aparece, radiografía. Se informa aunque después aparezca.']],

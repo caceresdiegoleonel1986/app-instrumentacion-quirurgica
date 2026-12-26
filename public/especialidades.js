@@ -349,7 +349,7 @@ D.CIRUGIAS.push(
     ['Separación', 'Hay que sostener el cerebro con suavidad.', ['espatula'], 'Va montada en un brazo fijo. Cada tanto se afloja, para que le llegue sangre al tejido.'],
     ['Disección', 'Se abre la aracnoides.', ['microtijera'], 'Sale líquido cefalorraquídeo y el cerebro se relaja.'],
     ['Operación', 'La cánula de aspiración se tapó con un coágulo.', ['frazier'], 'Tené varias preparadas y cambiala al instante.'],
-    ['Operación', 'Se ve el cuello del aneurisma.', ['clipaneur'], 'No lo abras para probar: pierde fuerza. Solo lo abre el cirujano, justo antes de colocarlo. Tené otro temporario cargado por si se rompe.'],
+    ['Operación', 'Se ve el cuello del aneurisma.', ['clipaneur'], 'No lo abras para probar: pierde fuerza. Solo lo abre el cirujano, justo antes de colocarlo. Tené otro temporario cargado por si se rompe, y al menos dos aplicadores para cada tipo de clip.'],
     ['Operación', 'El clip está puesto. Hay que comprobar que no entra sangre.', ['aspaguja'], 'Se vacía el saco. Si no se vuelve a llenar, el clip cierra bien.'],
     ['Hemostasia', 'Sangra un vaso chico.', ['bipolar'], 'De punta fina, para microscopio.'],
     REC('Se va a cerrar la duramadre.', 'Contá también los clips: los abiertos, los colocados y los descartados.'),
@@ -441,8 +441,9 @@ N('mecanicas', 'Suturas mecánicas y clips', 'Suturas', 'Fuller, p. 361, 362 y 5
   [['¿Cómo se entrega una grapadora?', 'Cargada y con el seguro puesto', ['Sin cartucho', 'Con el seguro sacado', 'Ya disparada'], 'El seguro evita que se dispare al pasarla.'],
    ['Para unir dos puntas de intestino en redondo se usa…', 'Una grapadora circular', ['Una grapadora de piel', 'Un clip', 'Una pinza de campo'], 'Deja un anillo de grapas.'],
    ['Apretaste las anillas de la clipadora al entregarla. ¿Qué pasa?', 'El clip se suelta antes de tiempo', ['Nada', 'Se esteriliza de nuevo', 'El clip queda más fuerte'], 'Se toma por la bisagra y se entrega sin apretar.']]);
-N('especiales', 'Cada paciente es distinto', 'Quirófano', 'Fuller, p. 18 a 21, 971, 978 y 979', [
+N('especiales', 'Cada paciente es distinto', 'Quirófano', 'Fuller, p. 18 a 21, 971, 978 y 979; Fuller 8.ª, p. 937', [
   ['Bebés: el frío es peligroso', 'Tienen poca grasa y mucha superficie: pierden calor rápido y no pueden temblar para recuperarlo. Sala, mantas, gasas y soluciones, todo tibio desde antes.'],
+  ['Bebés: tampoco de más', 'También se pueden recalentar: por taparlos demasiado, por campos impermeables que guardan el calor o por usar mal el calentador. Se controla la temperatura, no se adivina.'],
   ['Chicos: poca sangre, poca dosis', 'Una pérdida que en un adulto es chica, en un bebé es grave. Las dosis van por peso y se verifican entre varios.'],
   ['Qué decirle a un chico', 'Entiende todo al pie de la letra. En lugar de "gas", "aire"; en lugar de "pinchar", "poner". Explicale lo que va a sentir, sin mentirle.'],
   ['Personas mayores', 'La piel es frágil y las articulaciones se mueven menos: se traslada entre varios y sin arrastrar. Hablale por su nombre, claro y de frente. Ser mayor no es estar confundido.'],
@@ -470,6 +471,33 @@ D.PREGUNTAS.push(...[
   [18, 'En el reemplazo total de rodilla se cambian superficies de…', 'Fémur, tibia y rótula', ['Fémur y peroné', 'Tibia y tobillo', 'Solo la rótula'], 'Si se cambia un solo lado, se llama unicompartimental.', '846'],
   [18, '¿Para qué sirve la guía de corte en la rodilla?', 'Para que la sierra corte en el lugar y el ángulo justos', ['Para sostener la piel', 'Para medir la presión', 'Para enfriar el hueso'], 'Se fija al hueso antes de cortar.', '846']
 ].map(([u, t, ok, mal, por, p]) => [u, t, ok, mal, por, 'Fuller, p. ' + p]));
+
+/* De la 8.ª edición de Fuller (2023) */
+N('robotica', 'Cirugía robótica', 'Equipos', 'Fuller 8.ª, p. 457, 458, 466 y 469 a 472', [
+  ['El robot no opera solo', 'Cada movimiento lo decide el cirujano desde una consola. El sistema lo achica y le quita el temblor: una mano que se mueve mucho mueve poco la punta.'],
+  ['Las partes', 'La consola, el carro con los brazos, la cámara y una torre con las fuentes de energía y la pantalla del equipo. La consola no es estéril: el cirujano se sienta ahí sin camisolín.'],
+  ['Se parece a la laparoscopía', 'Hay puertos, cámara, gas para hacer lugar e instrumental largo. Si ya entendés una laparoscopía, tenés la mitad del camino.'],
+  ['Antes de empezar', 'Hace falta tiempo: se prueban los componentes, se deja calentar la cámara y se visten los brazos con fundas estériles hechas para ese equipo. Mangueras y cables, sin nudos y donde nadie tropiece.'],
+  ['Acercar el carro', 'El circulante lo maneja y vos lo guiás, porque ves dónde está el campo. Anestesia tiene que seguir llegando a la vía aérea.'],
+  ['Con el robot acoplado, la mesa no se mueve', 'Los brazos están fijos a los puertos: mover la mesa puede lastimar al paciente. Solo se puede con una mesa integrada al sistema. Por eso la posición se revisa antes.'],
+  ['Durante la cirugía', 'Cambiás los instrumentos de los brazos junto con el ayudante y mirás que los brazos no choquen. El cirujano está lejos y no te ve: repetí el pedido en voz alta y avisá cuando el cambio está hecho.'],
+  ['Si hay que abrir', 'La causa más común es una hemorragia. El cirujano lo anuncia y cada uno ya sabe qué hace. La caja para abrir está preparada desde antes: recibís lo estéril, separás lo urgente y ayudás a retirar los instrumentos si te toca.']],
+  [['El robot está acoplado y piden inclinar la mesa común. ¿Qué hacés?', 'Aviso que primero hay que desacoplar', ['La inclino despacio', 'Muevo solo las piernas', 'Aflojo un brazo y la inclino'], 'Con los brazos fijos a los puertos, mover la mesa puede lesionar al paciente.'],
+   ['¿Quién mueve los instrumentos del robot?', 'El cirujano, desde la consola', ['El robot, solo', 'El circulante', 'El fabricante, a distancia'], 'Los sistemas quirúrgicos no son autónomos, aunque algunos tengan funciones automáticas.'],
+   ['¿Por qué se tiene lista una caja de cirugía abierta?', 'Porque puede haber que abrir de urgencia', ['Para usarla en la consola', 'Para practicar', 'Porque el robot no tiene pinzas'], 'Una hemorragia es más difícil de controlar por los puertos.']]);
+D.SECUENCIAS.push(
+  ['alcohol', 'Antisepsia de manos con alcohol', 14, 'Es la otra forma de preparar las manos. Lo habitual es que el producto moje la piel de 2 a 3 minutos, pero manda la indicación del fabricante. Se seca solo: nada de toalla al final. Fuente: Fuller 8.ª, p. 139.', ['Sacarse anillos, reloj y pulseras', 'Colocarse el barbijo', 'Lavar con agua y jabón si están sucias', 'Limpiar debajo de las uñas, con agua corriente', 'Secar bien con toalla de papel', 'Frotar el antiséptico en manos y antebrazos', 'Dejar que se seque al aire', 'Ponerse camisolín y guantes']],
+  ['incendio', 'Incendio en el quirófano', 5, 'Para cuando el fuego pasa del campo a la sala. En inglés se recuerda con la palabra RACE. En la práctica, varias personas lo hacen casi al mismo tiempo; seguí el plan de tu institución. Fuente: Fuller 8.ª, p. 88.', ['Rescatar a quien está en peligro', 'Alertar y activar la alarma', 'Contener: cerrar puertas y válvulas de gases', 'Evacuar la zona']],
+  ['matafuego', 'Usar un matafuego', 5, 'Solo para un fuego chico y sin que el fuego quede entre vos y la salida. En quirófano se prefiere el de dióxido de carbono. Fuente: Fuller 8.ª, p. 88.', ['Sacar el anillo de seguridad', 'Apuntar a la base del fuego', 'Apretar el mango', 'Barrer de lado a lado']]);
+D.PREGUNTAS.push(...[
+  [14, 'Te preparaste las manos con un antiséptico a base de alcohol. ¿Cómo se secan?', 'Solas, al aire', ['Con toalla estéril', 'Con toalla de papel', 'Sacudiéndolas'], 'El producto necesita ese tiempo de contacto para actuar. Con guantes puestos antes de tiempo, no termina.', '139'],
+  [14, 'En mitad de la cirugía te pasan un paquete nuevo de gasas. ¿Qué hacés?', 'Lo cuento con el circulante y se anota', ['Lo sumo al final', 'Lo uso y aviso después', 'Confío en la etiqueta'], 'Todo lo que entra al campo se cuenta al entrar.', '381'],
+  [5, '¿Qué tenés que tener siempre en la mesa por si se prende fuego algo?', 'Solución salina o agua estéril', ['Alcohol', 'Gasas secas', 'Vaselina'], 'Permite apagarlo en el momento.', '88'],
+  [5, '¿Hacia dónde se apunta un matafuego?', 'A la base del fuego', ['A la punta de las llamas', 'Al humo', 'Al techo'], 'Y se barre de lado a lado.', '88'],
+  [11, '¿Se puede recalentar un bebé durante la cirugía?', 'Sí, si se lo tapa de más o se usa mal el calentador', ['No, solo se enfría', 'Solo si tiene fiebre antes', 'Solo si está despierto'], 'El frío es más común, pero las dos cosas pasan.', '937'],
+  [15, '¿Cuántos aplicadores conviene tener para cada tipo de clip de aneurisma?', 'Dos, por lo menos', ['Uno para todos', 'Ninguno: se ponen con la mano', 'Uno por cirujano'], 'Si uno falla o está ocupado, el otro ya está listo.', '986'],
+  [6, 'En cirugía robótica, la consola del cirujano es…', 'No estéril', ['Estéril', 'Estéril solo en los pedales', 'Parte de la mesa de Mayo'], 'El cirujano opera desde ahí, lejos del campo.', '458']
+].map(([u, t, ok, mal, por, p]) => [u, t, ok, mal, por, 'Fuller 8.ª, p. ' + p]));
 
 /* Para agrupar las cirugías en Practicar */
 D.ESPECIALIDADES = { General: ['apendice', 'hernia', 'vesicula', 'intestino', 'mama'], Ginecología: ['cesarea', 'histerectomia'], 'Traumatología': ['cadera', 'rodilla', 'tobillo', 'carpo'], 'Urología': ['nefrectomia', 'rtu'], 'Tórax y vasos': ['lobectomia', 'coronario', 'carotida', 'varices'], 'Cabeza y cuello': ['tiroides', 'traqueo', 'amigdalas', 'catarata'], 'Neurocirugía': ['craneo', 'subdural', 'craneoplastia', 'valvula', 'laminec', 'nervio', 'tumor', 'aneurisma', 'hipofisis'], 'Pediátrica': ['labio'], 'Plástica': ['injerto'] };
