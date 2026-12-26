@@ -31,6 +31,26 @@ const une = (a, b) => { const o = (x) => (x && typeof x === 'object' && !Array.i
 const cuota = (pendientes, dias) => Math.ceil(pendientes / Math.max(1, dias > 4 ? dias - 2 : dias));
 /* Mezcla varias listas para que no toque todo lo mismo seguido, respetando el orden de cada una. */
 const alterna = (ls) => ls.flatMap((l, n) => l.map((x, i) => [(i + 0.5) / l.length, n, x])).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]);
-const Core = { une, cuota, alterna, baraja, dia, repaso, toca, elegir, pct, recuento, mesa, deMesa, LUGARES };
+/* Cirugía con decisiones: cada paso se vuelve una pregunta, con opciones que salen de la misma cirugía.
+   sigue: qué paso viene ahora. da: qué se entrega. cuenta: no saltearse el recuento.
+   Para que el orden no se discuta, lo que no va es de tres pasos más adelante o más, y nunca un paso de «libre» (los que cada equipo hace en otro orden). */
+const PASO = /^(Hay que|Incisión|Disección|Primero se|Los campos|En el abdomen|Se (?!va a |lava |llena |junta |ve |prueba |acerca |[a-záéíóú]+(ó|aron|ieron) ))/;
+const sigue = (c, i, r) => {
+  const va = (j) => PASO.test(c.p[j][1]) && c.p[j][0] !== 'Preparación' && c.p[j][2][0] !== 'recuento' && !c.libre?.includes(j); if (!va(i)) return null;
+  const l = c.p.map((_, j) => j).filter((j) => j > i + 2 && va(j)).slice(0, 4);
+  return l.length < 2 ? null : { k: 'sigue', p: i, ok: [i], op: baraja([i, ...baraja(l, r).slice(0, 3)], r) };
+};
+const da = (c, i, r) => {
+  const ok = c.p[i][2], usa = (l) => [...new Set(l.flatMap((p) => p[2]))].filter((x) => !ok.includes(x) && x !== 'recuento'), viene = usa(c.p.slice(i + 1)), fue = baraja(usa(c.p.slice(0, i)).filter((x) => !viene.includes(x)), r), sobra = baraja(c.sobra, r);
+  const l = [...new Set([viene[0], fue[0], sobra[0], ...baraja([...viene, ...fue, ...sobra], r)])].filter(Boolean).slice(0, 3);
+  return { k: ok[0] === 'recuento' ? 'cuenta' : 'da', p: i, ok, op: baraja([ok[0], ...l], r) };
+};
+/* solo: [[paso, tipo]...] para repasar nada más que lo que se falló. */
+const decisiones = (c, solo, r = Math.random) => {
+  if (solo) return solo.map(([i, k]) => (k === 'sigue' && sigue(c, i, r)) || da(c, i, r));
+  const orden = baraja(c.p.map((_, i) => i).filter((i) => sigue(c, i, r)), r).slice(0, Math.round(c.p.length / 3));
+  return c.p.map((_, i) => (orden.includes(i) && sigue(c, i, r)) || da(c, i, r));
+};
+const Core = { une, cuota, alterna, baraja, dia, repaso, toca, elegir, pct, recuento, mesa, deMesa, decisiones, LUGARES };
 if (typeof window === 'undefined') globalThis.Core = Core; else window.Core = Core;
 }

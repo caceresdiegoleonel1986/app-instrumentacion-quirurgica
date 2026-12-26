@@ -5,7 +5,7 @@ const D = window.Datos, C = window.Core, dib = window.Dibujo, An = window.Anatom
 
 /* ---------- progreso: solo en este navegador ---------- */
 const SIM = { pide: 'que', voz: false, oido: false, reloj: false, imp: true }; // cómo pide el cirujano
-const CLAVE = 'mesa-de-mayo-1', vacio = () => ({ i: {}, q: {}, a: {}, t: {}, j: {}, dias: [], nombres: true, sim: { ...SIM }, plan: null });
+const CLAVE = 'mesa-de-mayo-1', vacio = () => ({ i: {}, q: {}, a: {}, t: {}, j: {}, e: {}, dias: [], nombres: true, sim: { ...SIM }, plan: null });
 let P = vacio(); try { P = { ...P, ...JSON.parse(localStorage.getItem(CLAVE) || '{}') } } catch { /* sin guardado: se practica igual */ }
 const escribe = () => { try { localStorage.setItem(CLAVE, JSON.stringify(P)) } catch { /* igual */ } };
 const guardar = () => { const h = C.dia(); if (P.dias.at(-1) !== h) P.dias = [...P.dias, h].slice(-400); escribe(); cabeza() };
@@ -56,7 +56,7 @@ function practicar() {
   const cs = E ? D.ESPECIALIDADES[E].map(cir) : D.CIRUGIAS;
   return `<div class="w"><h1>Practicar</h1><div class="dos">
     <section><h2>Cirugías paso a paso</h2><p class="suave">Leé la ficha, armá la mesa y pasá el instrumental mientras el cirujano avanza. Hay ${D.CIRUGIAS.length}.</p>${chips('esp', [...Object.keys(D.ESPECIALIDADES).map((k) => [k, k]), ['', 'Todas']], E)}<div class="lista">${cs.map(bCir).join('')}</div></section>
-    <div class="pila"><section><h2>En el quirófano</h2><div class="lista">${fila('imprevistos', '', 'Imprevistos', 'Se rompe un guante, falta una gasa, hay fuego: qué hacés', mejor('imprevistos'))}${fila('error', '', 'Encontrá el error', 'Un quirófano con cuatro fallas, distintas cada vez', mejor('errores'))}${fila('recuento', '', 'Recuento antes de cerrar', '¿Está todo o falta algo?', mejor('recuento'))}${fila('posis', '', 'Posiciones del paciente', 'Reconocerlas y saber cuándo se usan', mejor('posiciones'))}</div></section>
+    <div class="pila"><section><h2>En el quirófano</h2><div class="lista">${fila('alazar', '', 'Cirugía con decisiones', 'Te toca una, decidís en cada paso y al final ves en qué fallaste', `${hechas('d-')} de ${D.CIRUGIAS.length}`)}${fila('imprevistos', '', 'Imprevistos', 'Se rompe un guante, falta una gasa, hay fuego: qué hacés', mejor('imprevistos'))}${fila('error', '', 'Encontrá el error', 'Un quirófano con cuatro fallas, distintas cada vez', mejor('errores'))}${fila('recuento', '', 'Recuento antes de cerrar', '¿Está todo o falta algo?', mejor('recuento'))}${fila('posis', '', 'Posiciones del paciente', 'Reconocerlas y saber cuándo se usan', mejor('posiciones'))}</div></section>
     <section><h2>Instrumental</h2><div class="lista">${fila('nombres10', '', '¿Cómo se llama?', 'Ves el dibujo y elegís el nombre', mejor('nombres'))}${fila('duelos', '', 'Los que se confunden', 'Dos nombres parecidos, un solo dibujo', mejor('duelos'))}${fila('funciones', '', '¿Para qué sirve?', '10 instrumentos, por función', mejor('funciones'))}${fila('coser', '', 'Agujas e hilos', 'Elegir según el tejido', mejor('coser'))}${fila('senas', '', 'Señas del cirujano', 'Entender el pedido sin palabras', mejor('senas'))}</div></section>
     <section><h2>Preguntas</h2><div class="lista">${fila('examen', '20', 'Simulacro de 20', 'Como en un examen: las respuestas se ven al final', mejor('examen'))}${enlace('preguntas', 'Preguntas por unidad', `${D.PREGUNTAS.length} preguntas, con explicación`)}</div></section>
     <section><h2>Ordenar los pasos</h2><div class="lista">${D.SECUENCIAS.map(bOrden).join('')}</div></section></div>
@@ -67,8 +67,9 @@ function practicar() {
 function vFicha() {
   const c = J.c, f = Cl.FICHAS[c.id], l = L[f.lam];
   return `<div class="w"><div class="fila"><h1>${c.n}</h1>${volver}</div><p>${f.q}</p>
-    <div class="acc"><button class="btn" data-a="mesa" data-v="${c.id}">1. Elegir qué va</button><button class="btn" data-a="ordena" data-v="${c.id}">2. Ordenar la mesa</button><button class="btn" data-a="pasaje" data-v="${c.id}">3. Pasar el instrumental</button></div>
-    <p class="suave">Elegir: ${min(mejor('m-' + c.id))}. Ordenar: ${min(mejor('o-' + c.id))}. Pasaje: ${min(mejor('p-' + c.id))}.</p>${opciones()}
+    <div class="acc"><button class="btn" data-a="mesa" data-v="${c.id}">1. Elegir qué va</button><button class="btn" data-a="ordena" data-v="${c.id}">2. Ordenar la mesa</button><button class="btn" data-a="pasaje" data-v="${c.id}">3. Pasar el instrumental</button><button class="btn" data-a="decidir" data-v="${c.id}">4. Decidir vos</button></div>
+    <p class="suave">Elegir: ${min(mejor('m-' + c.id))}. Ordenar: ${min(mejor('o-' + c.id))}. Pasaje: ${min(mejor('p-' + c.id))}. Decidir: ${min(mejor('d-' + c.id))}.</p>
+    ${fallo(c).length ? `<div class="nota" id="falle"><p><b>Lo que fallaste la última vez que decidiste</b></p><ul class="libros">${fallo(c).map((x) => `<li>${Array.isArray(x) ? c.p[x[0]][1] : Cs.IMPREVISTOS.find((y) => y.id === x).t + '.'}</li>`).join('')}</ul><div class="acc"><button class="btn alt" data-a="repara" data-v="${c.id}">Practicar solo eso</button></div></div>` : ''}${opciones()}
     <div class="dos"><section><h2>Antes de empezar</h2><dl class="datos"><dt>Posición</dt><dd>${f.pos}</dd><dt>Incisión</dt><dd>${f.inc}</dd></dl><h3>Lo que conviene tener previsto</h3><ul class="libros">${f.ant.map((x) => `<li>${x}</li>`).join('')}</ul>
       <h3>Los tiempos</h3><p>${[...new Set(c.p.map((x) => x[0]))].join(', ')}.</p><p class="suave">Fuente: ${f.fu}. Es una técnica simplificada para practicar: cada equipo tiene su orden y sus preferencias.</p></section>
     <section><h2>La anatomía que necesitás</h2><button class="mini" data-a="lam" data-v="${f.lam}"><span class="campo">${An.Lamina(f.lam, { fija: true })}</span><b>${l.n}</b></button></section></div></div>`;
@@ -90,7 +91,7 @@ function opciones() {
   const o = P.sim, b = (k, n, si) => `<button class="chip" data-a="sim" data-v="${k}" aria-pressed="${!!si}">${n}</button>`;
   return `<section class="nota opc"><h2>Cómo te pide el cirujano</h2><div class="chips">${b('pide:que', 'Cuenta qué pasa', o.pide === 'que')}${b('pide:nombre', 'Pide por el nombre', o.pide === 'nombre')}</div>
     <div class="chips">${VOZ ? b('voz', 'Con voz', o.voz) + (o.voz ? b('oido', 'Sin ver el texto', o.oido) : '') : ''}${b('reloj', 'Contra reloj', o.reloj)}${b('imp', 'Con imprevistos', o.imp)}</div>
-    <p class="suave">${o.pide === 'que' ? 'Tenés que anticiparte: te dice la situación y vos elegís el instrumento.' : 'Para empezar: te dice el nombre y vos lo buscás por la forma.'}${VOZ ? '' : ' Este navegador no tiene una voz en español, así que el pedido se lee.'}</p></section>`;
+    <p class="suave">${o.pide === 'que' ? 'Tenés que anticiparte: te dice la situación y vos elegís el instrumento.' : 'Para empezar: te dice el nombre y vos lo buscás por la forma.'}${VOZ ? '' : ' Este navegador no tiene una voz en español, así que el pedido se lee.'} Vale para pasar el instrumental. En «Decidir vos» solo cuenta la opción de imprevistos.</p></section>`;
 }
 const segs = () => (J.o.pide === 'nombre' ? 12 : 20), pedido = () => { const [, que, ok] = J.c.p[J.i]; return J.o.pide === 'que' ? que : ok[0] === 'recuento' ? 'Recuento, por favor.' : nom(ok[0]) + '.' }, vale = () => (J.o.pide === 'que' ? J.c.p[J.i][2] : [J.c.p[J.i][2][0]]);
 /* Empieza un pedido: lo dice y arranca el reloj, si están activados. */
@@ -114,6 +115,34 @@ function vPasaje() {
     <div class="bandeja">${J.b.map((x, n) => `<button class="pieza ${x === J.bien ? 'si' : J.err.includes(x) ? 'no' : ''}" data-a="paso" data-v="${x}" ${J.bien || J.err.includes(x) ? 'disabled' : ''} aria-label="${nombre && !ver && !J.bien ? 'Elemento ' + (n + 1) : esc(nom(x))}">${dib(x)}${ver || J.bien || J.err.includes(x) ? `<span>${esc(nom(x))}</span>` : ''}</button>`).join('')}</div>
     <label class="si-no"><input type="checkbox" id="nombres" data-c="nombres" ${ver ? 'checked' : ''}> Mostrar los nombres</label></div></section>
     <div class="w"><p class="suave">Técnica simplificada para practicar. Comparada en lo general con ${Cl.FICHAS[c.id].fu}. Cada equipo tiene su orden y sus preferencias.</p></div>`;
+}
+
+/* ---------- decidir: la cirugía paso a paso, con decisiones y con los errores a la vista ----------
+   Cada decisión sale de Core.decisiones o es un imprevisto. Se responde una sola vez: se ve la consecuencia y se sigue. */
+const FALLAS = { orden: ['Orden de los pasos', 'Conocés la maniobra, falta fijar cuándo va. Abajo tenés la cirugía completa.'], inst: ['Instrumental', 'Mirá los dos dibujos juntos y fijate para qué sirve cada uno.'], seguro: ['Seguridad', 'Son los más importantes: un descuido acá puede lastimar al paciente.'] };
+const deQue = (d) => ({ sigue: 'orden', da: 'inst' })[d.k] || 'seguro', acerto = (d, r) => (d.k === 'imp' ? +r === 0 : d.k === 'sigue' ? +r === d.p : d.ok.includes(r)), sirve = (id) => min((I[id] || [0, 0, D.MATERIAL[id][1]])[2]), punto = (t) => t.replace(/\.?$/, '.');
+/* Qué pasaba, qué se eligió, por qué no iba y qué iba. Lo usan la respuesta y la lista de errores. */
+const explica = (c, d, r) => {
+  if (d.k === 'imp') return { q: d.x.q, puse: d.x.op[r][0], no: d.x.op[r][1], iba: d.x.op[0][0], por: d.x.op[0][1] };
+  const [, q, ok, por] = c.p[d.p]; if (d.k === 'sigue') return { q: d.p ? 'Después de: ' + min(c.p[d.p - 1][1]) : 'Al empezar.', puse: c.p[r][1], no: `Eso va más adelante, en el paso ${+r + 1}.`, iba: q, por: `Se entrega: ${min(nom(ok[0]))}. ${por}` };
+  const usa = (f) => c.p.findIndex((p, j) => f(j) && p[2].includes(r)) + 1, va = usa((j) => j > d.p), fue = usa((j) => j < d.p);
+  return { q, puse: nom(r), no: d.k === 'cuenta' ? 'Se iba a seguir sin contar. Algo olvidado adentro puede llevar a otra cirugía.' : `Para qué sirve: ${sirve(r)} ${va ? `Te va a hacer falta en el paso ${va}.` : fue ? `Ya se usó en el paso ${fue}.` : 'En esta cirugía no hace falta.'}`, iba: nom(ok[0]), por };
+};
+const fallo = (c) => (P.e[c.id] || []).filter((x) => (Array.isArray(x) ? c.p[x[0]] : Cs.IMPREVISTOS.some((y) => y.id === x)));
+function vDecide() {
+  const c = J.c, d = J.l[J.i], n = J.l.length; if (!d) return finDecide();
+  const ya = J.r !== null, bien = ya && acerto(d, J.r), e = ya && explica(c, d, J.r), pinzas = d.k === 'da' || d.k === 'cuenta', cl = (x) => (!ya ? '' : acerto(d, x) ? 'si' : String(x) === J.r ? 'no' : ''), otras = pinzas && d.ok.length > 1 ? d.ok.filter((x) => x !== (bien ? J.r : d.ok[0])) : [];
+  const q = d.k === 'imp' ? `<p>Imprevisto</p><h2 style="font-size:26px">${d.x.t}</h2><p>${d.x.q} ¿Qué hacés?</p>` : d.k === 'sigue' ? `<p>${d.p ? 'Último paso: ' + min(c.p[d.p - 1][1]) : 'Está todo listo para empezar.'}</p><h2 style="font-size:26px">¿Qué ${d.p ? 'sigue' : 'va primero'}?</h2>` : `<p>${c.p[d.p][0]}</p><h2 style="font-size:26px">${c.p[d.p][1]}</h2><p>¿Con qué respondés?</p>`;
+  return `<section class="campo"><div class="w">${cabe(c.n, J.i, n)}<p id="van">Decisión ${J.i + 1} de ${n}. ${J.mal.length ? plu(J.mal.length, 'error', 'errores') : 'Sin errores'}.</p><div>${q}</div>
+    ${pinzas ? `<div class="bandeja cuatro">${d.op.map((x) => `<button class="pieza ${cl(x)}" data-a="decide" data-v="${x}" ${ya ? 'disabled' : ''}>${dib(x)}<span>${esc(nom(x))}</span></button>`).join('')}</div>` : `<div class="ops">${d.op.map((x) => `<button class="op ${cl(x)}" data-a="decide" data-v="${x}" ${ya ? 'disabled' : ''}>${d.k === 'imp' ? d.x.op[x][0] : c.p[x][1]}</button>`).join('')}</div>`}
+    <div role="status">${!ya ? '' : `<div class="nota">${bien ? `<p><b class="bien">Buena decisión.</b> ${e.por}</p>` : `<p><b class="mal">No era eso.</b> ${e.no}</p><p><b>Iba: ${esc(punto(e.iba))}</b> ${e.por}</p>`}${otras.length ? `<p>También se acepta: ${otras.map(nom).map(esc).join(', ')}.</p>` : ''}${d.k === 'imp' ? `<p class="suave">${d.x.fu ? 'Fuente: ' + d.x.fu : 'Todavía sin cotejar con una fuente.'}</p>` : ''}</div>`}</div>
+    ${ya ? `<div class="acc"><button class="btn" data-a="avanza">${J.i + 1 === n ? 'Ver cómo te fue' : 'Seguir'}</button></div>` : ''}</div></section>
+    <div class="w"><p class="suave">Técnica simplificada para practicar. Comparada en lo general con ${Cl.FICHAS[c.id].fu}. Cada equipo tiene su orden y sus preferencias.</p></div>`;
+}
+function finDecide() {
+  const c = J.c, malos = new Set(J.mal.filter((m) => m.d.k !== 'imp').map((m) => m.d.p)), dos = (r, ok) => `<div class="campo muestra">${[['Elegiste', r], ['Iba', ok]].map(([t, x]) => `<figure>${dib(x)}<figcaption>${t}: ${esc(min(nom(x)))}</figcaption></figure>`).join('')}</div>`;
+  return final(c.n, J.nota, `<div class="pila">${Object.entries(FALLAS).map(([k, [n, consejo]]) => { const l = J.mal.filter((m) => deQue(m.d) === k); return l.length ? `<section><h2>${n}: ${plu(l.length, 'error', 'errores')}</h2><p>${consejo}</p><div class="lista">${l.map(({ d, r }) => { const e = explica(c, d, r); return `<div class="err">${k === 'inst' ? dos(r, d.ok[0]) : ''}<b>${e.q}</b><span class="suave">Elegiste: ${esc(punto(k === 'orden' ? min(e.puse) : e.puse))} ${e.no}</span><span class="suave"><b class="bien">Iba: ${esc(punto(k === 'orden' ? min(e.iba) : e.iba))}</b> ${e.por}</span></div>` }).join('')}</div></section>` : '' }).join('')}
+    <details><summary>La cirugía completa, paso a paso</summary><ol class="orden">${c.p.map((p, i) => `<li><b>${i + 1}</b><span>${p[1]} <span class="suave">${esc(nom(p[2][0]))}.</span>${malos.has(i) ? ' <b class="mal">Acá fallaste.</b>' : ''}</span></li>`).join('')}</ol></details></div>`, ['decidir', c.id], J.mal.length ? `<button class="btn" data-a="repara" data-v="${c.id}">Practicar solo lo que fallé</button>` : '');
 }
 
 /* ---------- mesa ---------- */
@@ -281,7 +310,7 @@ function programa() {
 /* ---------- navegación ---------- */
 const TABS = [['inicio', 'Inicio', 'M4 11l8-7 8 7v9h-6v-6h-4v6H4z'], ['aprender', 'Aprender', 'M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14'], ['practicar', 'Practicar', 'M4 20L15 9M13 7l4 4 3-3-4-4zM4 20h7'], ['anatomia', 'Anatomía', 'M12 3a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M5 11h14M12 11v5M9 21l3-6 3 6'], ['instrumental', 'Instrumental', 'M6 20l10-13M18 20L8 7M4 20a2 2 0 1 0 4 0 2 2 0 0 0-4 0M16 20a2 2 0 1 0 4 0 2 2 0 0 0-4 0M16 7l1-4M8 7L7 3']];
 const SUB = { preguntas: 'practicar', glosario: 'aprender', programa: 'aprender', posiciones: 'aprender', plan: 'inicio' }, PAG = { inicio, aprender, practicar, anatomia, instrumental, preguntas, glosario, programa, posiciones, plan };
-const VISTA = { pasaje: vPasaje, sectores: vSectores, error: vError, mesa: vMesa, recuento: vRecuento, orden: vOrden, preg: vPreg, ficha: vFicha, clase: vClase, lam: vLam, inst: vInst };
+const VISTA = { pasaje: vPasaje, decide: vDecide, sectores: vSectores, error: vError, mesa: vMesa, recuento: vRecuento, orden: vOrden, preg: vPreg, ficha: vFicha, clase: vClase, lam: vLam, inst: vInst };
 /* Todo lo que se abre va por acá: así el botón Atrás del teléfono cierra el ejercicio y no la app. */
 const entrada = () => { try { history.pushState({ j: 1 }, '') } catch { /* sin historial: igual anda Volver */ } };
 const abre = (n) => { calla(); const caja = J && ['ficha', 'inst', 'lam'].includes(J.t0) && J.t0 !== n.t0; n.padre = J ? (caja ? J : J.padre) : null; if (!J) { n.y = scrollY; entrada() } else n.y = J.y; J = n; pinta(true) };
@@ -314,6 +343,12 @@ const A = {
   sigue() { J.i++; J.err = []; J.bien = null; J.texto = J.tarde = false; J.queda = undefined; const c = J.c, n = c.p.length; J.imp = J.imps.find((x) => x.en === J.i) || null;
     if (J.i === n) { const t = n + J.imps.length; termino('p-' + c.id, J.nota = C.pct(t - J.mal.length - J.imps.filter((x) => x.r).length, t)) } pinta(true); pideYa() },
   salva(v) { J.imp.r = +v; pinta(); foco('[data-a=retoma]') }, retoma() { J.imp = null; pinta(true); pideYa() }, repite() { di(pedido()) }, texto() { J.texto = true; pinta() },
+  decidir(v) { const c = cir(v), l = C.decisiones(c); for (const x of P.sim.imp ? sortea(c) : []) l.splice(l.findIndex((d) => d.p === x.en), 0, { k: 'imp', x: x.x, op: x.op }); abre({ t0: 'decide', c, l, i: 0, r: null, mal: [], nota: 0 }) },
+  repara(v) { const c = cir(v), l = fallo(c), imp = l.filter((x) => !Array.isArray(x)).map((x) => ({ k: 'imp', x: Cs.IMPREVISTOS.find((y) => y.id === x), op: C.baraja([0, 1, 2, 3]) })); abre({ t0: 'decide', c, l: [...C.decisiones(c, l.filter(Array.isArray)), ...imp], i: 0, r: null, mal: [], nota: 0, solo: true }) },
+  alazar() { const n = (c) => P.j['d-' + c.id]?.mejor ?? -1; A.decidir(C.baraja(D.CIRUGIAS).sort((a, b) => n(a) - n(b))[0].id) },
+  decide(v) { J.r = v; const d = J.l[J.i]; if (!acerto(d, v)) J.mal.push({ d, r: v }); pinta(); foco('[data-a=avanza]') },
+  /* Al terminar se guarda lo que falló, para volver a practicarlo otro día. Repasar solo lo fallado no cambia la nota. */
+  avanza() { J.i++; J.r = null; const n = J.l.length; if (J.i === n) { P.e[J.c.id] = J.mal.map(({ d }) => (d.k === 'imp' ? d.x.id : [d.p, d.k])); if (!J.mal.length) delete P.e[J.c.id]; J.nota = C.pct(n - J.mal.length, n); termino(J.solo ? null : 'd-' + J.c.id, J.nota) } pinta(true) },
   ordena(v) { const c = cir(v), b = C.baraja(pide(c)); abre({ t0: 'sectores', c, b, pos: {}, sel: b[0], r: null }) },
   ubica(v) { J.pos[J.sel] = v; J.sel = J.b.find((x) => !J.pos[x]) || null; pinta(); if (!J.sel) foco('[data-a=controla]') }, saca(v) { delete J.pos[v]; J.sel = v; pinta(); scrollTo(0, 0) },
   controla() { J.r = J.b.filter((x) => !Cs.sector(x, I).includes(J.pos[x])); termino('o-' + J.c.id, J.nota = C.pct(J.b.length - J.r.length, J.b.length)); pinta(true) },
@@ -354,7 +389,7 @@ document.addEventListener('input', (e) => { const c = e.target.dataset.c; if (c 
 document.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches?.('input')) return;
   const z = e.target.closest?.('.zona[data-a]'); if (z && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); return A[z.dataset.a](z.dataset.v) }
-  if (/^[1-9]$/.test(e.key)) { const o = document.querySelectorAll(J ? '.op' : '.pieza[data-a=cual]')[e.key - 1]; if (o && !o.disabled) o.click() }
+  if (/^[1-9]$/.test(e.key)) { const o = document.querySelectorAll(J ? '.op, .pieza[data-a=decide]' : '.pieza[data-a=cual]')[e.key - 1]; if (o && !o.disabled) o.click() }
 });
 addEventListener('hashchange', ruta);
 /* Si la página se recarga por una versión nueva, sigue donde estaba (solo cuando está publicada en Claude). */

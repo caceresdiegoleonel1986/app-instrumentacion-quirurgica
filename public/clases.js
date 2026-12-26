@@ -36,7 +36,7 @@ const CLASES = [
     ['Suturar, medir y aspirar', 'El portaagujas va de acuerdo con la aguja: aguja fina, portaagujas fino. El histerómetro mide. Yankauer aspira en general; Frazier, en espacios chicos.', ['porta', 'histero', 'frazier']]],
     q: [['¿Cuál es un separador manual?', 'Deaver', ['Balfour', 'Weitlaner', 'Gosset'], 'Los otros tres son autoestáticos.'],
       ['Para cerrar un vaso sin aplastarlo se pide un clamp…', 'Satinsky', ['Kocher', 'Crile', 'Allis'], 'Los clamps vasculares cierran con presión regulable.'],
-      ['La herida se hizo más profunda. ¿Qué hacés con el instrumental?', 'Cambio los cortos por otros más largos', ['Entrego los mismos', 'Entrego más pinzas de campo', 'Saco los separadores'], 'El cirujano necesita llegar sin meter la mano en el campo visual.']] },
+      ['La herida se hizo más profunda. ¿Qué hacés con el instrumental?', 'Cambio los cortos por otros más largos', ['Entrego los mismos, con más fuerza', 'Entrego más pinzas de campo', 'Saco los separadores y acerco la luz'], 'El cirujano necesita llegar sin meter la mano en el campo visual.']] },
   { id: 'entregar', n: 'Entregar bien', de: 'En la mesa', fu: 'Fuller, p. 332', t: [
     ['Listo para usar', 'El instrumento llega a la mano en la posición en que se va a usar, sin que el cirujano tenga que mirarlo ni acomodarlo.'],
     ['Cerrado y firme', 'Se entrega cerrado, salvo que lo pidan abierto. Lo mediano y pesado se entrega con firmeza; lo delicado, con suavidad.', ['crile', 'porta']],
@@ -77,9 +77,9 @@ const CLASES = [
     ['Dónde va la placa', 'Sobre un músculo grande, cerca de la zona a operar, con piel seca y sin pelo. No sobre hueso, cicatrices, tatuajes ni grasa. Se coloca después de acomodar al paciente y nunca se corta.'],
     ['Bipolar', 'La corriente va de una punta a la otra de la pinza. No usa placa y dispersa menos calor: por eso se prefiere cerca del cerebro y de nervios.', ['bipolar']],
     ['En la mesa', 'El lápiz vuelve siempre a su funda. La punta se limpia: el tejido quemado pegado hace que caliente más y largue chispas.']],
-    q: [['¿Dónde se coloca la placa?', 'Sobre un músculo grande, con piel seca', ['Sobre la rodilla', 'Sobre una cicatriz', 'Sobre un tatuaje'], 'El músculo conduce bien; el hueso y las cicatrices, no.'],
+    q: [['¿Dónde se coloca la placa?', 'Sobre un músculo grande, con piel seca', ['Sobre la rodilla, que es firme y plana', 'Sobre una cicatriz vieja, que no duele', 'Sobre un tatuaje, para no tapar otra zona'], 'El músculo conduce bien; el hueso y las cicatrices, no.'],
       ['Solo se va a usar bipolar. ¿Hace falta placa?', 'No', ['Sí, siempre', 'Sí, pero más chica', 'Solo en niños'], 'La corriente no recorre el cuerpo.'],
-      ['¿Por qué se limpia la punta del electrobisturí?', 'Porque el tejido quemado la hace calentar más', ['Para que brille', 'Para que corte sin corriente', 'Para poder reusarla en otra cirugía'], 'La costra aumenta la resistencia al paso de la corriente.']] },
+      ['¿Por qué se limpia la punta del electrobisturí?', 'Porque el tejido quemado la hace calentar más', ['Para que el lápiz se vea brillante en el campo', 'Para que corte sin necesidad de corriente', 'Para poder usarla de nuevo en otra cirugía'], 'La costra aumenta la resistencia al paso de la corriente.']] },
   { id: 'posicion', n: 'Posiciones del paciente', de: 'Quirófano', fu: 'Fuller, p. 195 a 199', t: [
     ['Decúbito dorsal', 'Boca arriba. Es la más usada: abdomen, cuello, mama. Los brazos no se abren más de 90 grados, para cuidar el plexo braquial.'],
     ['Trendelenburg', 'Cabeza abajo. El intestino se corre hacia arriba y despeja la pelvis. La invertida, pies abajo, despeja el abdomen superior: es la de la vesícula.'],
@@ -97,14 +97,14 @@ const CLASES = [
     ['Qué cambia para vos', 'Lo que tocó la parte contaminada va a un recipiente y no vuelve a la mesa. Muchos equipos cambian guantes e instrumental antes de cerrar.']],
     q: [['Colecistectomía programada, sin infección. La herida es…', 'Limpia-contaminada', ['Limpia', 'Contaminada', 'Sucia'], 'Se abre la vía biliar de manera controlada.'],
       ['Drenaje de un absceso. La herida es…', 'Sucia', ['Limpia', 'Limpia-contaminada', 'Contaminada'], 'La infección ya estaba.'],
-      ['Usaste una pinza para tomar el apéndice abierto. Después…', 'Va al recipiente y no vuelve a la mesa', ['La limpio con una gasa y sigue', 'La uso para cerrar la piel', 'La dejo en la mesa de Mayo'], 'Tocó contenido intestinal.']] },
+      ['Usaste una pinza para tomar el apéndice abierto. Después…', 'Va al recipiente y no vuelve a la mesa', ['La limpio con una gasa y sigue en uso', 'La uso para cerrar la piel al final', 'La dejo en la mesa de Mayo, aparte'], 'Tocó contenido intestinal.']] },
   { id: 'idioma', n: 'El idioma del quirófano', de: 'Quirófano', fu: 'Fuller, p. 510', t: [
     ['Las palabras se arman', 'Casi todos los nombres de cirugías son dos piezas: un órgano y una acción. Cole-cist-ectomía: bilis, bolsa, sacar. Si sabés las piezas, entendés una cirugía que nunca viste.'],
     ['Sacar, abrir, comunicar', '-ectomía es extirpar. -tomía es cortar o abrir. -ostomía es dejar una abertura o unir dos órganos huecos: una ileostomía une el íleon con la piel.'],
     ['Reparar', '-plastia es reconstruir. -rafia es suturar. -pexia es fijar en su lugar.'],
     ['Mirar', '-scopía es mirar por dentro. Laparo es pared del abdomen: laparoscopía es mirar el abdomen por dentro; laparotomía es abrirlo.']],
-    q: [['Una colostomía es…', 'Llevar el colon a una abertura en la piel', ['Sacar el colon', 'Mirar el colon por dentro', 'Suturar el colon'], '-ostomía es dejar una abertura.'],
-      ['Gastrectomía quiere decir…', 'Extirpar el estómago, entero o una parte', ['Abrir el estómago', 'Suturar el estómago', 'Fijar el estómago'], '-ectomía es extirpar.'],
+    q: [['Una colostomía es…', 'Llevar el colon a una abertura en la piel', ['Sacar una parte del colon y unir los cabos', 'Mirar el colon por dentro con una cámara', 'Suturar una herida en la pared del colon'], '-ostomía es dejar una abertura.'],
+      ['Gastrectomía quiere decir…', 'Extirpar el estómago, entero o una parte', ['Abrir el estómago y volver a cerrarlo', 'Suturar una herida en el estómago', 'Fijar el estómago a la pared del abdomen'], '-ectomía es extirpar.'],
       ['¿Cuál significa abrir el abdomen?', 'Laparotomía', ['Laparoscopía', 'Herniorrafia', 'Colpopexia'], '-tomía es abrir. Con -scopía solo se mira por dentro.']] }
 ];
 
