@@ -9,9 +9,16 @@
 - Guerreiro, N., apunte *Técnica aséptica*, unidad 3 de Fundamentos de I. Q. I. Basado en Fuller, 4.ª edición. No consta que sea de la UBA. Por este apunte se cambió el lavado quirúrgico: el frotado frena antes del codo (antes decía "hasta los codos"). Otras guías llegan al codo: confirmar con la cátedra.
 - García, S., *Instrumental quirúrgico básico* (apunte de clase), y *Cirugía Menor, tema 4: Instrumental quirúrgico* (material de un curso, sin autor a la vista). Función y uso de 16 instrumentos. No respaldan lo de "Cómo reconocerlo". Difieren en las hojas del mango N.º 4 (20 a 23 en uno; el otro también las pone en el N.º 3): la app sigue a Fuller, 18 a 25.
 - Sánchez Leal, A., *Soluciones antisépticas*, 2019. Es la revisión de un estudiante avanzado, no una norma: se usó solo para conceptos generales, no para concentraciones.
+- Sánchez Leal, A., *Instrumental quirúrgico*, 2019 (pinza de aro, p. 13; mesa de Mayo según los tiempos, p. 19; conducta en el quirófano, p. 21) e *Incisiones quirúrgicas*, 2018 (mediana, p. 5, 8 y 10). Mismo autor y mismo cuidado. Pide 50 cm de distancia al campo estéril; Fuller, 30: la app deja 30 y avisa.
+- De la Vega, M. B., apunte *Técnica aséptica*: la duda y la parte estéril de la mesa (p. 5). Remite a Fuller y no dice de qué universidad es.
+- Montilla, M., *Instrumentos quirúrgicos utilizados en cirugías ginecológicas*, Hospital Universitario de Caracas, 2019: muestra la valva de Doyen entre los separadores (p. 14). No dice que proteja la vejiga: eso se sacó de la ficha del instrumento.
+- Herrera, D. y Pinales, V., *Instrumental de neurocirugía* (p. 25), y *Neurocirugía: manual de procedimientos*, sin autor a la vista: espátula y cotonoides húmedos. La craneotomía del manual (p. 13 y 14) coincide en lo general con la de la app.
+- Torrealba, N. y Oliva, F., *Aspectos básicos de anestesiología para personal de enfermería*, 2001: jeringas rotuladas (p. 39 del PDF). Habla de la mesa de anestesia, no de la mesa estéril; el nombre y la concentración son agregado propio.
 - Centeno, K., *Técnicas quirúrgicas*, 2022. Leído; coincide en la clasificación del instrumental. No se cita porque el texto no trae páginas.
 
 - Universidad de Antioquia, *VI Curso de Actualización en Neurocirugía*, 2021. Consulta por temas. Es para médicos y casi no trata instrumental: respalda solo 3 preguntas de anatomía (hematomas y líquido cefalorraquídeo).
+
+- **Otras carpetas del Drive (26/12/2026).** Consultados y no citados: guías nacionales de endoscopía (Resolución 586/2019 y manual del INC), apuntes de resección pulmonar, columna, trauma, artroplastia, microbiología, ano y recto, tiroides, sondas, torre de laparoscopía, esterilización y jeringas. Se leyeron buscando lo que faltaba y no lo responden; no se compararon línea por línea con la app.
 
 - Fuller, J. K., *Instrumentación quirúrgica: principios y práctica*, 2012. Consulta por temas, no lectura completa, en una copia escaneada que aportó Diego. Se usó solo para comprobar datos: no se copiaron textos ni figuras. Se cita la página impresa. Respalda las clases, las láminas, las posiciones, las fichas de las cirugías y las preguntas, instrumentos e imprevistos que lo citan. Para las cirugías de especialidades se leyeron las técnicas de cadera, tobillo, túnel carpiano, riñón, próstata, várices, carótida, pulmón, bypass coronario, amígdalas, traqueostomía, catarata y mama; para microbiología y fisiología, partes de los capítulos de microbiología, anestesia, herida quirúrgica y las introducciones de cada especialidad. Difiere de Guerreiro en el lavado: la app muestra las dos versiones.
 
@@ -29,6 +36,6 @@
 
 **No leídos:** Brotto y Delor, Martinez y el resto de los libros, ni los apuntes de cátedra de la UBA. Fuera de Fuller, no se usaron copias escaneadas de libros en venta.
 
-**Redacción propia, sin cotejar:** las preguntas que no muestran fuente, el detalle paso a paso de las cirugías (Fuller se usó para lo general), los instrumentos y los imprevistos que dicen "sin cotejar", cómo reconocer cada uno, suturas y secuencias (salvo las etapas del acto quirúrgico y las que citan a Fuller). Tampoco tienen fuente las señas del cirujano, el orden de la mesa por sectores y la escena de errores: son de uso general y cambian según el equipo.
+**Redacción propia, sin cotejar:** las preguntas que no muestran fuente, el detalle paso a paso de las cirugías (Fuller se usó para lo general), los instrumentos y los imprevistos que dicen "sin cotejar", cómo reconocer cada uno, suturas y secuencias (salvo las etapas del acto quirúrgico y las que citan a Fuller). Tampoco tienen fuente las señas del cirujano ni la mayor parte de la escena de errores. Los sectores de la mesa son propios; Sánchez Leal respalda solo ordenarla según los tiempos.
 
 **Dibujos:** propios. **Letra:** Source Sans 3, licencia en `licencia-letra.txt`.

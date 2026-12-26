@@ -35,6 +35,6 @@ tests/             pruebas del contenido y recorrido en el navegador
 docs/fuentes.md    de dónde salió cada cosa
 ```
 
-Probar: `node tests/calculos.mjs`, y con `node tests/servidor.mjs` abierto, `node tests/recorrido.mjs` (con una palabra al final corre solo esa parte). Al cambiar algo de `public/`, subir el número de `mesa-5` en `sw.js` para que llegue a quienes ya la instalaron.
+Probar: `node tests/calculos.mjs`, y con `node tests/servidor.mjs` abierto, `node tests/recorrido.mjs` (con una palabra al final corre solo esa parte). Al cambiar algo de `public/`, subir el número de `mesa-6` en `sw.js` para que llegue a quienes ya la instalaron.
 
 Publicar: Cloudflare Pages, carpeta `public`, sin comando de compilación. No usa base de datos: el progreso queda en cada navegador.

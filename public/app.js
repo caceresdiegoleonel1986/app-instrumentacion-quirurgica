@@ -145,7 +145,7 @@ function vError() {
       <div role="status">${J.fin ? `<p><b class="puntaje">${J.nota} %</b> ${n === t ? 'Las encontraste todas.' : `Encontraste ${n} de ${t}. Las otras quedaron marcadas en rojo.`}${J.vis.length ? ` Marcaste ${plu(J.vis.length, 'cosa que estaba', 'cosas que estaban')} bien.` : ''}</p>` : J.msg ? `<div class="nota"><p><b class="${J.msg[0] ? 'bien' : 'mal'}">${J.msg[0] ? 'Sí.' : 'Eso está bien.'}</b> ${J.msg[1]}</p></div>` : ''}</div>
       ${J.fin ? `<div class="lista">${J.mal.map((k) => `<div><b>${Cs.ESCENA[k][0]}</b><span class="suave">${Cs.ESCENA[k][2]}</span></div>`).join('')}</div>` : ''}
       <div class="acc">${J.fin ? '<button class="btn" data-a="error">Otro quirófano</button>' : '<button class="btn alt" data-a="rinde">No encuentro más</button>'}</div>
-      <p class="suave">Mirá la puerta, la ropa, las manos, la mesa y al paciente. Dibujo propio, simplificado; todavía sin cotejar en detalle con una fuente.</p></div></div></div>`;
+      <p class="suave">Mirá la puerta, la ropa, las manos, la mesa y al paciente. Dibujo propio, simplificado; las reglas de las manos y de la mesa salen de los apuntes de De la Vega (p. 5) y Sánchez Leal (instrumental, p. 21). El resto está sin cotejar.</p></div></div></div>`;
 }
 
 /* ---------- posiciones ---------- */

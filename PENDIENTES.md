@@ -12,7 +12,7 @@
 - [ ] 👤 Fotos reales del instrumental, propias o con permiso, para acompañar los dibujos.
 - [ ] 👤 Elegir nombre y dominio. "Mesa de Mayo" es provisorio y no se verificó como marca.
 
-- [ ] 👤 Lo que sigue sin fuente, para preguntar a un docente: rotular la medicación de la mesa, enviar un cultivo sin formol, posición para la hemorroidectomía, zona neutra para el bisturí, qué parte de la mesa vestida es estéril y qué hacer ante la duda. En instrumentos: pinza de aro, valva de Doyen, estilete y espátula cerebral.
+- [ ] 👤 Lo que sigue sin fuente, para preguntar a un docente: enviar un cultivo sin formol y la zona neutra para el bisturí. En instrumentos: el estilete. Se buscó en la web y en las carpetas del Drive, sin abrir todos los archivos.
 - [ ] 👤 Preguntar el protocolo de pinchazos de la institución. La fuente usada es española y vieja: pide agua corriente sin restregar; en Argentina suele enseñarse agua y jabón.
 
 ## Mejoras posibles
