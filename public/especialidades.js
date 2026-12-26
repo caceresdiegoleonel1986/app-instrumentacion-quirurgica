@@ -25,13 +25,51 @@ Object.assign(D.MATERIAL, {
   canula: ['Cánulas de circulación extracorpórea', 'Llevar la sangre a la bomba y devolverla.'], vena: ['Injerto de vena, húmedo', 'Hacer el puente.'], acero: ['Alambre de acero', 'Unir el esternón.'],
   traqueo: ['Tubo de traqueostomía', 'Mantener la vía aérea por el cuello.'], ganchotraq: ['Gancho traqueal', 'Levantar y sostener la tráquea.'], queratotomo: ['Queratótomo', 'Abrir la córnea.'], visco: ['Viscoelástico', 'Dar forma a la cámara del ojo y protegerla.'],
   faco: ['Sonda de facoemulsificación', 'Romper el cristalino con ultrasonido y aspirarlo.'], lente: ['Lente intraocular', 'Reemplazar al cristalino.'], rotulador: ['Marcador quirúrgico', 'Dibujar la incisión.'],
-  funda: ['Funda estéril para el arco en C', 'Cubrir el equipo de rayos que se acerca al campo.']
+  funda: ['Funda estéril para el arco en C', 'Cubrir el equipo de rayos que se acerca al campo.'],
+  cemento: ['Cemento acrílico (metilmetacrilato)', 'Moldear una pieza para tapar un defecto del hueso.'], fria: ['Solución fría para irrigar', 'Bajar el calor del cemento mientras endurece.'],
+  cuenco: ['Recipiente con solución salina', 'Mantener húmedo lo que se vuelve a colocar.'], esponja: ['Esponja hemostática', 'Frenar un sangrado chico por compresión.'], microporta: ['Portaagujas de microcirugía', 'Coser con hilos muy finos, bajo microscopio.']
 });
 
 /* ---------- cirugías ---------- */
 const PIEL = ['Cierre', 'Se cierra la piel. El ayudante presenta el borde.', ['dcd', 'adson'], 'Los dientes sostienen la piel sin aplastarla.'], REC = (q, por) => ['Seguridad', q, ['recuento'], por];
 const CAMPOS = [['Preparación', 'Hay que pintar la zona operatoria con antiséptico.', ['aro'], 'La gasa va montada y esa pinza no vuelve a la mesa.'], ['Preparación', 'Los campos están colocados y hay que fijarlos.', ['backhaus'], 'Una vez puesta no se cambia de lugar: la punta quedó contaminada.']];
 D.CIRUGIAS.push(
+  { id: 'subdural', e: 'neuro', n: 'Evacuación de hematoma subdural', m: 'Procedimientos Quirúrgicos II, unidad 17', sobra: ['histero', 'gosset', 'babcock', 'alligator'], p: [...CAMPOS,
+    ['Diéresis', 'Incisión del cuero cabelludo.', ['b4', 'b3'], 'Tené listo lo que sigue: el borde sangra enseguida.'],
+    ['Hemostasia', 'Sangra todo el borde de la piel.', ['raney', 'kelly'], 'Los clips se ponen en fila y se cuentan. También se usan pinzas Kelly.'],
+    ['Disección', 'Se separa el periostio del hueso.', ['legra'], 'Queda el hueso limpio para perforar.'],
+    ['Diéresis', 'Se hacen los orificios en el cráneo.', ['trepano'], 'Se irriga mientras gira.'],
+    ['Disección', 'Antes de cortar entre los orificios, se despega la duramadre.', ['penfield'], 'Si queda pegada, el corte la puede romper.'],
+    ['Diéresis', 'Se une un orificio con otro para levantar el hueso.', ['craneotomo'], 'También se puede hacer con la sierra de Gigli.'],
+    ['Seguridad', 'El cirujano te da la plaqueta de hueso. Se va a volver a colocar.', ['cuenco'], 'Húmeda, protegida y en la mesa auxiliar. No va con las piezas para patología.'],
+    ['Diéresis', 'El coágulo está debajo de la duramadre: hay que abrirla.', ['b3'], 'Es la diferencia con el epidural, que está por encima. El corte se completa con tijera.'],
+    ['Operación', 'Se ve la sangre acumulada. Hay que sacarla con suavidad.', ['frazier'], 'Aspiración fina, siempre junto con irrigación.'],
+    ['Operación', 'Se lava el espacio mientras se aspira.', ['irrigacion'], 'Tibia. La fría se usa para otra cosa: para el calor del cemento.'],
+    ['Hemostasia', 'Sangra una vena chica sobre la corteza.', ['bipolar'], 'Puntas limpias y campo húmedo.'],
+    ['Seguridad', 'Hay que cubrir la corteza mientras se revisa.', ['cotonoide'], 'Húmedos, con el hilo a la vista. Se cuentan.'],
+    REC('El cirujano va a cerrar la duramadre.', 'Se cuenta antes de cerrar cada cavidad: cotonoides, agujas y gasas.'),
+    ['Cierre', 'Se sutura la duramadre.', ['porta'], 'Con hilo fino. Después se fija la plaqueta y se cierra por planos.'], PIEL] },
+  { id: 'craneoplastia', e: 'neuro', n: 'Craneoplastia con cemento acrílico', m: 'Procedimientos Quirúrgicos II, unidad 17', sobra: ['histero', 'doyen', 'craneotomo', 'frazier'], p: [...CAMPOS,
+    ['Diéresis', 'Incisión del cuero cabelludo. Debajo hay una zona sin hueso.', ['b4', 'b3'], 'Ahí no hay nada duro que frene la hoja: el cerebro está justo debajo.'],
+    ['Hemostasia', 'Sangra el borde de la piel.', ['raney', 'kelly'], 'Se cuentan al colocarlos y al sacarlos.'],
+    ['Disección', 'Hay cicatriz pegada al borde del hueso y a la duramadre. Se libera.', ['penfield', 'legra'], 'Con suavidad, hasta ver todo el borde del defecto.'],
+    ['Seguridad', 'Antes del cemento, hay que proteger la duramadre.', ['cotonoide', 'compresa'], 'Húmedos. Protegen del calor y sirven de apoyo para dar la forma.'],
+    ['Operación', 'El cirujano está listo para moldear la pieza.', ['cemento'], 'Se mezclan el polvo y el líquido justo en ese momento. Queda una pasta que endurece rápido: no la prepares antes de que la pidan.'],
+    ['Seguridad', 'El cemento empieza a endurecer y levanta temperatura.', ['fria'], 'Se irriga con solución fría para no quemar los tejidos. Es la excepción: en el resto de la cirugía va tibia.'],
+    ['Operación', 'La pieza endureció. Hay que emparejar los bordes.', ['gubia'], 'Los restos se retiran del campo.'],
+    ['Diéresis', 'Se hacen agujeros en el borde de la pieza y del hueso.', ['taladro'], 'Por ahí pasa lo que la va a fijar.'],
+    ['Cierre', 'Hay que fijar la pieza al cráneo.', ['porta', 'placa'], 'Con puntos por los agujeros. Muchos equipos usan miniplacas y tornillos.'],
+    REC('La pieza está fija y se va a cerrar.', 'Ojo con los cotonoides que quedaron debajo como protección.'), PIEL] },
+  { id: 'nervio', e: 'neuro', n: 'Sutura de un nervio (neurorrafia)', m: 'Neurocirugía', sobra: ['kocher', 'gosset', 'raney', 'gubia'], p: [...CAMPOS,
+    ['Diéresis', 'Incisión de piel sobre el nervio lesionado.', ['b3'], 'Mango 3 con hoja 15.'],
+    ['Separación', 'Hace falta mantener abierta la herida.', ['weitlaner', 'senn'], 'Chicos y superficiales. No se apoyan sobre el nervio.'],
+    ['Disección', 'Se buscan los dos cabos del nervio y se los libera de la cicatriz.', ['metz'], 'Se respetan los vasos finos que lo alimentan.'],
+    ['Hemostasia', 'Sangra un punto pegado al nervio. El cirujano no quiere usar corriente.', ['esponja', 'cotonoide'], 'Se comprime con suavidad. El calor de la corriente lastima las fibras.'],
+    ['Diéresis', 'Hay que emparejar cada cabo con un corte limpio.', ['b3'], 'Hoja nueva, con el nervio apoyado sobre una tablita estéril y bajo microscopio.'],
+    ['Operación', 'Los cabos no llegan a tocarse. Se trae un tramo de otro nervio y te lo dan.', ['cuenco'], 'Suele ser el sural, de la pierna. Se guarda en solución salina y se avisa en voz alta qué es.'],
+    ['Síntesis', 'Bajo microscopio, se cose el nervio.', ['microporta'], 'Hilo 8-0, casi invisible. Se entrega en la mano, sin que tenga que levantar la vista.'],
+    REC('La reparación está lista y se va a cerrar.', 'Las agujas de microcirugía se pierden con facilidad: se cuentan una por una.'),
+    ['Cierre', 'Se cierra el plano de abajo de la piel.', ['porta'], 'Ya sin microscopio, con el portaagujas común.'], PIEL] },
   { id: 'laminec', e: 'neuro', n: 'Laminectomía lumbar por hernia de disco', m: 'Neurocirugía', sobra: ['raney', 'histero', 'doyen', 'craneotomo'], p: [...CAMPOS,
     ['Diéresis', 'Incisión de piel a lo largo de la línea media de la espalda.', ['b4', 'b3'], 'Incisión recta sobre las vértebras a tratar. Se pasa al bisturí de profundidad para seguir.'],
     ['Hemostasia', 'Sangran vasos del celular y del músculo.', ['kelly', 'crile', 'electro'], 'Pinza hemostática y electrobisturí. El músculo sangra en muchos puntos chicos.'],
@@ -229,7 +267,32 @@ Cl.TERMINOS.push(['Flebo-', 'Vena', 'Flebectomía'], ['Condro-', 'Cartílago', '
 Cl.GLOSARIO.push(['Arteriotomía', 'Apertura de una arteria.'], ['Circulación extracorpórea', 'Una máquina reemplaza por un rato al corazón y a los pulmones.'], ['Conversión', 'Pasar de una cirugía con cámara a una abierta.'], ['Escariar', 'Agrandar un hueco del hueso para que entre un implante.'], ['Estasis', 'Sangre que se queda quieta en las venas.'], ['Isquemia', 'Falta de sangre en un tejido.'], ['Osteosíntesis', 'Fijar un hueso roto con placas, tornillos o clavos.'], ['Pedículo', 'Conjunto de vasos por donde entra y sale la sangre de un órgano.'], ['Radioscopía', 'Radiografía en movimiento, en el momento.'], ['Shunt', 'Desvío que mantiene el paso de un líquido o de la sangre.']);
 Cl.GLOSARIO.sort((a, b) => a[0].localeCompare(b[0], 'es'));
 
+/* Van al final: el progreso guardado usa el número de pregunta */
+D.PREGUNTAS.push(
+  [16, '¿Qué animal elimina los huevos que causan la hidatidosis?', 'El perro', ['El gato', 'La vinchuca', 'El mosquito'], 'Los elimina con la materia fecal. Se infecta al comer vísceras crudas con quistes.', 'Glosario de Salud, «Hidatidosis»'],
+  [16, '¿Dónde se forman más seguido los quistes hidatídicos?', 'En hígado y pulmones', ['En los huesos de la mano', 'En la vejiga', 'En la piel'], 'Los grandes pueden necesitar cirugía.', 'Glosario de Salud, «Hidatidosis»'],
+  [16, '¿Qué parásito causa la enfermedad de Chagas?', 'Trypanosoma cruzi', ['Echinococcus granulosus', 'Toxoplasma gondii', 'Taenia solium'], 'Es un protozoo. Con los años puede dañar el corazón y agrandar el esófago o el colon.', 'Resumen de Microbiología, p. 55'],
+  [16, 'Además de la vinchuca, el Chagas se puede transmitir por…', 'Transfusión, trasplante o embarazo', ['Un apretón de manos', 'La tos', 'La ropa limpia'], 'También por comida contaminada.', 'Resumen de Microbiología, p. 55'],
+  [18, 'En la Argentina, ¿quién puede certificar una muerte por criterio encefálico?', 'Dos médicos, uno de ellos neurólogo o neurocirujano', ['Un solo médico', 'El equipo que hace la ablación', 'El director del hospital'], 'Ninguno de los dos puede ser parte del equipo de ablación o implante.', 'Ley 27.447, «Artículo 37»'],
+  [18, 'Una persona de 30 años murió y nunca dejó escrito si quería donar. Según la ley…', 'Puede ser donante', ['No puede ser donante', 'Decide el cirujano', 'Hay que esperar 30 días'], 'Alcanza con ser mayor de 18 y no haber dejado oposición expresa. El equipo a cargo verifica la voluntad.', 'Ley 27.447, «Artículo 33»'],
+  [18, '¿Hasta cuándo puede arrepentirse un donante vivo?', 'Hasta el momento mismo de la cirugía', ['Hasta firmar el consentimiento', 'Hasta un mes antes', 'No puede'], 'Arrepentirse no le genera ninguna obligación.', 'Ley 27.447, «Artículo 27»'],
+  [15, '¿En qué se diferencia la craneoplastia de la craneotomía?', 'Repara un hueso que falta', ['Abre el cráneo por primera vez', 'Drena el ventrículo', 'Saca un disco'], 'La craneotomía abre y repone el hueso en la misma cirugía.', 'Clínica Universidad de Navarra, «Craneoplastia»'],
+  [15, '¿Por qué se irriga con solución fría mientras endurece el cemento acrílico?', 'Porque levanta calor y puede quemar', ['Para que pegue mejor', 'Para que no se vea', 'Para esterilizarlo'], 'El calor viene de la reacción química de la mezcla.', 'Manual de neurocirugía, p. 19'],
+  [15, '¿Qué hace el clip en un aneurisma cerebral?', 'Le cierra el cuello para que no entre sangre', ['Corta la arteria', 'Drena el líquido cefalorraquídeo', 'Se saca antes de cerrar'], 'Queda puesto para siempre. Por eso se registra el modelo: importa para futuras resonancias.', 'Clínica Universidad de Navarra, «Clip de aneurismas»']);
+N('parasitos', 'Parásitos que llegan al quirófano', 'Microbiología', 'Ministerio de Salud (hidatidosis y toxoplasmosis), Resumen final de Microbiología (p. 54 a 71) y programa de la UBA, unidades 13 y 14', [
+  ['Qué es un parásito', 'Un ser que vive a costa de otro. Algunos tienen una sola célula, los protozoos. Otros son gusanos, los helmintos.'], ['Hidatidosis', 'El perro elimina los huevos. Si una persona los traga, se forman quistes, sobre todo en hígado y pulmón. Los grandes pueden operarse.'],
+  ['El quiste no se tiene que romper', 'Si se vuelca, puede sembrar el parásito en otro lado y causar una reacción grave. Protegé el campo, tené lista la aspiración y preguntá antes qué se va a usar.'], ['Chagas', 'Es un protozoo que transmite la vinchuca. También pasa por transfusión, trasplante o embarazo. Con los años puede afectar el corazón y agrandar el esófago o el colon.'],
+  ['Toxoplasmosis', 'Llega por carne mal cocida o por agua y verduras contaminadas. Preocupa en el embarazo y en personas trasplantadas.'], ['Tu parte', 'Con sangre o tejidos, las precauciones son las mismas con todos los pacientes, se sepa o no que tienen un parásito.']],
+  [['Operan un quiste hidatídico. ¿Qué es lo que más hay que evitar?', 'Que se vuelque el contenido', ['Que se enfríe', 'Que lo vea el paciente', 'Que quede húmedo'], 'Puede diseminar el parásito y causar una reacción grave.'], ['La hidatidosis se previene…', 'No dando achuras crudas a los perros', ['Matando mosquitos', 'Usando barbijo en la calle', 'Tomando antibióticos'], 'Así se corta el ciclo.'], ['¿Cuál de estos es un protozoo?', 'El que causa el Chagas', ['La tenia', 'El oxiuro', 'El de la hidatidosis'], 'Los otros tres son gusanos.']]);
+N('trasplante', 'Donación y trasplante', 'Especialidades', 'Ley 27.447 (artículos 27, 31 a 39) y apunte «Trasplante de órganos» del Drive (p. 2 a 6)', [
+  ['Qué se trasplanta', 'Órganos: riñón, hígado, pulmón, corazón, páncreas e intestino. Tejidos: córnea, piel, hueso y válvulas del corazón.'], ['Quién puede donar', 'Todo mayor de 18 años que no haya dejado escrito que se opone. En menores, deciden sus padres o representantes.'],
+  ['Primero, certificar la muerte', 'Si es por criterio encefálico, firman dos médicos y al menos uno es neurólogo o neurocirujano. No pueden ser del equipo de ablación ni del de implante.'], ['Ablación e implante', 'Ablación es sacar el órgano del donante. Implante es colocarlo en quien lo recibe. Suelen ser dos equipos, dos mesas y dos recuentos.'],
+  ['El tiempo corre', 'El órgano viaja frío, estéril e identificado. La mesa que lo recibe tiene que estar lista antes de que llegue.'], ['Respeto', 'La ley pide trato digno al cuerpo y cuidar cómo queda. Se cierra con el mismo cuidado que en cualquier cirugía.']],
+  [['Sacar el órgano del donante se llama…', 'Ablación', ['Implante', 'Biopsia', 'Drenaje'], 'El implante es colocarlo en el receptor.'], ['¿Quién no puede certificar la muerte del donante?', 'El equipo de trasplante', ['Un neurólogo', 'Un neurocirujano', 'Dos médicos juntos'], 'Evita cualquier conflicto de intereses.'], ['¿Cuál de estos es un tejido y no un órgano?', 'La córnea', ['El riñón', 'El hígado', 'El páncreas'], 'También la piel, el hueso y las válvulas.']]);
+Cl.GLOSARIO.push(['Ablación', 'Extracción de un órgano para trasplante.'], ['Craneoplastia', 'Reparación de una parte del cráneo que falta.'], ['Neurorrafia', 'Sutura de un nervio cortado.']);
+Cl.GLOSARIO.sort((a, b) => a[0].localeCompare(b[0], 'es'));
+
 /* Para agrupar las cirugías en Practicar */
-D.ESPECIALIDADES = { General: ['apendice', 'hernia', 'vesicula', 'intestino', 'mama'], Ginecología: ['cesarea', 'histerectomia'], 'Traumatología': ['cadera', 'tobillo', 'carpo'], 'Urología': ['nefrectomia', 'rtu'], 'Tórax y vasos': ['lobectomia', 'coronario', 'carotida', 'varices'], 'Cabeza y cuello': ['tiroides', 'traqueo', 'amigdalas', 'catarata'], 'Neurocirugía': ['craneo', 'valvula', 'laminec'] };
+D.ESPECIALIDADES = { General: ['apendice', 'hernia', 'vesicula', 'intestino', 'mama'], Ginecología: ['cesarea', 'histerectomia'], 'Traumatología': ['cadera', 'tobillo', 'carpo'], 'Urología': ['nefrectomia', 'rtu'], 'Tórax y vasos': ['lobectomia', 'coronario', 'carotida', 'varices'], 'Cabeza y cuello': ['tiroides', 'traqueo', 'amigdalas', 'catarata'], 'Neurocirugía': ['craneo', 'subdural', 'craneoplastia', 'valvula', 'laminec', 'nervio'] };
 for (const m of D.PROGRAMA.materias) { if (m[1] === 'Anatomía') m[3] = 'Láminas de anatomía quirúrgica'; if (m[1] === 'Fisiología') m[3] = 'Clases, preguntas y secuencias'; if (m[1].startsWith('Microbiología')) m[3] = 'Clases y preguntas'; if (m[1] === 'Procedimientos Quirúrgicos I') m[3] = 'Cirugías de general, ginecología y derivación ventriculoperitoneal'; if (m[1] === 'Procedimientos Quirúrgicos II') m[3] = 'Cirugías de especialidades: traumatología, urología, tórax, vascular y neurocirugía' }
 }

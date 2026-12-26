@@ -329,9 +329,11 @@ const FUENTES = {
   Montilla: 'Montilla, M. (2019) Instrumentos quirúrgicos utilizados en cirugías ginecológicas. Hospital Universitario de Caracas, Universidad Central de Venezuela.',
   'Herrera y Pinales': 'Herrera, D.; Pinales, V. Instrumental de neurocirugía. Presentación de estudiantes. El cuidado de la corteza sale de Neurocirugía: manual de procedimientos, sin autor a la vista.',
   'Manual de neurocirugía': 'Neurocirugía. Manual de procedimientos. Sin autor ni año a la vista. Página del PDF.',
+  'Ley 27.447': 'Argentina. Ley 27.447 de Trasplante de Órganos, Tejidos y Células. https://www.argentina.gob.ar/normativa/nacional/ley-27447-312715/texto',
+  'Glosario de Salud': 'Ministerio de Salud (Argentina). Glosario de Salud. https://www.argentina.gob.ar/salud/glosario/hidatidosis',
   'Torrealba y Oliva': 'Torrealba, N.; Oliva, F. (2001) Aspectos básicos de anestesiología para personal de enfermería. Maracay. Habla de las jeringas de anestesia.',
   Saldaña: 'Saldaña Ambulódegui, E. Manual de instrumentación quirúrgica. Material de curso; no dice de qué institución ni de qué año. Habla de la zona neutra para las agujas.',
-  'Resumen de Microbiología': 'Resumen final de Microbiología. Apunte de estudiantes, sin autor a la vista. Habla de muestras de heridas quirúrgicas y biopsias.',
+  'Resumen de Microbiología': 'Resumen final de Microbiología. Apunte de estudiantes, sin autor a la vista.',
   Antioquia: 'Universidad de Antioquia (2021) VI Curso de Actualización en Neurocirugía. Medellín.',
   /* de la web: se cita la página del PDF o el nombre del artículo */
   'Res. 28/2012': 'Ministerio de Salud (Argentina). Resolución 28/2012: Listado de verificación para la cirugía segura y su manual de uso. https://e-legis-ar.msal.gov.ar/htdocs/legisalud/migration/pdf/18959.pdf',

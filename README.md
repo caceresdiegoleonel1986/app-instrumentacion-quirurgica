@@ -7,7 +7,7 @@ App para practicar instrumentación quirúrgica, siguiendo los temas de la Tecni
 ## Qué hace
 
 - **Ronda del día:** 12 ejercicios mezclados. Lo que se erra vuelve al final y también antes en los días siguientes.
-- **Aprender:** 20 clases cortas con tres preguntas cada una (también de microbiología y fisiología), posiciones del paciente, glosario y las piezas que arman los nombres de las cirugías.
+- **Aprender:** 22 clases cortas con tres preguntas cada una (también de microbiología y fisiología), posiciones del paciente, glosario y las piezas que arman los nombres de las cirugías.
 - **Anatomía:** 19 láminas para tocar (abdomen, tórax, corazón, vía urinaria, cadera, pierna, mano, cuello, boca, ojo, mama, cabeza, vértebra y otras) y un ejercicio para ubicar cada parte.
 - **Cirugías:** 22, de siete especialidades. Cada una tiene ficha previa, elección del material, mesa ordenada por sectores y pasaje paso a paso.
 - **El pasaje se puede hacer más difícil:** el cirujano cuenta qué pasa o pide por el nombre, con voz (la del navegador) o sin ver el texto, contra reloj y con imprevistos en el medio.
@@ -35,6 +35,6 @@ tests/             pruebas del contenido y recorrido en el navegador
 docs/fuentes.md    de dónde salió cada cosa
 ```
 
-Probar: `node tests/calculos.mjs`, y con `node tests/servidor.mjs` abierto, `node tests/recorrido.mjs` (con una palabra al final corre solo esa parte). Al cambiar algo de `public/`, subir el número de `mesa-8` en `sw.js` para que llegue a quienes ya la instalaron.
+Probar: `node tests/calculos.mjs`, y con `node tests/servidor.mjs` abierto, `node tests/recorrido.mjs` (con una palabra al final corre solo esa parte). Al cambiar algo de `public/`, subir el número de `mesa-9` en `sw.js` para que llegue a quienes ya la instalaron.
 
 Publicar: Cloudflare Pages, carpeta `public`, sin comando de compilación. No usa base de datos: el progreso queda en cada navegador.
