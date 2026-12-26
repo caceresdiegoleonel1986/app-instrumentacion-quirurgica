@@ -306,7 +306,172 @@ N('trasplante', 'Donación y trasplante', 'Especialidades', 'Ley 27.447 (artícu
 Cl.GLOSARIO.push(['Ablación', 'Extracción de un órgano para trasplante.'], ['Craneoplastia', 'Reparación de una parte del cráneo que falta.'], ['Neurorrafia', 'Sutura de un nervio cortado.']);
 Cl.GLOSARIO.sort((a, b) => a[0].localeCompare(b[0], 'es'));
 
+/* ---------- tanda del Fuller: neurocirugía, pediátrica, plástica y rodilla ---------- */
+Object.assign(D.INSTRUMENTAL, {
+  nasal: ['Espéculo nasal', ['separacion'], 'Mantener abierta la nariz para ver y trabajar adentro.', 'Dos valvas finas y largas, como un pico, que se abren al apretar las ramas.', 'Fuller, p. 1049'],
+  ganchopiel: ['Gancho de piel', ['separacion'], 'Levantar el borde de la piel sin aplastarlo.', 'Mango fino que termina en uno o dos ganchitos con punta.', 'Fuller, p. 981'],
+  hipofisis: ['Pinza gubia para hipófisis', ['dieresis', 'prension'], 'Sacar mucosa, hueso fino o tumor de a pedacitos, en un lugar profundo.', 'Caño largo y fino, con una boca chica en forma de cuchara en la punta.', 'Fuller, p. 1049 y 1050'],
+  microtijera: ['Microtijera', ['dieresis', 'diseccion'], 'Cortar membranas muy finas bajo microscopio.', 'Mango largo a resorte, sin anillas, con hojas mínimas en la punta.', 'Fuller, p. 1041 y 1050'],
+  iris: ['Tijera de iris', ['dieresis'], 'Recortes delicados, como el borde de un injerto de piel.', 'Chica, con anillas y hojas cortas de punta aguda.', 'Fuller, p. 755']
+});
+Object.assign(D.MATERIAL, {
+  clipaneur: ['Clip de aneurisma, en su aplicador', 'Cerrar el cuello del aneurisma.'], aspaguja: ['Jeringa con aguja muy fina', 'Vaciar el aneurisma ya cerrado.'], ferulas: ['Férulas nasales', 'Mantener derecho el tabique mientras cicatriza.'],
+  dermatomo: ['Dermátomo', 'Sacar una lámina pareja de piel.'], mallador: ['Mallador de piel', 'Hacerle cortes al injerto para convertirlo en una red.'], grapadora: ['Grapadora de piel', 'Fijar o cerrar piel con grapas.'], aposito: ['Apósito', 'Cubrir y proteger la herida.'],
+  bloque: ['Guía de corte', 'Marcar por dónde y en qué ángulo va la sierra.'], rodilla: ['Prótesis de rodilla', 'Reemplazar las superficies gastadas de la rodilla.']
+});
+D.MATERIAL.cemento[1] = 'Fijar una prótesis o moldear una pieza para tapar un defecto del hueso.';
+D.CIRUGIAS.push(
+  { id: 'tumor', e: 'neuro', n: 'Craneotomía por tumor cerebral', m: 'Procedimientos Quirúrgicos II, unidad 17', sobra: ['histero', 'doyen', 'babcock', 'gosset'], p: [CAMPOS[0],
+    ['Preparación', 'Hay que dibujar la incisión y los orificios.', ['rotulador'], 'Después se suele infiltrar lidocaína con adrenalina, para que el cuero cabelludo sangre menos.'],
+    ['Diéresis', 'Incisión curva del cuero cabelludo.', ['b4', 'b3'], 'Tené muchas gasas chicas: el ayudante comprime el borde con los dedos.'],
+    ['Hemostasia', 'Sangra el borde del cuero cabelludo.', ['raney'], 'Si se cargan a mano, prepará dos aplicadores: uno se usa mientras cargás el otro.'],
+    ['Disección', 'Hay que despegar el periostio del hueso.', ['legra'], 'El colgajo de piel queda cubierto con una gasa húmeda.'],
+    ['Diéresis', 'Se hacen los orificios en el hueso.', ['trepano'], 'Irrigá la punta todo el tiempo: la fricción quema el hueso.'],
+    ['Disección', 'Por los orificios se despega la duramadre.', ['penfield'], 'Así el corte que sigue no la rompe.'],
+    ['Diéresis', 'Se corta el hueso entre un orificio y otro.', ['craneotomo'], 'Lleva un protector en la punta para cuidar la duramadre.'],
+    ['Seguridad', 'El cirujano te pasa la plaqueta de hueso.', ['cuenco'], 'Agarrala firme. Queda a tu cargo: húmeda, identificada y lejos del resto del instrumental.'],
+    ['Hemostasia', 'Sangra el borde del hueso.', ['cera'], 'Tenela lista desde que empieza a girar el motor.'],
+    ['Diéresis', 'Se abre la duramadre.', ['b3', 'metz'], 'Primero un corte chico con hoja 15 y después tijera. Tené listos los puntos de seda 4-0 para sostenerla abierta.'],
+    ['Operación', 'El tumor está a la vista. Se saca de a poco.', ['cureta', 'hipofisis'], 'Muchas veces con microscopio. También hay un aspirador ultrasónico que lo fragmenta.'],
+    ['Operación', 'La sangre tapa el lecho del tumor.', ['frazier'], 'Fina y con la fuerza regulada con el dedo.'],
+    ['Seguridad', 'Te entregan un pedacito del tumor.', ['cubeta'], 'Puede ir a congelación. Se identifica apenas la recibís y sale enseguida.'],
+    ['Hemostasia', 'Sangra un vaso chico en el lecho.', ['bipolar'], 'Puntas limpias y campo húmedo.'],
+    ['Seguridad', 'Salió el tumor. Se lava la cavidad.', ['irrigacion'], 'Tibia, con jeringa.'],
+    REC('Se va a cerrar la duramadre.', 'Cotonoides, agujas, clips y gasas. Los cotonoides se confunden con el tejido.'),
+    ['Cierre', 'Se repone la plaqueta y hay que fijarla.', ['placa'], 'Al devolverla, no la sueltes hasta que el cirujano la tenga firme.'],
+    ['Cierre', 'Se sutura la galea.', ['porta'], 'Después se sacan los clips y se cuentan.'], PIEL] },
+  { id: 'aneurisma', e: 'neuro', n: 'Clipado de aneurisma cerebral', m: 'Procedimientos Quirúrgicos II, unidad 17', sobra: ['histero', 'doyen', 'cobb', 'gosset'], p: [CAMPOS[0],
+    ['Diéresis', 'Incisión del cuero cabelludo.', ['b4', 'b3'], 'La cabeza está fija con tres clavijas: no se puede mover nada.'],
+    ['Hemostasia', 'Sangra el borde de la piel.', ['raney'], 'Se cuentan al ponerlos y al sacarlos.'],
+    ['Diéresis', 'Los orificios están hechos. Se corta el hueso.', ['craneotomo'], 'Con irrigación. La plaqueta se guarda húmeda e identificada.'],
+    ['Diéresis', 'Se abre la duramadre.', ['b3', 'metz'], 'Desde acá se trabaja con microscopio, vestido con su funda estéril.'],
+    ['Seguridad', 'Antes de separar, hay que proteger el cerebro.', ['cotonoide'], 'Húmedos, debajo de cada lámina del separador.'],
+    ['Separación', 'Hay que sostener el cerebro con suavidad.', ['espatula'], 'Va montada en un brazo fijo. Cada tanto se afloja, para que le llegue sangre al tejido.'],
+    ['Disección', 'Se abre la aracnoides.', ['microtijera'], 'Sale líquido cefalorraquídeo y el cerebro se relaja.'],
+    ['Operación', 'La cánula de aspiración se tapó con un coágulo.', ['frazier'], 'Tené varias preparadas y cambiala al instante.'],
+    ['Operación', 'Se ve el cuello del aneurisma.', ['clipaneur'], 'No lo abras para probar: pierde fuerza. Solo lo abre el cirujano, justo antes de colocarlo. Tené otro temporario cargado por si se rompe.'],
+    ['Operación', 'El clip está puesto. Hay que comprobar que no entra sangre.', ['aspaguja'], 'Se vacía el saco. Si no se vuelve a llenar, el clip cierra bien.'],
+    ['Hemostasia', 'Sangra un vaso chico.', ['bipolar'], 'De punta fina, para microscopio.'],
+    REC('Se va a cerrar la duramadre.', 'Contá también los clips: los abiertos, los colocados y los descartados.'),
+    ['Cierre', 'Se fija la plaqueta.', ['placa'], 'El modelo del clip y el de las placas van al registro de implantes.'],
+    ['Cierre', 'Se sutura la galea.', ['porta'], 'Las clavijas se sacan antes de que despierte.'], PIEL] },
+  { id: 'hipofisis', e: 'neuro', n: 'Cirugía de hipófisis por la nariz', m: 'Procedimientos Quirúrgicos II, unidad 17', sobra: ['histero', 'balfour', 'raney', 'gosset'], p: [
+    ['Preparación', 'Hay que pintar la cara, la nariz y una zona chica del abdomen.', ['aro'], 'Son dos campos: del abdomen va a salir un poco de grasa.'],
+    ['Diéresis', 'Primero, el abdomen: incisión chica debajo del ombligo.', ['b3'], 'Va antes que la nariz: se trabaja de lo limpio a lo contaminado.'],
+    ['Disección', 'Hay que separar un poco de grasa.', ['metz', 'electro'], 'Va a servir de tapón al final.'],
+    ['Seguridad', 'Te entregan la grasa.', ['cuenco'], 'Queda húmeda y rotulada. La herida del abdomen se cierra y se cubre.'],
+    ['Separación', 'Ahora la nariz. Hay que ver el fondo.', ['nasal'], 'Con gasas o cotonoides adentro: contá cada uno que entra.'],
+    ['Seguridad', 'Va a entrar el equipo de rayos para confirmar el lugar.', ['funda'], 'Todos con delantal plomado.'],
+    ['Diéresis', 'Hay que abrir el hueso del seno esfenoidal.', ['taladro', 'hipofisis'], 'Hueso y cartílago se guardan húmedos: se usan para reconstruir.'],
+    ['Diéresis', 'Se incide la duramadre.', ['b3'], 'Hoja 11, en un mango largo en bayoneta.'],
+    ['Disección', 'Hay que ampliar esa apertura.', ['microtijera'], 'En ángulo, para no tapar la visión.'],
+    ['Seguridad', 'Antes de seguir, sale una muestra del tumor.', ['cubeta'], 'Va a congelación, para confirmar que es la hipófisis.'],
+    ['Operación', 'Se saca el tumor.', ['cureta', 'hipofisis'], 'Curetas en anillo, sin filo: al lado pasan las carótidas y los nervios del ojo.'],
+    ['Hemostasia', 'Sangra el lecho.', ['bipolar', 'cotonoide', 'esponja'], 'Las tres sirven, y suelen usarse juntas.'],
+    REC('Se va a cerrar el fondo.', 'Lo que entró en la nariz tiene que salir. Si hay una gasa en la garganta, recordáselo a anestesia.'),
+    ['Cierre', 'Hay que tapar el fondo con la grasa y el cartílago guardados.', ['cuenco'], 'Si no queda sellado, se escapa líquido cefalorraquídeo.'],
+    ['Síntesis', 'Se sutura la mucosa.', ['porta'], 'Hilo absorbible.'],
+    ['Cierre', 'Hay que mantener derecho el tabique.', ['ferulas'], 'Después puede ir un taponamiento.']] },
+  { id: 'labio', n: 'Reparación de labio leporino', m: 'Cirugía pediátrica', sobra: ['histero', 'balfour', 'kocher', 'volkmann'], p: [
+    ['Preparación', 'Se marcan los puntos de referencia y las incisiones.', ['rotulador'], 'Se hace antes de pintar: un milímetro se nota toda la vida.'],
+    ['Preparación', 'Hay que pintar la cara.', ['aro'], 'Solución tibia: un bebé pierde calor muy rápido.'],
+    ['Diéresis', 'Incisión por el borde del labio.', ['b3'], 'Hoja 11, por la línea dibujada.'],
+    ['Separación', 'Hay que levantar el borde de la piel.', ['ganchopiel'], 'De uno o dos dientes. Se entrega con la punta protegida.'],
+    ['Hemostasia', 'Sangra un punto.', ['electro', 'bipolar'], 'Con electrodo de retorno pediátrico. Nunca se corta para achicarlo.'],
+    ['Diéresis', 'Se tallan los colgajos que van a cerrar la fisura.', ['b3'], 'Hoja 11 o 15. Del otro lado se repite lo mismo.'],
+    REC('Los colgajos llegan sin tensión y se va a cerrar.', 'Las gasas son chicas y la boca es un buen lugar para perderlas.'),
+    ['Síntesis', 'Se sutura por planos: mucosa y músculo.', ['porta'], 'Hilo absorbible y fino.'],
+    ['Cierre', 'Se cierra la piel. El ayudante presenta el borde.', ['adson'], 'Fina y con dientes chicos. Con hilo que se absorbe rápido no hay que sacar puntos.'],
+    ['Cierre', 'Terminó la sutura.', ['aposito'], 'O una férula chica, según el equipo.']] },
+  { id: 'injerto', n: 'Injerto de piel parcial', m: 'Cirugía plástica', sobra: ['histero', 'balfour', 'gosset', 'babcock'], p: [
+    ['Preparación', 'Hay que pintar la zona que da la piel y la que la recibe.', ['aro'], 'Dos zonas, dos juegos de campos. No se mezclan.'], CAMPOS[1],
+    ['Diéresis', 'La herida que recibe tiene tejido que no está sano.', ['b3', 'b4'], 'Se retira hasta ver tejido vivo: sobre tejido muerto, el injerto no prende.'],
+    ['Diéresis', 'La piel sana está lubricada y tensa. Se toma el injerto.', ['dermatomo'], 'Se entrega con la profundidad en 0: la elige el cirujano.'],
+    ['Prensión', 'La lámina de piel va saliendo por atrás del aparato.', ['adson', 'dsd'], 'Se levanta con suavidad, sin estirarla.'],
+    ['Hemostasia', 'Sangra la zona de donde salió la piel.', ['compresa'], 'Con solución salina, sola o con adrenalina si la piden. Rotulada.'],
+    ['Operación', 'El injerto tiene que cubrir más superficie.', ['mallador'], 'La cara externa va hacia arriba. Los cortes también dejan salir el líquido.'],
+    ['Seguridad', 'Todavía no se coloca. ¿Dónde lo guardás?', ['cuenco'], 'Húmedo pero no empapado, tapado y a la vista: es una de las cosas que más se tiran por error.'],
+    ['Diéresis', 'El injerto está apoyado y sobra un borde.', ['iris'], 'Tijera fina y curva.'],
+    ['Síntesis', 'Hay que fijarlo a la piel de alrededor.', ['grapadora', 'porta'], 'En cara y manos se sutura. En zonas menos visibles se pueden usar grapas.'],
+    REC('Se van a cubrir las dos heridas.', 'Son dos campos: contá las gasas de cada uno.'),
+    ['Cierre', 'Hay que apretar el injerto contra su lecho.', ['aposito'], 'Si se junta sangre debajo, no prende. Se puede atar encima con los hilos largos del borde.']] },
+  { id: 'rodilla', n: 'Reemplazo total de rodilla', m: 'Traumatología', sobra: ['histero', 'babcock', 'balfour', 'lahey'], p: [...CAMPOS,
+    ['Diéresis', 'Incisión por delante de la rodilla.', ['b4'], 'Incisión larga: mango 4.'], ['Hemostasia', 'Sangran los bordes.', ['electro'], 'Corta y coagula.'],
+    ['Separación', 'Se corre la rótula y hay que exponer la articulación.', ['hohmann'], 'Apoyados en el hueso protegen lo que está atrás.'],
+    ['Diéresis', 'Se busca el canal del fémur.', ['taladro'], 'Por ahí entra la varilla que da la alineación.'],
+    ['Operación', 'Antes de cortar el fémur, hay que marcar el ángulo.', ['bloque'], 'Se fija al hueso. Hay una para cada corte: tenelas en orden.'],
+    ['Diéresis', 'La guía está fija. Se corta el hueso.', ['sierra'], 'Oscilante. Irrigá mientras corta.'],
+    ['Exploración', 'Hay que saber qué medida de implante va.', ['calibrador'], 'Repetí la medida en voz alta. Después siguen los otros cortes y la tibia.'],
+    ['Seguridad', 'Quedaron restos de hueso.', ['irrigacion'], 'Lavado a pulsos, varias veces: los restos favorecen la infección.'],
+    ['Operación', 'La prueba quedó bien y este modelo va pegado.', ['cemento'], 'Una capa fina. Avisá a anestesia cuando se coloca. También hay modelos que entran a presión.'],
+    ['Operación', 'Hay que colocar el implante.', ['rodilla'], 'Confirmá medida y lado antes de abrir. Guantes limpios y tocarlo lo menos posible.'],
+    ['Operación', 'El componente del fémur tiene que quedar a tope.', ['martillo'], 'Siempre sobre el impactador.'],
+    REC('Se va a cerrar.', 'Sumá clavijas de las guías y piezas de prueba.'), ['Síntesis', 'Se cierran los planos profundos.', ['porta'], 'Hilo sintético absorbible.'], PIEL] }
+);
+Object.assign(Cl.FICHAS, {
+  tumor: F('Se abre el cráneo para sacar un tumor, entero o todo lo que se pueda sin dañar zonas vitales.', 'Dorsal, ventral o sentado, según el lugar del tumor. Cabeza fija', 'cabeza', 'Curva, sobre la zona del tumor', ['Imágenes a la vista.', 'Irrigación desde que empieza a girar el motor.', 'Un lugar propio y rotulado para la plaqueta de hueso.', 'La mesa queda armada hasta que el paciente sale: puede haber que reabrir.'], '1036 a 1039'),
+  aneurisma: F('Se cierra con un clip el cuello de una dilatación de una arteria del cerebro, para que no se rompa.', 'Según el lugar del aneurisma, con la cabeza fija en tres clavijas', 'cabeza', 'La de una craneotomía, casi siempre frontal o frontotemporal', ['Dos aplicadores por cada tipo de clip.', 'Un clip temporario ya cargado: la rotura puede pasar en cualquier momento.', 'Varias cánulas de aspiración finas.', 'Campo aparte si se coloca un drenaje lumbar.'], '1040 a 1043'),
+  hipofisis: F('Se saca un tumor de la hipófisis entrando por la nariz, sin abrir el cráneo.', 'Semisentado, con la cabeza fija', 'craneo', 'Por dentro de la nariz, y otra chica en el abdomen', ['Dos mesas: abdomen, limpia; nariz, contaminada.', 'Contar todo lo que se pone en la nariz y saber si hay una gasa en la garganta.', 'Microscopio y arco en C con sus fundas.', 'Semisentado hay riesgo de que entre aire en una vena: atención a lo que diga anestesia.'], '1049 y 1050'),
+  labio: F('Se cierra una fisura del labio superior, presente desde el nacimiento. Según Fuller, la primera reparación se hace a las 10 a 12 semanas de vida.', 'Decúbito dorsal, con la cabeza en un aro', 'boca', 'Sobre el borde del labio, en zigzag', ['Sala y soluciones tibias antes de que llegue el bebé.', 'Instrumental corto y fino, de plástica.', 'Toda dosis se verifica por peso, entre varios.', 'No apoyarse ni dejar peso sobre el bebé: los campos lo tapan.'], '971 y 979 a 981'),
+  injerto: F('Se pasa una lámina fina de piel sana a una zona que la perdió, por ejemplo por una quemadura.', 'Según de dónde sale la piel: dorsal para muslo, ventral para espalda o glúteos', 'pared', 'No hay incisión clásica: se toma una lámina de la superficie', ['Dermátomo armado y probado, con la hoja bien puesta.', 'Lubricante para la piel.', 'Saber dónde está el injerto en todo momento.', 'En quemados, sala más cálida: pierden calor.'], '754 y 755'),
+  rodilla: F('Se reemplazan las superficies gastadas del fémur, la tibia y la rótula. Lo más común es que sea por artrosis.', 'Decúbito dorsal, con la rodilla que se pueda doblar', 'rodilla', 'Por delante, al costado de la rótula', ['Todas las medidas del implante en la sala antes de empezar.', 'Guías de corte en el orden en que se usan.', 'Motores probados.', 'Si se usa torniquete, anotar la hora.'], '846 a 848')
+});
+Cl.CONFUNDE.push(['iris', 'westcott', 'La de iris tiene anillas. La Westcott es a resorte, como una pinza.'], ['hipofisis', 'kerrison', 'La de hipófisis muerde con una cuchara en la punta y saca tejido. La Kerrison muerde de costado, apoyada en el borde del hueso.'], ['ganchopiel', 'senn', 'El gancho tiene uno o dos dientes finos y es para el borde de la piel. El Senn tiene un rastrillo de un lado y una lámina del otro.']);
+
+N('anestesia', 'La anestesia y tu parte', 'Quirófano', 'Fuller, p. 240, 241 y 247 a 250', [
+  ['Cuatro momentos', 'La anestesia general tiene inducción, mantenimiento, despertar y recuperación. En cada uno, el equipo hace algo distinto.'],
+  ['Inducción: silencio', 'El paciente se duerme en segundos, pero todavía puede oír. No se habla de más ni se golpean cajas. La aspiración ya tiene que estar andando.'],
+  ['Mantenimiento', 'Con la vía aérea asegurada, el anestesista ajusta gases y fármacos. La relajación muscular ayuda a separar: si el abdomen se pone duro, el cirujano lo va a comentar.'],
+  ['Despertar', 'Se retira el tubo cuando vuelven los reflejos. Es un momento delicado: sin ruidos, con la aspiración a mano y sin desarmar la mesa.'],
+  ['Raquídea y epidural', 'En la raquídea, el anestésico entra en el líquido que rodea los nervios. En la epidural queda por fuera de la duramadre, se usa más cantidad y puede seguir por un catéter. Las dos pueden bajar la presión.'],
+  ['Cómo se pone el paciente', 'Sentado y encorvado, o de costado con las rodillas al pecho. Así se abren los espacios entre las vértebras. El circulante lo sostiene y lo mantiene cubierto.'],
+  ['Anestesia local: acá trabajás vos', 'Confirmás con el circulante qué droga es y en qué concentración, la rotulás y separás esas jeringas del resto. Llevás la cuenta de cuánto se usó, para decirlo cuando lo pregunten.'],
+  ['Señales de alarma', 'Con anestesia local, gusto metálico, zumbido en los oídos, hormigueo en la boca o mucha charla de golpe pueden ser una reacción tóxica. Se avisa enseguida.']],
+  [['El paciente se está durmiendo. ¿Qué hacés?', 'Trabajo en silencio', ['Cuento las cajas en voz alta', 'Le hablo fuerte para despertarlo', 'Apago la aspiración'], 'Puede seguir oyendo y malinterpretar lo que escucha.'],
+   ['¿Dónde queda el anestésico en la epidural?', 'Por fuera de la duramadre', ['Dentro del líquido cefalorraquídeo', 'En una vena', 'En el músculo'], 'En la raquídea sí entra en el líquido.'],
+   ['El cirujano infiltra anestesia local. ¿Qué dato tenés que llevar?', 'Cuánto se usó', ['La marca de la jeringa', 'La hora en que nació el paciente', 'El color del frasco'], 'Pasarse de la dosis máxima puede ser tóxico.']]);
+N('mecanicas', 'Suturas mecánicas y clips', 'Suturas', 'Fuller, p. 361, 362 y 510', [
+  ['Qué hacen', 'Ponen muchas grapas de una vez, en filas. El tejido se toca menos, la línea queda pareja y se gana tiempo.'],
+  ['Las lineales', 'Cierran en línea recta. Algunas, además, cortan entre las filas: quedan los dos lados sellados. Se usan en intestino, estómago y pulmón.'],
+  ['La circular', 'Une dos puntas de un tubo con un anillo de grapas. Es típica en la anastomosis de intestino.'],
+  ['La de piel', 'Pone una grapa por vez, para cerrar la piel o fijar un injerto.', ['grapadora']],
+  ['Antes de entregarla', 'Cartucho correcto, bien cargado y con el seguro puesto. Decí el tamaño en voz alta. Si no la conocés, mirala antes de que empiece la cirugía.'],
+  ['Después de dispararla', 'Retirá las grapas sueltas del campo: pinchan y pueden quedar adentro. Tené lista otra carga.'],
+  ['Los clips', 'Cierran un vaso o un conducto. Clip y aplicador tienen que ser del mismo tamaño. Entregalo con la punta hacia abajo y sin apretar las anillas, o el clip se cae.', ['clipadora']]],
+  [['¿Cómo se entrega una grapadora?', 'Cargada y con el seguro puesto', ['Sin cartucho', 'Con el seguro sacado', 'Ya disparada'], 'El seguro evita que se dispare al pasarla.'],
+   ['Para unir dos puntas de intestino en redondo se usa…', 'Una grapadora circular', ['Una grapadora de piel', 'Un clip', 'Una pinza de campo'], 'Deja un anillo de grapas.'],
+   ['Apretaste las anillas de la clipadora al entregarla. ¿Qué pasa?', 'El clip se suelta antes de tiempo', ['Nada', 'Se esteriliza de nuevo', 'El clip queda más fuerte'], 'Se toma por la bisagra y se entrega sin apretar.']]);
+N('especiales', 'Cada paciente es distinto', 'Quirófano', 'Fuller, p. 18 a 21, 971, 978 y 979', [
+  ['Bebés: el frío es peligroso', 'Tienen poca grasa y mucha superficie: pierden calor rápido y no pueden temblar para recuperarlo. Sala, mantas, gasas y soluciones, todo tibio desde antes.'],
+  ['Chicos: poca sangre, poca dosis', 'Una pérdida que en un adulto es chica, en un bebé es grave. Las dosis van por peso y se verifican entre varios.'],
+  ['Qué decirle a un chico', 'Entiende todo al pie de la letra. En lugar de "gas", "aire"; en lugar de "pinchar", "poner". Explicale lo que va a sentir, sin mentirle.'],
+  ['Personas mayores', 'La piel es frágil y las articulaciones se mueven menos: se traslada entre varios y sin arrastrar. Hablale por su nombre, claro y de frente. Ser mayor no es estar confundido.'],
+  ['Diabetes', 'La herida tarda más en cerrar y se infecta más fácil. La técnica aséptica pesa todavía más.'],
+  ['Defensas bajas', 'Por una enfermedad, por quimioterapia o por un trasplante. Una infección que otro resuelve solo puede ser grave.'],
+  ['Trauma', 'Puede haber comido hace poco, no poder contestar y llegar en shock. Prepará de más: aspiración, compresas y clamps.'],
+  ['Una pregunta con miedo', '"¿Todo eso es para mí?" Una buena respuesta es: "Las cajas vienen completas; usamos solo lo que hace falta". Contesta y calma.']],
+  [['Van a operar a un bebé. ¿Cómo tiene que estar la solución para pintar la piel?', 'Tibia', ['Helada', 'A temperatura de heladera', 'Da lo mismo'], 'Lo frío y lo mojado le bajan la temperatura muy rápido.'],
+   ['El electrodo de retorno es grande para el chico. ¿Qué hacés?', 'Pido uno pediátrico', ['Lo recorto', 'Lo doblo', 'No pongo ninguno'], 'Cortado o doblado puede quemar.'],
+   ['Un paciente mayor te hace una pregunta. ¿Cómo le hablás?', 'Por su nombre, claro y de frente', ['Le digo "abuelito"', 'Le contesto solo al hijo', 'Le grito'], 'Es un adulto: merece el mismo trato que cualquiera.']]);
+Cl.GLOSARIO.push(['Aloinjerto', 'Tejido que viene de otra persona.'], ['Autoinjerto', 'Tejido que sale del mismo paciente.'], ['Dermátomo', 'Aparato que corta una lámina pareja de piel.'], ['Silla turca', 'Hueco del hueso esfenoides donde se apoya la hipófisis.']);
+Cl.GLOSARIO.sort((a, b) => a[0].localeCompare(b[0], 'es'));
+D.PREGUNTAS.push(...[
+  [15, '¿Qué le pasa a un clip de aneurisma si lo abrís y cerrás para probarlo?', 'Pierde fuerza de cierre', ['Queda más firme', 'Se desafila', 'No le pasa nada'], 'Solo lo abre el cirujano, justo antes de colocarlo.', '1042'],
+  [15, 'El clip temporario se diferencia del definitivo en que…', 'Aprieta menos y después se descarta', ['Queda para siempre', 'Es más pesado', 'Se usa en la piel'], 'Sirve para cortar el paso de la sangre por un rato. Suele ser dorado, para reconocerlo.', '1041'],
+  [15, 'En la cirugía de hipófisis por la nariz, ¿por qué se saca primero la grasa del abdomen?', 'Para ir de lo limpio a lo contaminado', ['Porque tarda más', 'Porque el paciente está despierto', 'Para medir el tumor'], 'La nariz tiene bacterias; el abdomen se opera antes y con su propia mesa.', '1049'],
+  [15, '¿Quién cuida la plaqueta de hueso durante una craneotomía?', 'El instrumentador', ['El anestesista', 'El camillero', 'Nadie: se descarta'], 'Húmeda, identificada y protegida hasta que se vuelve a colocar.', '1038'],
+  [11, '¿Cuál es el orden de una anestesia general?', 'Inducción, mantenimiento, despertar, recuperación', ['Mantenimiento, inducción, recuperación, despertar', 'Despertar, inducción, mantenimiento, recuperación', 'Recuperación, mantenimiento, inducción, despertar'], 'Se duerme, se mantiene, se despierta y se controla.', '240'],
+  [11, '¿Por qué un bebé se enfría tan rápido?', 'Tiene poca grasa y mucha superficie para su peso', ['Porque duerme mucho', 'Porque tiene más sangre', 'Porque tiembla demasiado'], 'Y además no tiembla, que es como un adulto recupera calor.', '971'],
+  [8, 'Al entregar una grapadora quirúrgica, el seguro va…', 'Puesto', ['Sacado', 'En la mesa del circulante', 'Pegado al cartucho usado'], 'Evita que se dispare en el pase.', '361'],
+  [8, '¿Qué clipadora corresponde a un clip mediano?', 'La mediana', ['Cualquiera', 'La grande', 'La chica'], 'Clip y aplicador van del mismo tamaño; suelen tener el mismo color.', '362'],
+  [18, '¿Con qué profundidad se entrega el dermátomo?', 'En 0', ['Al máximo', 'En la mitad', 'Sin hoja'], 'La profundidad la elige el cirujano.', '754'],
+  [18, 'Un injerto de piel tiene que esperar en la mesa. ¿Cómo?', 'Húmedo, sin que quede empapado', ['Seco y al aire', 'En formol', 'En alcohol'], 'Y tapado, para que no se contamine ni se pierda.', '755'],
+  [18, '¿Por qué se comprime un injerto de piel contra su lecho?', 'Para que no se junte sangre ni líquido debajo', ['Para que quede más oscuro', 'Para estirarlo', 'Para que no se vea'], 'Si algo lo separa del lecho, no prende.', '755'],
+  [18, 'En el reemplazo total de rodilla se cambian superficies de…', 'Fémur, tibia y rótula', ['Fémur y peroné', 'Tibia y tobillo', 'Solo la rótula'], 'Si se cambia un solo lado, se llama unicompartimental.', '846'],
+  [18, '¿Para qué sirve la guía de corte en la rodilla?', 'Para que la sierra corte en el lugar y el ángulo justos', ['Para sostener la piel', 'Para medir la presión', 'Para enfriar el hueso'], 'Se fija al hueso antes de cortar.', '846']
+].map(([u, t, ok, mal, por, p]) => [u, t, ok, mal, por, 'Fuller, p. ' + p]));
+
 /* Para agrupar las cirugías en Practicar */
-D.ESPECIALIDADES = { General: ['apendice', 'hernia', 'vesicula', 'intestino', 'mama'], Ginecología: ['cesarea', 'histerectomia'], 'Traumatología': ['cadera', 'tobillo', 'carpo'], 'Urología': ['nefrectomia', 'rtu'], 'Tórax y vasos': ['lobectomia', 'coronario', 'carotida', 'varices'], 'Cabeza y cuello': ['tiroides', 'traqueo', 'amigdalas', 'catarata'], 'Neurocirugía': ['craneo', 'subdural', 'craneoplastia', 'valvula', 'laminec', 'nervio'] };
+D.ESPECIALIDADES = { General: ['apendice', 'hernia', 'vesicula', 'intestino', 'mama'], Ginecología: ['cesarea', 'histerectomia'], 'Traumatología': ['cadera', 'rodilla', 'tobillo', 'carpo'], 'Urología': ['nefrectomia', 'rtu'], 'Tórax y vasos': ['lobectomia', 'coronario', 'carotida', 'varices'], 'Cabeza y cuello': ['tiroides', 'traqueo', 'amigdalas', 'catarata'], 'Neurocirugía': ['craneo', 'subdural', 'craneoplastia', 'valvula', 'laminec', 'nervio', 'tumor', 'aneurisma', 'hipofisis'], 'Pediátrica': ['labio'], 'Plástica': ['injerto'] };
 for (const m of D.PROGRAMA.materias) { if (m[1] === 'Anatomía') m[3] = 'Láminas de anatomía quirúrgica'; if (m[1] === 'Fisiología') m[3] = 'Clases, preguntas y secuencias'; if (m[1].startsWith('Microbiología')) m[3] = 'Clases y preguntas'; if (m[1] === 'Procedimientos Quirúrgicos I') m[3] = 'Cirugías de general, ginecología y derivación ventriculoperitoneal'; if (m[1] === 'Procedimientos Quirúrgicos II') m[3] = 'Cirugías de especialidades: traumatología, urología, tórax, vascular y neurocirugía' }
 }

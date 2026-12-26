@@ -17,8 +17,7 @@
 
 ## Mejoras posibles
 
-- [ ] Más cirugías de Procedimientos Quirúrgicos I y II (hay 26). Faltan, entre otras, plástica, pediátrica y trasplantes (de donación y trasplante hay una clase y preguntas, no una cirugía paso a paso).
-- [ ] Neurocirugía: faltan tumores, aneurismas y vía transeptoesfenoidal como cirugías paso a paso: en el material de Diego se nombran, pero sin la técnica.
-- [ ] Parasitología: hay una clase y cuatro preguntas. Faltan cisticercosis, miasis y tunguiasis. Más láminas: rodilla, hombro y nariz.
+- [ ] Más cirugías de Procedimientos Quirúrgicos I y II (hay 32). Faltan, entre otras, más de plástica y pediátrica (hay una de cada una), colon, ginecología por vía baja y trasplantes (de donación y trasplante hay una clase y preguntas, no una cirugía paso a paso).
+- [ ] Parasitología: hay una clase y cuatro preguntas. Faltan cisticercosis, miasis y tunguiasis. Más láminas: hombro, nariz y oído.
 - [ ] Usuarios con Supabase: progreso en varios dispositivos sin pasar un archivo, y panel para docentes.
 - [ ] Reconocer con la cámara un instrumento real: hace falta un conjunto propio de fotos.
