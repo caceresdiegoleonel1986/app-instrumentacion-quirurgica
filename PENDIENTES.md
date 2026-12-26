@@ -17,8 +17,8 @@
 
 ## Mejoras posibles
 
-- [ ] Más cirugías de Procedimientos Quirúrgicos I y II (hay 22). Faltan, entre otras, plástica, pediátrica y trasplantes.
-- [ ] Neurocirugía: faltan craneoplastia, tumores, aneurismas, vía transeptoesfenoidal y nervio periférico como cirugías paso a paso.
-- [ ] Parasitología, que está en el programa de Microbiología. Más láminas: columna, rodilla, hombro y nariz.
+- [ ] Más cirugías de Procedimientos Quirúrgicos I y II (hay 23). Faltan, entre otras, plástica, pediátrica y trasplantes.
+- [ ] Neurocirugía: la laminectomía ya está. Faltan craneoplastia, tumores, aneurismas, vía transeptoesfenoidal y nervio periférico como cirugías paso a paso.
+- [ ] Parasitología, que está en el programa de Microbiología. Más láminas: rodilla, hombro y nariz.
 - [ ] Usuarios con Supabase: progreso en varios dispositivos sin pasar un archivo, y panel para docentes.
 - [ ] Reconocer con la cámara un instrumento real: hace falta un conjunto propio de fotos.

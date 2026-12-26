@@ -43,7 +43,11 @@ const INSTRUMENTAL = {
   deaver: ['Separador de Deaver', ['separacion'], 'Separar en profundidad, por ejemplo el hígado. Es manual.', 'Una sola cinta ancha y curva, como un signo de pregunta.', 'Fuller, p. 486 y 540'],
   heaney: ['Pinza de Heaney', ['hemostasia', 'prension'], 'Tomar los ligamentos y vasos del útero en la histerectomía.', 'Corta y muy fuerte, con un diente antes de la punta.', 'Fuller, p. 574'],
   lahey: ['Pinza de Lahey', ['prension'], 'Tomar y traccionar la tiroides.', 'La punta termina en garfios agudos.', 'Fuller, p. 717'],
-  cureta: ['Cureta', ['dieresis'], 'Raspar y sacar tejido: hueso, restos o tejido enfermo.', 'Mango largo con una cucharita de borde filoso.', 'Fuller, p. 485']
+  cureta: ['Cureta', ['dieresis'], 'Raspar y sacar tejido: hueso, restos o tejido enfermo.', 'Mango largo con una cucharita de borde filoso.', 'Fuller, p. 485'],
+  cobb: ['Disector de Cobb', ['diseccion'], 'Despegar los músculos de la espalda de las vértebras.', 'Mango largo y grueso, con una punta ancha y curva como una cuchara playa.', 'Manual de neurocirugía, p. 9'],
+  beckman: ['Separador de Adson-Beckman', ['separacion'], 'Mantener separados piel y músculos en columna y cráneo. Es autoestático.', 'Como un Weitlaner grande, con ramas largas que pueden tener una articulación.', 'Manual de neurocirugía, p. 10'],
+  raiz: ['Separador de raíz nerviosa', ['separacion'], 'Correr la raíz con suavidad para llegar al disco.', 'Mango fino y punta chica, lisa y doblada en ángulo.', 'Manual de neurocirugía, p. 10'],
+  alligator: ['Pinza Alligator (de disco)', ['prension'], 'Sacar fragmentos de disco o de tumor.', 'Vástago largo y fino, con una mandíbula muy chica que se abre en la punta.', 'Manual de neurocirugía, p. 9']
 };
 /* Lo que también va a la mesa, pero no entra en el ejercicio de funciones. */
 const MATERIAL = {
@@ -324,6 +328,7 @@ const FUENTES = {
   'De la Vega': 'De la Vega, M. B. Técnica aséptica. Apunte de Fundamentos de la Instrumentación Quirúrgica; no dice de qué universidad.',
   Montilla: 'Montilla, M. (2019) Instrumentos quirúrgicos utilizados en cirugías ginecológicas. Hospital Universitario de Caracas, Universidad Central de Venezuela.',
   'Herrera y Pinales': 'Herrera, D.; Pinales, V. Instrumental de neurocirugía. Presentación de estudiantes. El cuidado de la corteza sale de Neurocirugía: manual de procedimientos, sin autor a la vista.',
+  'Manual de neurocirugía': 'Neurocirugía. Manual de procedimientos. Sin autor ni año a la vista. Página del PDF.',
   'Torrealba y Oliva': 'Torrealba, N.; Oliva, F. (2001) Aspectos básicos de anestesiología para personal de enfermería. Maracay. Habla de las jeringas de anestesia.',
   Saldaña: 'Saldaña Ambulódegui, E. Manual de instrumentación quirúrgica. Material de curso; no dice de qué institución ni de qué año. Habla de la zona neutra para las agujas.',
   'Resumen de Microbiología': 'Resumen final de Microbiología. Apunte de estudiantes, sin autor a la vista. Habla de muestras de heridas quirúrgicas y biopsias.',

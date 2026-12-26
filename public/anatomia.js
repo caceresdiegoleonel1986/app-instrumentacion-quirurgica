@@ -200,6 +200,17 @@ const LAMINAS = {
     gan: ['Ganglios axilares', 'Reciben la linfa de la mama. Se sacan o se toma muestra; van rotulados aparte.', [[74, 104], [92, 122], [82, 142], [104, 148], [96, 172]].map(([x, y]) => O(x, y, 8, 7, '#8fc7b5')).join('')],
     ner: ['Nervio torácico largo', 'Baja por el costado del tórax. Si se corta, el omóplato queda suelto. Se identifica y se protege.', R('M66 118Q74 200 88 286', C.nervio, 4)] } },
   cabeza: { n: 'Del cuero cabelludo al cerebro', de: 'Neurocirugía', alto: cabeza.alto, fu: 'Fuller, p. 1009', base: '', intro: 'De afuera hacia adentro. Los nombres de los hematomas salen de acá: epidural, por fuera de la duramadre; subdural, por dentro.', p: cabeza.p },
+  vertebra: { n: 'Vértebra lumbar y disco', de: 'Neurocirugía', alto: 292, fu: 'Columna, curso de la Universidad del Sinú, p. 3 a 9 y 24 a 28', base: '', intro: 'Corte visto desde arriba, con el paciente boca abajo: la espalda queda arriba, como en la mesa. El cirujano entra por arriba y baja hasta el disco.', p: {
+    esp: ['Apófisis espinosa', 'Es lo que se palpa en la línea media de la espalda. Se saca con la gubia.', A('M150 88L152 22Q160 12 168 22L170 88L160 104Z', C.hueso)],
+    lam: ['Lámina', 'Es el techo del canal. Sacarla es la laminectomía.', par(A('M149 88L98 118L106 138L158 106Z', '#e3d6b4'))],
+    ama: ['Ligamento amarillo', 'Une una lámina con la otra, por dentro. Se saca con Kerrison, con los nervios justo debajo.', par(A('M157 110L110 139L115 150L157 126Z', C.nervio))],
+    art: ['Apófisis articulares', 'Unen una vértebra con la siguiente. Se respetan todo lo posible, para que la columna quede firme.', par(O(92, 132, 17, 14, '#d9c99f'))],
+    tra: ['Apófisis transversas', 'Salen a los costados. Ahí se prenden músculos.', par(A('M76 128L22 112Q8 120 20 134L78 146Z', '#dccfa9'))],
+    ped: ['Pedículo', 'Une la parte de atrás con el cuerpo. Por acá entran los tornillos cuando se fija la columna.', par(A('M84 148L108 150L112 190L84 194Z', '#d2bd8c'))],
+    sac: ['Saco dural', 'Contiene los nervios y el líquido cefalorraquídeo. Se protege con cotonoides húmedos.', O(160, 156, 25, 21, C.dura)],
+    rai: ['Raíz nerviosa', 'Sale hacia los costados. La hernia la comprime y duele la pierna. Se corre con su separador.', par(R('M141 172Q130 180 124 193', '#e8b21f', 8))],
+    ani: ['Anillo fibroso', 'Es el borde resistente del disco. Si se rompe, el núcleo se sale.', A('M94 196Q160 184 226 196Q262 214 246 244Q222 280 160 280Q98 280 74 244Q58 214 94 196Z', C.cartilago)],
+    nuc: ['Núcleo pulposo', 'El centro blando del disco. Es lo que se hernia; los fragmentos van a patología.', O(160, 236, 44, 21, C.rosa)] } },
   craneo: { n: 'Huesos del cráneo', de: 'Neurocirugía', alto: 268, fu: 'Fuller, p. 1009 y 1011', base: '', intro: 'Cráneo de perfil, mirando a la izquierda. La craneotomía lleva el nombre del hueso que se abre: frontal, parietal, temporal u occipital.', p: {
     fro: ['Frontal', 'Forma la frente y el techo de las órbitas.', A('M60 132Q54 62 120 34L137 118L110 130Z', C.hueso)],
     par: ['Parietal', 'Hay dos: forman el techo y los costados.', A('M122 33Q192 10 246 58L233 112Q188 92 139 117Z', '#e3d6b4')],

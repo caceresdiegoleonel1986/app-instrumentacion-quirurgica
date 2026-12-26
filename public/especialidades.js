@@ -24,13 +24,30 @@ Object.assign(D.MATERIAL, {
   flebo: ['Fleboextractor', 'Pasar por dentro de la vena y arrancarla.'], shunt: ['Derivación intraluminal (shunt)', 'Mantener el paso de sangre mientras la arteria está abierta.'], parche: ['Parche vascular', 'Cerrar una arteria sin angostarla.'],
   canula: ['Cánulas de circulación extracorpórea', 'Llevar la sangre a la bomba y devolverla.'], vena: ['Injerto de vena, húmedo', 'Hacer el puente.'], acero: ['Alambre de acero', 'Unir el esternón.'],
   traqueo: ['Tubo de traqueostomía', 'Mantener la vía aérea por el cuello.'], ganchotraq: ['Gancho traqueal', 'Levantar y sostener la tráquea.'], queratotomo: ['Queratótomo', 'Abrir la córnea.'], visco: ['Viscoelástico', 'Dar forma a la cámara del ojo y protegerla.'],
-  faco: ['Sonda de facoemulsificación', 'Romper el cristalino con ultrasonido y aspirarlo.'], lente: ['Lente intraocular', 'Reemplazar al cristalino.'], rotulador: ['Marcador quirúrgico', 'Dibujar la incisión.']
+  faco: ['Sonda de facoemulsificación', 'Romper el cristalino con ultrasonido y aspirarlo.'], lente: ['Lente intraocular', 'Reemplazar al cristalino.'], rotulador: ['Marcador quirúrgico', 'Dibujar la incisión.'],
+  funda: ['Funda estéril para el arco en C', 'Cubrir el equipo de rayos que se acerca al campo.']
 });
 
 /* ---------- cirugías ---------- */
 const PIEL = ['Cierre', 'Se cierra la piel. El ayudante presenta el borde.', ['dcd', 'adson'], 'Los dientes sostienen la piel sin aplastarla.'], REC = (q, por) => ['Seguridad', q, ['recuento'], por];
 const CAMPOS = [['Preparación', 'Hay que pintar la zona operatoria con antiséptico.', ['aro'], 'La gasa va montada y esa pinza no vuelve a la mesa.'], ['Preparación', 'Los campos están colocados y hay que fijarlos.', ['backhaus'], 'Una vez puesta no se cambia de lugar: la punta quedó contaminada.']];
 D.CIRUGIAS.push(
+  { id: 'laminec', e: 'neuro', n: 'Laminectomía lumbar por hernia de disco', m: 'Neurocirugía', sobra: ['raney', 'histero', 'doyen', 'craneotomo'], p: [...CAMPOS,
+    ['Diéresis', 'Incisión de piel a lo largo de la línea media de la espalda.', ['b4', 'b3'], 'Incisión recta sobre las vértebras a tratar. Se pasa al bisturí de profundidad para seguir.'],
+    ['Hemostasia', 'Sangran vasos del celular y del músculo.', ['kelly', 'crile', 'electro'], 'Pinza hemostática y electrobisturí. El músculo sangra en muchos puntos chicos.'],
+    ['Disección', 'Hay que despegar los músculos de las vértebras.', ['cobb'], 'Se ayuda con gasas húmedas, que empujan y secan. Quedan profundas: se cuentan.'],
+    ['Separación', 'Los músculos se cierran sobre el hueso. Hace falta un autoestático.', ['beckman', 'weitlaner'], 'Queda puesto toda la cirugía. El Weitlaner sirve si la herida es chica.'],
+    ['Seguridad', 'Se acerca el arco en C para confirmar que es la vértebra correcta.', ['funda'], 'Operar un nivel equivocado es un riesgo propio de la columna. Se marca y se controla con una imagen.'],
+    ['Diéresis', 'Se sacan la apófisis espinosa y la lámina.', ['gubia'], 'Corta el hueso de a mordiscos. Limpiá la punta cada vez y guardá el hueso: preguntá si se usa como injerto.'],
+    ['Hemostasia', 'Sangra el borde del hueso.', ['cera'], 'Tapa los poros. Se da en bolitas, sobre un disector.'],
+    ['Seguridad', 'Quedó a la vista el saco dural. Hay que protegerlo.', ['cotonoide'], 'Húmedos y con el hilo hacia afuera. Se cuentan.'],
+    ['Diéresis', 'Se saca el ligamento amarillo y se amplía el borde, justo sobre los nervios.', ['kerrison'], 'Su base plana queda entre el nervio y el corte. También se usa bisturí con hoja 15.'],
+    ['Separación', 'Hay que correr la raíz para ver el disco.', ['raiz'], 'Se da de modo que el cirujano no tenga que sacar la vista del microscopio o del campo.'],
+    ['Hemostasia', 'Sangra una vena chica, al lado de la raíz.', ['bipolar'], 'Junto a un nervio, la corriente no puede pasar por el resto del cuerpo.'],
+    ['Operación', 'Asoma el fragmento de disco herniado. Hay que sacarlo.', ['alligator'], 'Entra cerrada por un lugar angosto y muerde solo en la punta. Se limpia en cada pasada.'],
+    ['Operación', 'El cirujano te da los fragmentos de disco.', ['cubeta'], 'Se reciben sobre una compresa húmeda y van juntos al frasco de patología. No los tires al limpiar la pinza.'],
+    REC('El cirujano va a cerrar.', 'Gasas, agujas y cotonoides. Los cotonoides son chicos y la herida es profunda.'),
+    ['Cierre', 'Se suturan el músculo y la fascia.', ['porta'], 'Con hilo absorbible grueso. Después, el celular con uno más fino.'], PIEL] },
   { id: 'mama', n: 'Mastectomía', m: 'Mama', sobra: ['histero', 'gosset', 'legra', 'mixter'], p: [...CAMPOS,
     ['Preparación', 'El cirujano va a dibujar los límites de la piel que se levanta.', ['rotulador'], 'Las líneas guían la incisión y los colgajos.'], ['Diéresis', 'Incisión de piel en forma de elipse.', ['b4', 'b3'], 'Rodea la areola y la zona del tumor.'],
     ['Separación', 'Hay que levantar el colgajo de piel.', ['volkmann', 'senn'], 'Los rastrillos levantan la piel para despegar por debajo.'], ['Hemostasia', 'Sangra la superficie despegada.', ['electro'], 'Son muchos vasos chicos en una superficie grande.'],
@@ -213,6 +230,6 @@ Cl.GLOSARIO.push(['Arteriotomía', 'Apertura de una arteria.'], ['Circulación e
 Cl.GLOSARIO.sort((a, b) => a[0].localeCompare(b[0], 'es'));
 
 /* Para agrupar las cirugías en Practicar */
-D.ESPECIALIDADES = { General: ['apendice', 'hernia', 'vesicula', 'intestino', 'mama'], Ginecología: ['cesarea', 'histerectomia'], 'Traumatología': ['cadera', 'tobillo', 'carpo'], 'Urología': ['nefrectomia', 'rtu'], 'Tórax y vasos': ['lobectomia', 'coronario', 'carotida', 'varices'], 'Cabeza y cuello': ['tiroides', 'traqueo', 'amigdalas', 'catarata'], 'Neurocirugía': ['craneo', 'valvula'] };
+D.ESPECIALIDADES = { General: ['apendice', 'hernia', 'vesicula', 'intestino', 'mama'], Ginecología: ['cesarea', 'histerectomia'], 'Traumatología': ['cadera', 'tobillo', 'carpo'], 'Urología': ['nefrectomia', 'rtu'], 'Tórax y vasos': ['lobectomia', 'coronario', 'carotida', 'varices'], 'Cabeza y cuello': ['tiroides', 'traqueo', 'amigdalas', 'catarata'], 'Neurocirugía': ['craneo', 'valvula', 'laminec'] };
 for (const m of D.PROGRAMA.materias) { if (m[1] === 'Anatomía') m[3] = 'Láminas de anatomía quirúrgica'; if (m[1] === 'Fisiología') m[3] = 'Clases, preguntas y secuencias'; if (m[1].startsWith('Microbiología')) m[3] = 'Clases y preguntas'; if (m[1] === 'Procedimientos Quirúrgicos I') m[3] = 'Cirugías de general, ginecología y derivación ventriculoperitoneal'; if (m[1] === 'Procedimientos Quirúrgicos II') m[3] = 'Cirugías de especialidades: traumatología, urología, tórax, vascular y neurocirugía' }
 }
