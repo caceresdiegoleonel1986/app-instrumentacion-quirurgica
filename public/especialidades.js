@@ -499,6 +499,46 @@ D.PREGUNTAS.push(...[
   [6, 'En cirugía robótica, la consola del cirujano es…', 'No estéril', ['Estéril', 'Estéril solo en los pedales', 'Parte de la mesa de Mayo'], 'El cirujano opera desde ahí, lejos del campo.', '458']
 ].map(([u, t, ok, mal, por, p]) => [u, t, ok, mal, por, 'Fuller 8.ª, p. ' + p]));
 
+N('trauma', 'Trauma: cuando no hay tiempo', 'Quirófano', 'Fuller 8.ª, p. 1015, 1018 a 1020 y 1022 a 1024', [
+  ['Rápido es hacerlo bien una vez', 'Un instrumento mal puesto en la mano o un pedido mal entendido cuestan más tiempo que el que ahorran. Decide el cirujano; vos contestás corto y claro.'],
+  ['La primera hora', 'Se la llama la hora de oro. La hemorragia es la principal causa de muerte por trauma, así que casi todo lo que preparás apunta a frenarla.'],
+  ['Tres problemas que se alimentan', 'Frío, sangre que no coagula y acidosis: cada uno empeora a los otros. Por eso las soluciones van tibias, el paciente cubierto y la sala templada.'],
+  ['Control del daño', 'No se repara todo. Se frena la sangre, se limita la contaminación, se tapona con compresas y a veces se deja el abdomen abierto y cubierto. El paciente va a terapia intensiva y se vuelve a operar cuando está estable, muchas veces entre 12 y 48 horas después.', ['compresa']],
+  ['Qué va primero en la mesa', 'Lo que se usa primero: aspiración, electrobisturí, bisturí montado, compresas secas y otras en solución tibia, separadores y pinzas hemostáticas. El resto, cerca y sin abrir. Conviene tener dos aspiraciones.', ['yankauer', 'compresa', 'crile']],
+  ['Ver para poder frenar', 'Lo habitual es separar, iluminar y sacar los coágulos, y después buscar el vaso. Si la sangre brota sin parar, se tapona primero.', ['gosset', 'compresa']],
+  ['Mover al paciente', 'Una sola persona da la orden. El collar y las férulas quedan puestos hasta que anestesia y el cirujano digan que se pueden sacar. Una embarazada se mantiene inclinada hacia su izquierda.'],
+  ['¿Y el recuento?', 'En una urgencia extrema se puede suspender el inicial. No se saltea en silencio: se informa por escrito y, al final, se puede tomar una imagen para ver que no quedó nada. Manda la norma de tu institución.'],
+  ['Una bala es una prueba', 'Se toma con la punta protegida, para no rayarla. Va sola en un recipiente de plástico con gasa, seca, sin lavarla. Se rotula de dónde salió, sin adivinar el calibre ni el arma.']],
+  [['Al paciente le brota sangre del abdomen y no se ve nada. ¿Qué acercás primero?', 'Compresas para taponar', ['El portaagujas cargado', 'La malla', 'El drenaje'], 'Taponar baja el flujo. Después se aspira, se separa y se busca el vaso.'],
+   ['El cirujano dice "control del daño". ¿Qué significa?', 'Resolver lo que mata ahora y reparar después', ['Reconstruir todo en el momento', 'Revisar si se rompió un equipo', 'Suspender la cirugía'], 'El paciente no aguanta una operación larga.'],
+   ['Sale una bala de la herida. ¿Cómo la guardás?', 'En plástico, con gasa, seca y sin lavar', ['En una riñonera de metal', 'Lavada y en formol', 'Junto con los otros fragmentos'], 'El metal la raya y borra marcas que sirven como prueba.']]);
+N('desastres', 'Muchas víctimas a la vez', 'Quirófano', 'Fuller 8.ª, p. 1041, 1047, 1050 a 1054', [
+  ['Emergencia o desastre', 'Una emergencia se resuelve con lo que hay en la zona. Un desastre supera esos recursos y necesita ayuda de afuera. Un choque múltiple puede desbordar al hospital sin llegar a ser un desastre.'],
+  ['Cuatro momentos', 'Preparación, respuesta, recuperación y mitigación, que es bajar el riesgo para la próxima. Es un ciclo: lo que se aprende sirve para prepararse mejor.'],
+  ['Tu primer paso', 'Presentarte en el puesto de comando y esperar tu asignación, aunque sepas adónde irías. Te dicen qué hacer y a quién le informás.'],
+  ['Tu lugar', 'Lo más probable es que sea el de siempre: el quirófano y el procesamiento del instrumental. No corresponde pedirte tareas fuera de lo que estás habilitado a hacer.'],
+  ['Triage', 'Es ordenar a las personas por urgencia y posibilidad de sobrevivir, no por orden de llegada. Se usa cuando hay más heridos que manos.'],
+  ['Los colores', 'Rojo: atención inmediata. Amarillo: puede esperar un poco. Verde: heridas menores, camina. Negro: fallecido. La tarjeta viaja con la persona.'],
+  ['Hacer lugar', 'Se suspenden las cirugías programadas, se dan altas y se arman camas donde no había. Quirófano avisa cuándo puede recibir.'],
+  ['Cuidar lo que hay', 'Los materiales se terminan. Se anota todo lo que se usa, para poder pedir a tiempo. La higiene de manos y la protección personal se mantienen; sin agua, se usa alcohol.'],
+  ['También sos una persona', 'Se trabaja muchas horas y bajo presión. Cuidar tu cuerpo y tu cabeza es parte de la tarea. Preguntá hoy cuál es el plan de tu hospital: ese día no hay tiempo de leerlo.']],
+  [['Avisan que llegan decenas de heridos y vos entrás al hospital. ¿Adónde vas?', 'Al puesto de comando, a que me asignen', ['Directo a operar', 'A la puerta, a elegir pacientes', 'A mi casa, hasta que me llamen'], 'Así se sabe quién está y dónde hace falta.'],
+   ['En el triage, ¿qué significa la tarjeta roja?', 'Atención inmediata', ['Fallecido', 'Puede caminar', 'Alergia a un medicamento'], 'Verde es menor, amarillo puede esperar y negro es fallecido.'],
+   ['¿Qué diferencia a un desastre de una emergencia?', 'Supera los recursos del lugar', ['Ocurre de noche', 'Siempre es natural', 'No tiene heridos'], 'Hace falta ayuda de afuera.']]);
+Cl.GLOSARIO.push(['Control del daño', 'Cirugía corta que resuelve solo lo que pone en peligro la vida. El resto se repara después.'], ['Triage', 'Clasificar a los pacientes por urgencia para decidir a quién se atiende primero.']);
+Cl.GLOSARIO.sort((a, b) => a[0].localeCompare(b[0], 'es'));
+D.SECUENCIAS.push(
+  ['abcde', 'Primera evaluación en trauma', 11, 'Se recuerda como ABCDE, por las iniciales en inglés. Primero va lo que mata más rápido. Fuente: Fuller 8.ª, p. 1019.', ['Vía aérea, cuidando el cuello', 'Respiración', 'Circulación y hemorragia', 'Estado neurológico', 'Exposición, sin que tome frío']],
+  ['urgencia', 'Armar la mesa en una urgencia', 14, 'Es un orden sugerido, según cuándo se usa cada cosa. Fuente: Fuller 8.ª, p. 1023.', ['Camisolines, guantes y campos, según se usan', 'Colocar todos los campos', 'Conectar electrobisturí y aspiración', 'Poner los mangos de las luces', 'Montar el bisturí', 'Preparar compresas secas y en solución tibia', 'Dejar a mano los separadores', 'Dejar a mano las pinzas hemostáticas']]);
+D.PREGUNTAS.push(...[
+  [11, '¿Cuál es la principal causa de muerte en el trauma?', 'La hemorragia', ['La alergia', 'La infección de la primera hora', 'La diabetes'], 'La infección viene segunda.', '1019'],
+  [11, '¿Qué tres problemas se potencian en un trauma grave?', 'Frío, mala coagulación y acidosis', ['Fiebre, tos y alergia', 'Dolor, sueño y hambre', 'Calor, presión alta y sed'], 'Por eso todo lo que toca al paciente va tibio.', '1018 y 1020'],
+  [14, 'En una urgencia no hay tiempo para el recuento inicial. ¿Qué corresponde?', 'Dejarlo por escrito y seguir la norma de la institución', ['No decir nada', 'Inventar un número', 'Anotar que está completo'], 'Al final se puede tomar una imagen para ver que no quedó nada.', '382 y 1023'],
+  [11, 'Llega un accidentado con collar cervical. ¿Cuándo se lo saca?', 'Cuando anestesia y el cirujano dicen que es seguro', ['Al entrar al quirófano', 'Cuando molesta para pintar', 'Al pasarlo a la mesa'], 'Puede tener una lesión que todavía no se vio.', '1022'],
+  [5, 'En un triage, alguien camina y tiene heridas menores. ¿Qué color le toca?', 'Verde', ['Rojo', 'Amarillo', 'Negro'], 'Se lo vuelve a mirar igual: puede empeorar.', '1054'],
+  [5, '¿Para qué se suspenden las cirugías programadas en un desastre?', 'Para tener lugar y personal para los heridos', ['Para ahorrar luz', 'Para limpiar el hospital', 'Para que descanse el equipo'], 'También se dan altas y se suman camas.', '1053']
+].map(([u, t, ok, mal, por, p]) => [u, t, ok, mal, por, 'Fuller 8.ª, p. ' + p]));
+
 /* Para agrupar las cirugías en Practicar */
 D.ESPECIALIDADES = { General: ['apendice', 'hernia', 'vesicula', 'intestino', 'mama'], Ginecología: ['cesarea', 'histerectomia'], 'Traumatología': ['cadera', 'rodilla', 'tobillo', 'carpo'], 'Urología': ['nefrectomia', 'rtu'], 'Tórax y vasos': ['lobectomia', 'coronario', 'carotida', 'varices'], 'Cabeza y cuello': ['tiroides', 'traqueo', 'amigdalas', 'catarata'], 'Neurocirugía': ['craneo', 'subdural', 'craneoplastia', 'valvula', 'laminec', 'nervio', 'tumor', 'aneurisma', 'hipofisis'], 'Pediátrica': ['labio'], 'Plástica': ['injerto'] };
 for (const m of D.PROGRAMA.materias) { if (m[1] === 'Anatomía') m[3] = 'Láminas de anatomía quirúrgica'; if (m[1] === 'Fisiología') m[3] = 'Clases, preguntas y secuencias'; if (m[1].startsWith('Microbiología')) m[3] = 'Clases y preguntas'; if (m[1] === 'Procedimientos Quirúrgicos I') m[3] = 'Cirugías de general, ginecología y derivación ventriculoperitoneal'; if (m[1] === 'Procedimientos Quirúrgicos II') m[3] = 'Cirugías de especialidades: traumatología, urología, tórax, vascular y neurocirugía' }
