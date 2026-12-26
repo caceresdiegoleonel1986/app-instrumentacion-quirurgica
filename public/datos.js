@@ -6,28 +6,28 @@ const FUNCIONES = { dieresis: 'Diéresis', diseccion: 'Disección', hemostasia: 
 
 /* id: [nombre, funciones aceptadas (la primera es la principal), para qué sirve, cómo reconocerlo] */
 const INSTRUMENTAL = {
-  b4: ['Mango de bisturí N.º 4', ['dieresis'], 'Incisiones amplias de piel. Lleva hojas 20 a 24.', 'Mango más ancho, con hoja grande de filo curvo.'],
-  b3: ['Mango de bisturí N.º 3', ['dieresis'], 'Cortes chicos o precisos. Lleva hojas 10, 11, 12 y 15.', 'Mango angosto, con hoja chica.'],
-  mayo: ['Tijera de Mayo', ['dieresis'], 'Tejidos firmes, como la aponeurosis. La recta se usa para cortar hilos.', 'Hojas robustas, casi tan largas como las ramas.'],
-  metz: ['Tijera de Metzenbaum', ['diseccion', 'dieresis'], 'Disección de tejidos delicados. No se usa para cortar hilos: pierde el filo.', 'Ramas largas y hojas cortas y finas.'],
-  dsd: ['Pinza de disección sin dientes', ['prension', 'diseccion'], 'Tomar tejidos delicados sin lastimarlos.', 'Dos ramas elásticas con punta estriada, sin dientes.'],
-  dcd: ['Pinza de disección con dientes', ['prension', 'diseccion'], 'Tomar tejidos resistentes, como los bordes de la piel al suturar.', 'Dos ramas elásticas con dientes que encajan en la punta.'],
-  halsted: ['Pinza Halsted (mosquito)', ['hemostasia'], 'Vasos pequeños y superficiales.', 'La hemostática más chica, de punta fina.'],
-  crile: ['Pinza Crile', ['hemostasia'], 'Vasos medianos y reparo de hilos o tejidos.', 'Estrías transversales en todo el largo de la rama, sin dientes.'],
-  kocher: ['Pinza Kocher', ['hemostasia', 'prension'], 'Toma firme de tejidos resistentes, como la aponeurosis. Es traumática.', 'Estrías transversales y dientes en la punta.'],
+  b4: ['Mango de bisturí N.º 4', ['dieresis'], 'Incisiones amplias de piel. Lleva las hojas grandes, desde la 20.', 'Mango más ancho, con hoja grande de filo curvo.', 'Cirugía Menor, p. 10'],
+  b3: ['Mango de bisturí N.º 3', ['dieresis'], 'Cortes chicos o precisos. Lleva hojas 10, 11, 12 y 15.', 'Mango angosto, con hoja chica.', 'Cirugía Menor, p. 10'],
+  mayo: ['Tijera de Mayo', ['dieresis'], 'Tejidos firmes, como la aponeurosis. La recta se usa para cortar hilos.', 'Hojas robustas, casi tan largas como las ramas.', 'Cirugía Menor, p. 4 y 15'],
+  metz: ['Tijera de Metzenbaum', ['diseccion', 'dieresis'], 'Disección de tejidos delicados. No se usa para cortar hilos: pierde el filo.', 'Ramas largas y hojas cortas y finas.', 'Cirugía Menor, p. 15'],
+  dsd: ['Pinza de disección sin dientes', ['prension', 'diseccion'], 'Tomar tejidos delicados sin lastimarlos.', 'Dos ramas elásticas con punta estriada, sin dientes.', 'Cirugía Menor, p. 18'],
+  dcd: ['Pinza de disección con dientes', ['prension', 'diseccion'], 'Tomar tejidos resistentes, como los bordes de la piel al suturar.', 'Dos ramas elásticas con dientes que encajan en la punta.', 'Cirugía Menor, p. 18'],
+  halsted: ['Pinza Halsted (mosquito)', ['hemostasia'], 'Vasos pequeños y superficiales.', 'La hemostática más chica, de punta fina.', 'Cirugía Menor, p. 26'],
+  crile: ['Pinza Crile', ['hemostasia'], 'Vasos medianos y reparo de hilos o tejidos.', 'Estrías transversales en todo el largo de la rama, sin dientes.', 'Cirugía Menor, p. 26'],
+  kocher: ['Pinza Kocher', ['hemostasia', 'prension'], 'Toma firme de tejidos resistentes, como la aponeurosis. Es traumática.', 'Estrías transversales y dientes en la punta.', 'Cirugía Menor, p. 26'],
   mixter: ['Pinza de ángulo recto (Mixter)', ['diseccion', 'hemostasia'], 'Rodear vasos o conductos y pasar ligaduras por detrás. También se la llama doble utilidad.', 'La punta dobla casi 90 grados.'],
-  allis: ['Pinza Allis', ['prension'], 'Tracción de tejidos que se van a resecar o que toleran la toma.', 'Las ramas no se tocan; en la punta tiene una fila de dientes finos.'],
-  babcock: ['Pinza Babcock', ['prension'], 'Toma atraumática de estructuras tubulares: apéndice, intestino, trompas.', 'Punta ancha, abierta en ventana y sin dientes.'],
+  allis: ['Pinza Allis', ['prension'], 'Tracción de tejidos que se van a resecar o que toleran la toma.', 'Las ramas no se tocan; en la punta tiene una fila de dientes finos.', 'García, p. 7'],
+  babcock: ['Pinza Babcock', ['prension'], 'Toma atraumática de estructuras tubulares: apéndice, intestino, trompas.', 'Punta ancha, abierta en ventana y sin dientes.', 'García, p. 7'],
   aro: ['Pinza de aro (Foerster)', ['prension'], 'Montar gasas para la antisepsia o para secar en profundidad.', 'Punta en forma de anillo, con estrías.'],
-  backhaus: ['Pinza de campo (Backhaus)', ['prension'], 'Fijar los campos quirúrgicos.', 'Puntas curvas y agudas que se cruzan como una tenaza.'],
-  farabeuf: ['Separador de Farabeuf', ['separacion'], 'Separar piel, celular y músculo. Es dinámico: lo sostiene el ayudante.', 'Lámina con los dos extremos doblados.'],
+  backhaus: ['Pinza de campo (Backhaus)', ['prension'], 'Fijar los campos quirúrgicos.', 'Puntas curvas y agudas que se cruzan como una tenaza.', 'Cirugía Menor, p. 23'],
+  farabeuf: ['Separador de Farabeuf', ['separacion'], 'Separar piel, celular y músculo. Es dinámico: lo sostiene el ayudante.', 'Lámina con los dos extremos doblados.', 'García, p. 9'],
   volkmann: ['Separador de Volkmann', ['separacion'], 'Separar piel y planos superficiales. Es dinámico.', 'Mango con un rastrillo de garfios.'],
   doyen: ['Valva de Doyen', ['separacion'], 'Separación profunda en abdomen y pelvis. En la cesárea, protege la vejiga.', 'Hoja ancha y curva con mango largo.'],
-  gosset: ['Separador de Gosset', ['separacion'], 'Mantiene abierta la laparotomía. Es autoestático.', 'Dos ramas que corren sobre una barra.'],
-  weitlaner: ['Separador de Weitlaner', ['separacion'], 'Planos superficiales, sin que nadie lo sostenga. Es autoestático.', 'Anillos, cremallera y garfios que abren hacia afuera.'],
+  gosset: ['Separador de Gosset', ['separacion'], 'Mantiene abierta la laparotomía. Es autoestático.', 'Dos ramas que corren sobre una barra.', 'García, p. 9'],
+  weitlaner: ['Separador de Weitlaner', ['separacion'], 'Planos superficiales, sin que nadie lo sostenga. Es autoestático.', 'Anillos, cremallera y garfios que abren hacia afuera.', 'Cirugía Menor, p. 31'],
   estilete: ['Estilete', ['exploracion'], 'Explorar trayectos, por ejemplo una fístula.', 'Varilla fina y maleable con punta roma.'],
   histero: ['Histerómetro', ['exploracion'], 'Medir la profundidad y la dirección de la cavidad uterina.', 'Varilla curva con marcas en centímetros.'],
-  porta: ['Portaagujas de Mayo-Hegar', ['sintesis'], 'Sostener la aguja para suturar.', 'Ramas largas y mandíbula corta y gruesa, con reticulado.']
+  porta: ['Portaagujas de Mayo-Hegar', ['sintesis'], 'Sostener la aguja para suturar.', 'Ramas largas y mandíbula corta y gruesa, con reticulado.', 'García, p. 10']
 };
 /* Lo que también va a la mesa, pero no entra en el ejercicio de funciones. */
 const MATERIAL = {
@@ -118,7 +118,7 @@ const PREGUNTAS = [
   [3, 'La profilaxis antibiótica, cuando está indicada, se administra…', 'Antes de la incisión', ['Al cerrar la piel', 'En la sala de recuperación', 'Al día siguiente'], 'Tiene que haber una concentración útil en el tejido en el momento del corte.'],
   [4, 'Un objeto que entra en tejido estéril se clasifica como…', 'Crítico', ['Semicrítico', 'No crítico', 'Descartable'], 'Lo crítico se esteriliza siempre.', 'OPS, p. 55'],
   [4, 'Un laringoscopio que toca mucosa sana es un objeto…', 'Semicrítico', ['Crítico', 'No crítico', 'Biopatogénico'], 'Necesita, como mínimo, desinfección de alto nivel.', 'OPS, p. 34 y 55'],
-  [4, 'La antisepsia se aplica sobre…', 'Piel y tejidos vivos', ['Instrumental', 'Pisos y paredes', 'Cualquier superficie'], 'Sobre objetos se habla de desinfección.'],
+  [4, 'La antisepsia se aplica sobre…', 'Piel y tejidos vivos', ['Instrumental', 'Pisos y paredes', 'Cualquier superficie'], 'Sobre objetos se habla de desinfección.', 'Sánchez Leal, p. 3'],
   [4, '¿Qué comprueba que un ciclo destruyó esporas?', 'El indicador biológico', ['La cinta testigo externa', 'El manómetro', 'La fecha de vencimiento'], 'Los químicos muestran exposición a ciertas condiciones; el biológico, muerte de microorganismos.', 'OPS, p. 119'],
   [4, 'La cinta testigo que viró de color demuestra que…', 'El paquete pasó por el proceso', ['El contenido está estéril', 'El paquete no se mojó', 'El ciclo mató esporas'], 'Es un indicador de exposición. No prueba esterilidad por sí solo.', 'OPS, p. 116 y 117'],
   [4, 'Para un material que no tolera calor ni humedad se puede usar…', 'Óxido de etileno', ['Autoclave a 134 °C', 'Estufa a 160 °C', 'Hervido'], 'Es un gas a baja temperatura. Exige aireación por su toxicidad.', 'OPS, p. 92'],
@@ -128,15 +128,15 @@ const PREGUNTAS = [
   [5, 'En la zona restringida se circula con…', 'Ambo, gorro y barbijo', ['Ropa de calle', 'Guardapolvo sobre la ropa', 'Solo gorro'], 'Cada zona define su vestimenta y circulación.'],
   [5, 'Las gasas con sangre se descartan en…', 'Bolsa roja', ['Bolsa negra', 'Descartador rígido', 'Bolsa de ropa'], 'Son residuos biopatogénicos, tipo B. Antes, se cuentan.'],
   [5, 'Una aguja usada va a…', 'Descartador rígido', ['Bolsa roja', 'Bolsa negra', 'Lebrillo'], 'Tiene que ser resistente a la punción. En cirugía, después del recuento.'],
-  [6, 'La placa del electrobisturí monopolar se coloca sobre…', 'Una zona muscular, limpia y seca', ['Una prominencia ósea', 'Una cicatriz', 'Una prótesis metálica'], 'Necesita contacto amplio y parejo para evitar quemaduras.'],
+  [6, 'La placa del electrobisturí monopolar se coloca sobre…', 'Una zona muscular, limpia y seca', ['Una prominencia ósea', 'Una cicatriz', 'Una prótesis metálica'], 'Necesita contacto amplio y parejo para evitar quemaduras.', 'Cirugía Menor, p. 28'],
   [6, 'En el bisturí bipolar, la corriente pasa…', 'Entre las dos puntas de la pinza', ['Por todo el paciente hasta la placa', 'Por la camilla', 'Por el aspirador'], 'Por eso no necesita placa de retorno.'],
   [6, 'Para armar el neumoperitoneo se usa habitualmente…', 'Dióxido de carbono', ['Oxígeno', 'Aire ambiente', 'Óxido nitroso'], 'No es combustible y se absorbe bien.'],
   [6, 'Con rayos X en quirófano, la protección incluye…', 'Delantal plomado, protector tiroideo y distancia', ['Solo barbijo', 'Doble guante', 'Antiparras de acrílico'], 'Tiempo, distancia y blindaje, más el dosímetro.'],
-  [7, 'Un separador que se mantiene abierto solo es…', 'Autoestático', ['Dinámico', 'Elástico', 'Manual'], 'Ejemplos: Gosset, Balfour y Weitlaner.'],
-  [7, 'Las pinzas de disección son de prensión…', 'Elástica', ['Continua', 'Autoestática', 'Ósea'], 'Toman mientras se aprietan. Las que tienen cremallera son de prensión continua.'],
-  [7, 'La cremallera de una pinza sirve para…', 'Mantenerla cerrada', ['Cortar', 'Medir', 'Desarmarla'], 'Permite graduar y sostener el cierre.'],
+  [7, 'Un separador que se mantiene abierto solo es…', 'Autoestático', ['Dinámico', 'Elástico', 'Manual'], 'Ejemplos: Gosset, Balfour y Weitlaner.', 'García, p. 9'],
+  [7, 'Las pinzas de disección son de prensión…', 'Elástica', ['Continua', 'Autoestática', 'Ósea'], 'Toman mientras se aprietan. Las que tienen cremallera son de prensión continua.', 'García, p. 5'],
+  [7, 'La cremallera de una pinza sirve para…', 'Mantenerla cerrada', ['Cortar', 'Medir', 'Desarmarla'], 'Permite graduar y sostener el cierre.', 'García, p. 6'],
   [7, '¿Cuál no debería usarse para tomar intestino?', 'Kocher', ['Babcock', 'Clamp intestinal blando', 'Disección sin dientes'], 'Tiene dientes: lo perfora.'],
-  [7, 'Para cortar hilos se entrega…', 'Tijera de Mayo recta', ['Tijera de Metzenbaum', 'Bisturí N.º 3', 'Portaagujas'], 'El hilo arruina el filo de la Metzenbaum.'],
+  [7, 'Para cortar hilos se entrega…', 'Tijera de Mayo recta', ['Tijera de Metzenbaum', 'Bisturí N.º 3', 'Portaagujas'], 'El hilo arruina el filo de la Metzenbaum.', 'Cirugía Menor, p. 15'],
   [8, '¿Cuál es absorbible?', 'Poliglactina 910', ['Seda', 'Polipropileno', 'Nailon'], 'Es sintética y trenzada.', 'Manual de suturas, p. 6'],
   [8, '¿Cuál es monofilamento e irreabsorbible?', 'Polipropileno', ['Seda', 'Poliglactina 910', 'Polidioxanona'], 'La polidioxanona es monofilamento, pero absorbible.'],
   [8, '¿Cuál de estos hilos es más fino?', '5-0', ['3-0', '0', '1'], 'Cuantos más ceros, más fino.', 'Manual de suturas, p. 6'],
@@ -171,14 +171,23 @@ const PREGUNTAS = [
   [8, 'Para un tejido que se desgarra fácil, como el hígado, conviene una aguja…', 'De punta roma', ['Triangular cortante', 'Recta cortante', 'Espatulada'], 'Separa el tejido friable en vez de cortarlo.', 'Manual de suturas, p. 7'],
   [9, 'Un Penrose es un drenaje…', 'Abierto', ['Cerrado con vacío', 'Con balón', 'Metálico'], 'Comunica la zona con el exterior. El Redon, en cambio, es cerrado.', 'Manual de suturas, p. 16'],
   [14, 'El lavado quirúrgico de manos…', 'Reduce los microorganismos, pero no esteriliza la piel', ['Esteriliza la piel', 'Reemplaza a los guantes', 'Solo saca la suciedad visible'], 'La piel viva no se puede esterilizar: por eso se usan camisolín y guantes estériles.', 'Guerreiro, p. 5'],
-  [14, 'Al terminar la cirugía, primero te sacás…', 'El camisolín', ['Los guantes', 'El barbijo', 'El gorro'], 'Los guantes van después, sin que la mano desnuda toque su cara externa.', 'Guerreiro, p. 22 a 24']
+  [14, 'Al terminar la cirugía, primero te sacás…', 'El camisolín', ['Los guantes', 'El barbijo', 'El gorro'], 'Los guantes van después, sin que la mano desnuda toque su cara externa.', 'Guerreiro, p. 22 a 24'],
+  [7, '¿Qué hoja va en un mango de bisturí N.º 3?', 'La 15', ['La 20', 'La 22', 'La 23'], 'El N.º 3 lleva hojas chicas, de la 10 a la 15. Las grandes van en el N.º 4.', 'Cirugía Menor, p. 10'],
+  [7, 'La hoja del bisturí se coloca y se saca…', 'Con una pinza', ['Con los dedos', 'Con una gasa', 'Con una tijera'], 'Nunca con los dedos: es un corte seguro.', 'García, p. 3'],
+  [7, 'El instrumental no se deja en solución fisiológica porque…', 'La sal lo corroe', ['Lo vuelve resbaloso', 'Le borra la marca', 'Lo desafila al instante'], 'Para mojarlo o enjuagarlo se usa agua destilada.', 'García, p. 14'],
+  [4, 'Los antisépticos con yodo pierden actividad en presencia de…', 'Sangre y pus', ['Luz de quirófano', 'Piel intacta', 'Gasa estéril'], 'Por eso la zona se limpia antes de pintarla.', 'Sánchez Leal, p. 29'],
+  [4, 'La clorhexidina no se debe aplicar en…', 'Ojos y oídos', ['Manos', 'Abdomen', 'Muslos'], 'Es tóxica para el oído y tampoco va en los ojos.', 'Sánchez Leal, p. 21'],
+  [4, 'El alcohol no sirve para esterilizar instrumental porque…', 'No destruye las esporas', ['Se evapora lento', 'No mata bacterias', 'Mancha el acero'], 'Además es inflamable.', 'Sánchez Leal, p. 9']
 ];
 
-/* Con qué se cotejó. Las páginas son las impresas; en el apunte, las del PDF. */
+/* Con qué se cotejó. Las páginas del manual de la OPS y del de suturas son las impresas; en los apuntes, las del PDF. */
 const FUENTES = {
   OPS: 'Acosta-Gnass, S.; Andrade Stempliuk, V. de (2008) Manual de esterilización para centros de salud. OPS.',
   'Manual de suturas': 'Manual sobre suturas, ligaduras, nudos y drenajes, para médicos residentes.',
-  Guerreiro: 'Guerreiro, N. Fundamentos de Instrumentación Quirúrgica I, unidad 3: Técnica aséptica. Apunte de clase; no es de la UBA, hasta donde se sabe.'
+  Guerreiro: 'Guerreiro, N. Fundamentos de Instrumentación Quirúrgica I, unidad 3: Técnica aséptica. Apunte de clase; no es de la UBA, hasta donde se sabe.',
+  García: 'García, S. Instrumental quirúrgico básico. Apunte de clase.',
+  'Cirugía Menor': 'Cirugía Menor. Tema 4: Instrumental quirúrgico. Material de un curso, sin autor a la vista.',
+  'Sánchez Leal': 'Sánchez Leal, A. (2019) Soluciones antisépticas. Revisión bibliográfica. Universidad de Ciencias Médicas de La Habana.'
 };
 
 const WEB = 'https://fmed.uba.ar', PF = WEB + '/sites/default/files/2026-09/Programa%20';
