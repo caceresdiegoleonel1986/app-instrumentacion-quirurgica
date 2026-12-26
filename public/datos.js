@@ -334,6 +334,12 @@ const FUENTES = {
   'Torrealba y Oliva': 'Torrealba, N.; Oliva, F. (2001) Aspectos básicos de anestesiología para personal de enfermería. Maracay. Habla de las jeringas de anestesia.',
   Saldaña: 'Saldaña Ambulódegui, E. Manual de instrumentación quirúrgica. Material de curso; no dice de qué institución ni de qué año. Habla de la zona neutra para las agujas.',
   'Resumen de Microbiología': 'Resumen final de Microbiología. Apunte de estudiantes, sin autor a la vista.',
+  'Técnicas quirúrgicas (neurocirugía)': 'Técnicas quirúrgicas: Neurocirugía (2021). Apunte; no dice de qué institución. Página del PDF.',
+  'Técnicas quirúrgicas (traumatología)': 'Técnicas quirúrgicas: Traumatología (2021). Apunte. Página del PDF.',
+  'Técnicas quirúrgicas (cabeza y cuello)': 'Técnicas quirúrgicas: Cabeza y cuello. Apunte. Página del PDF.',
+  'Técnicas quirúrgicas (abdomen)': 'Técnicas quirúrgicas: Cirugías del abdomen (2021). Apunte. Página del PDF.',
+  'Técnicas quirúrgicas (ginecología)': 'Técnicas quirúrgicas: Ginecología (2021). Apunte. Página del PDF.',
+  'Técnicas quirúrgicas (trasplantes)': 'Técnicas quirúrgicas: Trasplantes (2021). Apunte. Página del PDF.',
   Antioquia: 'Universidad de Antioquia (2021) VI Curso de Actualización en Neurocirugía. Medellín.',
   /* de la web: se cita la página del PDF o el nombre del artículo */
   'Res. 28/2012': 'Ministerio de Salud (Argentina). Resolución 28/2012: Listado de verificación para la cirugía segura y su manual de uso. https://e-legis-ar.msal.gov.ar/htdocs/legisalud/migration/pdf/18959.pdf',
