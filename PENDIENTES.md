@@ -12,7 +12,8 @@
 
 ## Mejoras posibles
 
-- [ ] Más cirugías de Procedimientos Quirúrgicos I (hay 4) y todas las de Procedimientos Quirúrgicos II.
+- [ ] Más cirugías de Procedimientos Quirúrgicos I (hay 5) y de Procedimientos Quirúrgicos II (hay 1).
+- [ ] Neurocirugía: faltan craneoplastia, tumores, aneurismas, vía transeptoesfenoidal y nervio periférico como cirugías paso a paso.
 - [ ] Anatomía, Fisiología y Microbiología.
 - [ ] Usuarios con Supabase: progreso en varios dispositivos y panel para docentes.
 - [ ] Disposición sobre la mesa: ubicar cada instrumento en su sector.

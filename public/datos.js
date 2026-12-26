@@ -27,7 +27,13 @@ const INSTRUMENTAL = {
   weitlaner: ['Separador de Weitlaner', ['separacion'], 'Planos superficiales, sin que nadie lo sostenga. Es autoestático.', 'Anillos, cremallera y garfios que abren hacia afuera.', 'Cirugía Menor, p. 31'],
   estilete: ['Estilete', ['exploracion'], 'Explorar trayectos, por ejemplo una fístula.', 'Varilla fina y maleable con punta roma.'],
   histero: ['Histerómetro', ['exploracion'], 'Medir la profundidad y la dirección de la cavidad uterina.', 'Varilla curva con marcas en centímetros.'],
-  porta: ['Portaagujas de Mayo-Hegar', ['sintesis'], 'Sostener la aguja para suturar.', 'Ramas largas y mandíbula corta y gruesa, con reticulado.', 'García, p. 10']
+  porta: ['Portaagujas de Mayo-Hegar', ['sintesis'], 'Sostener la aguja para suturar.', 'Ramas largas y mandíbula corta y gruesa, con reticulado.', 'García, p. 10'],
+  legra: ['Periostótomo (legra)', ['diseccion'], 'Despegar el periostio del hueso.', 'Mango firme y punta ancha, con el borde filoso.'],
+  penfield: ['Disector de Penfield', ['diseccion'], 'Despegar la duramadre del hueso y separar planos delicados.', 'Varilla fina con un extremo distinto en cada punta, sin filo de corte.'],
+  gubia: ['Gubia de Leksell', ['dieresis'], 'Sacar fragmentos de hueso y emparejar bordes.', 'Mandíbulas en forma de cuchara y mango con resorte.'],
+  kerrison: ['Pinza de Kerrison', ['dieresis'], 'Morder hueso en bordes chicos o profundos, protegiendo lo que está debajo.', 'Mango tipo pistola, vástago largo y una pequeña base en la punta.'],
+  bipolar: ['Pinza bipolar en bayoneta', ['hemostasia'], 'Coagular vasos chicos cerca del tejido nervioso.', 'Forma de escalón, para no tapar la visión, y conector para el cable.'],
+  espatula: ['Espátula cerebral', ['separacion'], 'Separar el cerebro con suavidad. Se usa húmeda y sobre un cotonoide.', 'Lámina lisa, angosta y maleable.']
 };
 /* Lo que también va a la mesa, pero no entra en el ejercicio de funciones. */
 const MATERIAL = {
@@ -35,7 +41,10 @@ const MATERIAL = {
   lazo: ['Lazo o drenaje de reparo', 'Rodear una estructura y traccionarla sin lesionarla.'], recuento: ['Recuento', 'Contar con el circulante, en voz alta.'],
   veress: ['Aguja de Veress', 'Insuflar gas para crear el neumoperitoneo.'], trocar: ['Trocar', 'Crear el puerto de entrada.'], optica: ['Óptica', 'Ver la cavidad en el monitor.'],
   grasper: ['Pinza de agarre (grasper)', 'Traccionar tejidos.'], maryland: ['Pinza Maryland', 'Disección fina.'], hook: ['Gancho (hook)', 'Disecar y cortar con electrobisturí monopolar.'],
-  clipadora: ['Clipadora', 'Cerrar conductos y vasos con clips.'], tlap: ['Tijera laparoscópica', 'Cortar dentro de la cavidad.'], bolsa: ['Bolsa de extracción', 'Sacar la pieza sin contaminar la pared.']
+  clipadora: ['Clipadora', 'Cerrar conductos y vasos con clips.'], tlap: ['Tijera laparoscópica', 'Cortar dentro de la cavidad.'], bolsa: ['Bolsa de extracción', 'Sacar la pieza sin contaminar la pared.'],
+  raney: ['Clips de Raney', 'Frenar el sangrado del borde del cuero cabelludo.'], trepano: ['Trépano', 'Hacer un orificio en el cráneo.'], craneotomo: ['Craneótomo', 'Cortar el hueso del cráneo entre los orificios.'],
+  cera: ['Cera para hueso', 'Tapar los poros del hueso que sangra.'], cotonoide: ['Cotonoides', 'Proteger el tejido nervioso y absorber.'], frazier: ['Cánula de Frazier', 'Aspirar en espacios chicos, con control de la fuerza.'],
+  placa: ['Miniplacas y tornillos', 'Fijar la plaqueta ósea.'], tunel: ['Tunelizador', 'Pasar un catéter por debajo de la piel.'], cateter: ['Catéter ventricular', 'Llegar al ventrículo y drenar líquido cefalorraquídeo.'], valvula: ['Válvula de derivación', 'Regular la salida del líquido cefalorraquídeo.']
 };
 
 /* Técnica modelo para practicar. Cada paso: [tiempo, qué pasa, respuestas aceptadas, por qué] */
@@ -87,7 +96,36 @@ const CIRUGIAS = [
     ['Operación', 'Se despega la vesícula del hígado, coagulando.', ['hook'], 'El gancho monopolar corta y coagula. Se revisa que la aislación esté sana.'],
     ['Extracción', 'La vesícula está suelta. Hay que sacarla sin contaminar la pared.', ['bolsa'], 'La pieza se rotula y se acondiciona según el estudio pedido.'],
     ['Seguridad', 'Se retiran los trocares y se va a cerrar.', ['recuento'], 'En laparoscopía también se cuenta, y se revisa que las puntas estén completas.'],
-    ['Cierre', 'Se sutura la aponeurosis del puerto umbilical.', ['porta'], 'Los orificios grandes se cierran para prevenir una eventración.']] }
+    ['Cierre', 'Se sutura la aponeurosis del puerto umbilical.', ['porta'], 'Los orificios grandes se cierran para prevenir una eventración.']] },
+  { id: 'craneo', e: 'neuro', n: 'Craneotomía por hematoma epidural', m: 'Procedimientos Quirúrgicos II, unidad 17', sobra: ['histero', 'doyen', 'babcock', 'gosset'], p: [
+    CAMPOS[0], ['Diéresis', 'Incisión del cuero cabelludo.', ['b3', 'b4'], 'Sangra mucho desde el primer momento: la aspiración y los clips tienen que estar listos.'],
+    ['Hemostasia', 'Sangra todo el borde del cuero cabelludo.', ['raney'], 'Se colocan en fila sobre el borde, con su aplicador. Se cuentan.'],
+    ['Disección', 'Hay que despegar el periostio para dejar el hueso a la vista.', ['legra'], 'Raspa pegada al hueso.'],
+    ['Diéresis', 'El hueso está expuesto. Se hace el primer orificio.', ['trepano'], 'Se irriga mientras gira, para no quemar el hueso y arrastrar el polvo.'],
+    ['Disección', 'Por el orificio, se despega la duramadre del hueso.', ['penfield'], 'Así el corte que sigue no la rompe.'],
+    ['Diéresis', 'Se corta el hueso para levantar la plaqueta.', ['craneotomo'], 'La plaqueta se recibe y se guarda estéril, húmeda e identificada: se vuelve a colocar.'],
+    ['Hemostasia', 'Sangra el borde del hueso.', ['cera'], 'El hueso no se puede pinzar ni ligar: la cera tapa los poros.'],
+    ['Diéresis', 'Hay que ampliar un poco el borde óseo.', ['gubia', 'kerrison'], 'Entre un mordisco y otro se limpia la punta con una gasa húmeda.'],
+    ['Operación', 'El hematoma está a la vista. Se aspira con cuidado, junto a la duramadre.', ['frazier'], 'Es fina, y la fuerza se regula con el dedo sobre el orificio del mango.'],
+    ['Hemostasia', 'Sangra un vaso chico sobre la duramadre.', ['bipolar'], 'La corriente pasa solo entre las puntas. Se irriga y se limpian las puntas en cada uso.'],
+    ['Operación', 'Hay que proteger la superficie mientras se revisa la hemostasia.', ['cotonoide'], 'Se entregan húmedos, con el hilo hacia afuera del campo. Se cuentan.'],
+    ['Seguridad', 'El cirujano va a reponer la plaqueta ósea.', ['recuento'], 'Además de gasas y agujas, se cuentan cotonoides y clips.'],
+    ['Cierre', 'La plaqueta está en su lugar. Hay que fijarla.', ['placa'], 'El tamaño de placas y tornillos se confirma en voz alta y se registra.'],
+    ['Cierre', 'Se sutura la galea, el plano firme bajo la piel.', ['porta'], 'Es el plano que da resistencia al cierre.'], PIEL] },
+  { id: 'valvula', e: 'neuro', n: 'Derivación ventriculoperitoneal', m: 'Procedimientos Quirúrgicos I, unidad 17', sobra: ['doyen', 'gosset', 'craneotomo', 'histero'], p: [
+    ['Preparación', 'Hay que pintar cabeza, cuello, tórax y abdomen.', ['aro'], 'Es un solo campo largo: el catéter va de la cabeza al abdomen.'],
+    ['Diéresis', 'Incisión chica en el cuero cabelludo.', ['b3', 'b4'], 'La válvula sigue cerrada en su envase hasta que haga falta.'],
+    ['Separación', 'Hace falta mantener abierta la herida, sin ayudante.', ['weitlaner'], 'Autoestático y para planos superficiales.'],
+    ['Disección', 'Se despega el periostio.', ['legra'], 'Deja lugar para el orificio y para apoyar la válvula.'],
+    ['Diéresis', 'Se hace el orificio en el cráneo.', ['trepano'], 'Se irriga mientras gira.'],
+    ['Abdomen', 'En el abdomen, se levanta el peritoneo entre dos pinzas para abrirlo.', ['crile', 'halsted'], 'Se levanta para no lesionar el intestino.'],
+    ['Operación', 'Hay que pasar el catéter bajo la piel, de la cabeza al abdomen.', ['tunel'], 'Es largo y maleable. Se pasa con cuidado en el cuello y el tórax.'],
+    ['Hemostasia', 'Se coagula la duramadre antes de abrirla.', ['bipolar'], 'Cerca del cerebro se prefiere la corriente bipolar.'],
+    ['Operación', 'La duramadre está abierta. Se punza el ventrículo.', ['cateter'], 'Cuando sale líquido cefalorraquídeo, se pide el tubo estéril si hay que mandar muestra.'],
+    ['Operación', 'Hay que conectar el dispositivo que regula el paso del líquido.', ['valvula'], 'Se respeta la flecha que marca el sentido del flujo. Se toca lo menos posible.'],
+    ['Operación', 'Se aseguran las conexiones para que no se suelten.', ['ligadura'], 'Suele ser un hilo irreabsorbible, ajustado sin cortar el catéter.'],
+    ['Seguridad', 'El catéter ya está en el abdomen. Se va a cerrar.', ['recuento'], 'Se cuenta en las dos heridas. Los datos del implante van a la historia clínica.'],
+    ['Cierre', 'Se sutura la pared abdominal.', ['porta'], 'Cuidado con la aguja: puede pinchar el catéter.'], PIEL] }
 ];
 
 /* Pasos en orden correcto. [id, nombre, unidad de Fundamentos, aclaración, pasos] */
@@ -96,7 +134,8 @@ const SECUENCIAS = [
   ['lavado', 'Lavado quirúrgico de manos', 14, 'Los tiempos, el antiséptico y hasta dónde se llega dependen de cada institución. Acá, como en el apunte de Guerreiro (p. 6 a 9), se frena antes del codo.', ['Gorro y barbijo puestos; manos sin anillos ni reloj', 'Mojar manos y antebrazos, con las manos más altas que los codos', 'Limpiar las uñas', 'Frotar dedos, palmas y dorsos con antiséptico', 'Seguir por los antebrazos hasta poco antes del codo, sin volver atrás', 'Enjuagar desde las manos hacia los codos', 'Entrar al quirófano con las manos en alto, sin tocar nada', 'Secar con toalla estéril, de la mano al codo']],
   ['vestir', 'Vestimenta estéril con guante cerrado', 14, 'Con técnica cerrada, las manos no asoman por el puño hasta tener el guante.', ['Secarse las manos con toalla estéril', 'Tomar el camisolín por su cara interna', 'Desplegarlo lejos del cuerpo, sin tocar nada', 'Meter los brazos sin sacar las manos por los puños', 'El circulante lo ajusta por detrás', 'Colocarse los guantes con técnica cerrada', 'Cerrar la lazada exterior con ayuda']],
   ['segura', 'Lista de cirugía segura (OMS)', 11, 'Tres momentos: entrada, pausa y salida.', ['Confirmar identidad, sitio y consentimiento con el paciente despierto', 'Confirmar alergias y riesgo de la vía aérea', 'Inducir la anestesia', 'Pausa: todo el equipo se presenta y confirma paciente, sitio y procedimiento', 'Incisión de piel', 'Salida: confirmar el recuento y el rótulo de las muestras', 'El paciente sale del quirófano']],
-  ['circuito', 'Circuito del instrumental usado', 14, 'Lo que no está limpio no se puede esterilizar.', ['Descontaminación o prelavado', 'Limpieza con detergente enzimático y cepillo', 'Enjuague', 'Secado', 'Inspección del estado y funcionamiento', 'Empaque con indicador químico', 'Esterilización', 'Almacenamiento']]
+  ['circuito', 'Circuito del instrumental usado', 14, 'Lo que no está limpio no se puede esterilizar.', ['Descontaminación o prelavado', 'Limpieza con detergente enzimático y cepillo', 'Enjuague', 'Secado', 'Inspección del estado y funcionamiento', 'Empaque con indicador químico', 'Esterilización', 'Almacenamiento']],
+  ['planos', 'Planos de la cabeza, de afuera hacia adentro', 15, 'Los cinco primeros forman el cuero cabelludo. El hematoma epidural está entre el hueso y la duramadre; el subdural, entre la duramadre y la aracnoides.', ['Piel', 'Tejido celular subcutáneo', 'Galea (aponeurosis epicraneal)', 'Tejido laxo bajo la galea', 'Periostio', 'Hueso', 'Duramadre', 'Aracnoides', 'Piamadre', 'Corteza cerebral']]
 ];
 
 const SUTURAS = [ // nombre, origen, estructura, permanencia, uso típico
@@ -106,7 +145,8 @@ const SUTURAS = [ // nombre, origen, estructura, permanencia, uso típico
   ['Nailon', 'Sintético', 'Monofilamento', 'Irreabsorbible', 'Piel'], ['Polipropileno', 'Sintético', 'Monofilamento', 'Irreabsorbible', 'Vasos, mallas, piel'],
   ['Poliéster', 'Sintético', 'Trenzado', 'Irreabsorbible', 'Válvulas y tendones'], ['Acero', 'Mineral', 'Monofilamento o trenzado', 'Irreabsorbible', 'Esternón y hueso']];
 
-const UNIDADES = ['Salud y sociedad', 'El instrumentador quirúrgico', 'Infecciones asociadas al cuidado de la salud', 'Antisepsia, desinfección y esterilización', 'El centro quirúrgico', 'Equipamiento de quirófano', 'Instrumental quirúrgico', 'Suturas quirúrgicas', 'Materiales quirúrgicos', 'Farmacología', 'El circulante y el paciente quirúrgico', 'El acto quirúrgico', 'Bioseguridad en quirófano', 'Técnica de la instrumentación'];
+const UNIDADES = ['Salud y sociedad', 'El instrumentador quirúrgico', 'Infecciones asociadas al cuidado de la salud', 'Antisepsia, desinfección y esterilización', 'El centro quirúrgico', 'Equipamiento de quirófano', 'Instrumental quirúrgico', 'Suturas quirúrgicas', 'Materiales quirúrgicos', 'Farmacología', 'El circulante y el paciente quirúrgico', 'El acto quirúrgico', 'Bioseguridad en quirófano', 'Técnica de la instrumentación',
+  'Neurocirugía']; // la 15 no es de Fundamentos: es la unidad 17 de Procedimientos I y II, y no entra en el simulacro
 
 /* [unidad, pregunta, correcta, tres incorrectas, explicación, fuente si se cotejó (clave de FUENTES y página)]. El orden importa: agregar siempre al final. */
 const PREGUNTAS = [
@@ -177,7 +217,22 @@ const PREGUNTAS = [
   [7, 'El instrumental no se deja en solución fisiológica porque…', 'La sal lo corroe', ['Lo vuelve resbaloso', 'Le borra la marca', 'Lo desafila al instante'], 'Para mojarlo o enjuagarlo se usa agua destilada.', 'García, p. 14'],
   [4, 'Los antisépticos con yodo pierden actividad en presencia de…', 'Sangre y pus', ['Luz de quirófano', 'Piel intacta', 'Gasa estéril'], 'Por eso la zona se limpia antes de pintarla.', 'Sánchez Leal, p. 29'],
   [4, 'La clorhexidina no se debe aplicar en…', 'Ojos y oídos', ['Manos', 'Abdomen', 'Muslos'], 'Es tóxica para el oído y tampoco va en los ojos.', 'Sánchez Leal, p. 21'],
-  [4, 'El alcohol no sirve para esterilizar instrumental porque…', 'No destruye las esporas', ['Se evapora lento', 'No mata bacterias', 'Mancha el acero'], 'Además es inflamable.', 'Sánchez Leal, p. 9']
+  [4, 'El alcohol no sirve para esterilizar instrumental porque…', 'No destruye las esporas', ['Se evapora lento', 'No mata bacterias', 'Mancha el acero'], 'Además es inflamable.', 'Sánchez Leal, p. 9'],
+  [15, 'En una craneotomía, la plaqueta de hueso…', 'Se vuelve a colocar al terminar', ['Se descarta siempre', 'Se deja afuera para descomprimir', 'Se reemplaza por una malla'], 'En la craniectomía, en cambio, el hueso no se repone en esa cirugía.'],
+  [15, 'La craniectomía descompresiva deja el hueso afuera para…', 'Dar lugar al cerebro inflamado', ['Acortar la anestesia', 'Evitar la cicatriz', 'Tomar una biopsia'], 'El defecto se repara después, con una craneoplastia.'],
+  [15, 'La craneoplastia es…', 'La reparación de un defecto del cráneo', ['La apertura del cráneo', 'La extracción de un tumor', 'La sutura de un nervio'], 'Se hace con el hueso del paciente o con un material protésico.'],
+  [15, '¿Dónde se ubica un hematoma epidural?', 'Entre el hueso y la duramadre', ['Entre la duramadre y la aracnoides', 'Dentro del cerebro', 'Debajo de la piel'], 'Muchas veces sangra una rama de la arteria meníngea media.', 'Antioquia, p. 13'],
+  [15, '¿Dónde se ubica un hematoma subdural?', 'Entre la duramadre y la aracnoides', ['Entre el hueso y la duramadre', 'Entre la galea y el periostio', 'Dentro de los ventrículos'], 'Suele venir de venas que van de la corteza a la duramadre.', 'Antioquia, p. 14'],
+  [15, 'El líquido cefalorraquídeo circula entre…', 'La aracnoides y la piamadre', ['El hueso y la duramadre', 'La piel y la galea', 'El periostio y el hueso'], 'Es el espacio subaracnoideo.', 'Antioquia, p. 166'],
+  [15, 'Los cotonoides se entregan…', 'Húmedos y con el hilo hacia afuera', ['Secos y sin hilo', 'Con alcohol', 'Dentro de una gasa'], 'El hilo permite encontrarlos. Entran en el recuento.'],
+  [15, 'Sangra el borde del hueso. Se pide…', 'Cera para hueso', ['Una pinza Crile', 'Una ligadura', 'Clips de Raney'], 'El hueso no se puede pinzar ni ligar.'],
+  [15, 'Mientras gira el trépano, se irriga para…', 'Enfriar el hueso y arrastrar el polvo', ['Desinfectar la broca', 'Ablandar el hueso', 'Dilatar los vasos'], 'El calor daña el hueso.'],
+  [15, 'Con el paciente sentado, el riesgo que más se vigila es…', 'La embolia aérea', ['La hipertermia', 'La compresión de la vena cava', 'La aspiración de vómito'], 'Las venas abiertas quedan más altas que el corazón y pueden aspirar aire.'],
+  [15, 'La vía transeptoesfenoidal se usa sobre todo para llegar a…', 'La hipófisis', ['El cerebelo', 'La médula cervical', 'El nervio ciático'], 'Se entra por la nariz y el seno esfenoidal.'],
+  [15, 'En el clipado de un aneurisma, el clip se coloca en…', 'El cuello del aneurisma', ['El fondo del aneurisma', 'La duramadre', 'El cuero cabelludo'], 'Lo deja fuera de la circulación, sin cerrar la arteria.'],
+  [15, 'La cirugía estereotáxica se basa en…', 'Ubicar un punto exacto con coordenadas', ['Abrir todo el cráneo', 'Operar sin imágenes', 'Enfriar el cerebro'], 'Sirve, por ejemplo, para una biopsia profunda.'],
+  [15, 'La derivación ventriculoperitoneal lleva el líquido desde…', 'El ventrículo cerebral al abdomen', ['El ventrículo cardíaco al peritoneo', 'La vejiga al abdomen', 'El tórax al cuello'], 'Se usa en la hidrocefalia.'],
+  [15, 'La neurorrafia es…', 'La sutura de un nervio', ['La liberación de un nervio atrapado', 'La extirpación de un nervio', 'La biopsia de un músculo'], 'Liberarlo de lo que lo comprime es una neurolisis.']
 ];
 
 /* Con qué se cotejó. Las páginas del manual de la OPS y del de suturas son las impresas; en los apuntes, las del PDF. */
@@ -187,7 +242,8 @@ const FUENTES = {
   Guerreiro: 'Guerreiro, N. Fundamentos de Instrumentación Quirúrgica I, unidad 3: Técnica aséptica. Apunte de clase; no es de la UBA, hasta donde se sabe.',
   García: 'García, S. Instrumental quirúrgico básico. Apunte de clase.',
   'Cirugía Menor': 'Cirugía Menor. Tema 4: Instrumental quirúrgico. Material de un curso, sin autor a la vista.',
-  'Sánchez Leal': 'Sánchez Leal, A. (2019) Soluciones antisépticas. Revisión bibliográfica. Universidad de Ciencias Médicas de La Habana.'
+  'Sánchez Leal': 'Sánchez Leal, A. (2019) Soluciones antisépticas. Revisión bibliográfica. Universidad de Ciencias Médicas de La Habana.',
+  Antioquia: 'Universidad de Antioquia (2021) VI Curso de Actualización en Neurocirugía. Medellín.'
 };
 
 const WEB = 'https://fmed.uba.ar', PF = WEB + '/sites/default/files/2026-09/Programa%20';
@@ -196,8 +252,8 @@ const PROGRAMA = {
   materias: [ // [año, materia, programa, lo que se practica acá]
     [1, 'Anatomía', PF + 'Anatom%C3%ADa%20Plan%20nuevo.pdf', ''], [1, 'Fisiología', PF + 'Fisiolog%C3%ADa%20Plan%20nuevo.pdf', ''],
     [1, 'Fundamentos de Instrumentación Quirúrgica', PF + 'Fundamentos%20Plan%20nuevo.pdf', 'Instrumental, preguntas, recuento y secuencias'], [1, 'Microbiología y Parasitología', PF + 'Microbiolog%C3%ADa%20y%20Parasitolog%C3%ADa%20Plan%20nuevo.pdf', ''],
-    [2, 'Procedimientos Quirúrgicos I', PF + 'Procedimientos%20Quir%C3%BArgicos%20I%20Plan%20nuevo.pdf', '4 cirugías: pared abdominal, apéndice, vesícula y cesárea'], [2, 'Prácticas Quirúrgicas I', PF + 'Pr%C3%A1cticas%20Quir%C3%BArgicas%20I%20Plan%20nuevo.pdf', 'Armado de mesa, pasaje y recuento'],
-    [3, 'Procedimientos Quirúrgicos II', PF + 'Procedimientos%20Quir%C3%BArgicos%20II%20Plan%20nuevo.pdf', ''], [3, 'Prácticas Quirúrgicas II', PF + 'Pr%C3%A1cticas%20Quir%C3%BArgicas%20II%20Plan%20nuevo.pdf', '']],
+    [2, 'Procedimientos Quirúrgicos I', PF + 'Procedimientos%20Quir%C3%BArgicos%20I%20Plan%20nuevo.pdf', '5 cirugías: pared abdominal, apéndice, vesícula, cesárea y derivación ventriculoperitoneal'], [2, 'Prácticas Quirúrgicas I', PF + 'Pr%C3%A1cticas%20Quir%C3%BArgicas%20I%20Plan%20nuevo.pdf', 'Armado de mesa, pasaje y recuento'],
+    [3, 'Procedimientos Quirúrgicos II', PF + 'Procedimientos%20Quir%C3%BArgicos%20II%20Plan%20nuevo.pdf', 'Neurocirugía: craneotomía y preguntas'], [3, 'Prácticas Quirúrgicas II', PF + 'Pr%C3%A1cticas%20Quir%C3%BArgicas%20II%20Plan%20nuevo.pdf', 'Neurocirugía: armado de mesa y pasaje']],
   libros: [ // [materias, citas tal como figuran]
     ['Fundamentos', ['Obligatoria: apuntes de la materia suministrados por el docente.', 'Fuller, J. (2012) Instrumentación Quirúrgica: Principios y práctica. 5.ª edición. Panamericana.']],
     ['Procedimientos y Prácticas I y II', ['Obligatoria: apuntes de la materia suministrados por el docente.', 'Brotto, M.; Delor, S. (2000) Instrumentación Quirúrgica: Técnicas en cirugía general. Volumen 1. Panamericana.', 'Brotto, M.; Delor, S. (2006) Instrumentación Quirúrgica: Técnicas por especialidades. Volumen 2, 1.ª parte. Panamericana.', 'Brotto, M.; Delor, S. (2009) Instrumentación Quirúrgica: Técnicas por especialidades. Volumen 2, 2.ª parte. Panamericana.', 'Fuller, J. (2012) Instrumentación Quirúrgica: Principios y práctica. 5.ª edición. Panamericana.', 'Martinez, E. (2022) Instrumentación Quirúrgica en Cirugía Laparoscópica, Percutánea y Endoscópica. Panamericana.']],

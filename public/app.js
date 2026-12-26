@@ -1,7 +1,7 @@
 'use strict';
 {
 const $ = (s) => document.querySelector(s), esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
-const D = window.Datos, C = window.Core, dib = window.Dibujo, I = D.INSTRUMENTAL, IDS = Object.keys(I), nom = (id) => (I[id] || D.MATERIAL[id])[0], plu = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+const D = window.Datos, C = window.Core, dib = window.Dibujo, I = D.INSTRUMENTAL, IDS = Object.keys(I), el = (id) => (/^(Mango|Separador|Estilete|Histerómetro|Portaagujas|Periostótomo|Disector)/.test(I[id][0]) ? 'el' : 'la'), NEURO = 15, nom = (id) => (I[id] || D.MATERIAL[id])[0], plu = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 
 /* ---------- progreso: solo en este navegador ---------- */
 const CLAVE = 'mesa-de-mayo-1', vacio = () => ({ i: {}, q: {}, j: {}, dias: [], nombres: true });
@@ -20,18 +20,22 @@ let tab = 'practicar', J = null, F = '', H = null, U = 0, borrar = 0; // J: ejer
 const nuevaH = () => { const id = C.elegir(IDS, P.i, C.dia(), 1)[0], fam = IDS.filter((x) => x !== id && I[x][1][0] === I[id][1][0]), otras = C.baraja(IDS.filter((x) => x !== id && !fam.includes(x))); H = { id, op: C.baraja([id, ...[...C.baraja(fam), ...otras].slice(0, 3)]), r: null } };
 const sabe = (o) => Object.values(o).filter((v) => v[0] >= 2).length;
 
+const bPasaje = (c) => `<button data-a="pasaje" data-v="${c.id}"><b>${c.n}</b><span class="suave">${c.p.length} pasos</span><span class="dato">${mejor('p-' + c.id)}</span></button>`;
+const bMesa = (c, pre = '') => `<button data-a="mesa" data-v="${c.id}"><b>${pre}${pre ? c.n.toLowerCase() : c.n}</b><span class="suave">${plu(pide(c).length, 'elemento', 'elementos')}</span><span class="dato">${mejor('m-' + c.id)}</span></button>`;
+const bOrden = (s) => `<button data-a="orden" data-v="${s[0]}"><b>${s[1]}</b><span class="suave">${s[4].length} pasos</span><span class="dato">${mejor('s-' + s[0])}</span></button>`;
 function practicar() {
   if (!H) nuevaH(); const h = H, ya = h.r !== null, bien = h.r === h.id;
-  return `<section class="campo"><div class="w"><h1>¿Cuál es ${/^(Mango|Separador|Estilete|Histerómetro|Portaagujas)/.test(I[h.id][0]) ? 'el' : 'la'} ${esc(I[h.id][0][0].toLowerCase() + I[h.id][0].slice(1))}?</h1>
+  return `<section class="campo"><div class="w"><h1>¿Cuál es ${el(h.id)} ${esc(I[h.id][0][0].toLowerCase() + I[h.id][0].slice(1))}?</h1>
     <div class="bandeja cuatro">${h.op.map((x, n) => `<button class="pieza ${ya ? (x === h.id ? 'si' : x === h.r ? 'no' : '') : ''}" data-a="cual" data-v="${x}" ${ya ? 'disabled' : ''} aria-label="${ya ? esc(nom(x)) : 'Opción ' + (n + 1)}">${dib(x)}${ya ? `<span>${esc(nom(x))}</span>` : ''}</button>`).join('')}</div>
     ${ya ? `<div class="nota" role="status"><p><b>${bien ? 'Bien.' : 'No era esa.'}</b> ${esc(I[h.id][3])} ${esc(I[h.id][2])}</p></div><div class="acc"><button class="btn" data-a="otra">Otra</button></div>` : `<p>Reconocés ${sabe(P.i)} de ${IDS.length}. Las que errás vuelven antes.</p>`}
   </div></section>
   <div class="w"><div class="dos">
-    <section><h2>Pasar el instrumental</h2><p class="suave">El cirujano avanza y vos elegís qué entregar.</p><div class="lista">${D.CIRUGIAS.map((c) => `<button data-a="pasaje" data-v="${c.id}"><b>${c.n}</b><span class="suave">${c.p.length} pasos</span><span class="dato">${mejor('p-' + c.id)}</span></button>`).join('')}</div></section>
-    <section><h2>Armar la mesa</h2><p class="suave">Elegí lo que hace falta y dejá afuera lo que no.</p><div class="lista">${D.CIRUGIAS.map((c) => `<button data-a="mesa" data-v="${c.id}"><b>${c.n}</b><span class="suave">${plu(pide(c).length, 'elemento', 'elementos')}</span><span class="dato">${mejor('m-' + c.id)}</span></button>`).join('')}</div></section>
+    <section><h2>Pasar el instrumental</h2><p class="suave">El cirujano avanza y vos elegís qué entregar.</p><div class="lista">${D.CIRUGIAS.filter((c) => !c.e).map(bPasaje).join('')}</div></section>
+    <section><h2>Armar la mesa</h2><p class="suave">Elegí lo que hace falta y dejá afuera lo que no.</p><div class="lista">${D.CIRUGIAS.filter((c) => !c.e).map((c) => bMesa(c)).join('')}</div></section>
     <section><h2>Recuento y funciones</h2><div class="lista"><button data-a="recuento"><b>Recuento antes de cerrar</b><span class="suave">¿Está todo o falta algo?</span><span class="dato">${mejor('recuento')}</span></button><button data-a="funciones"><b>¿Para qué sirve?</b><span class="suave">10 instrumentos, por función</span><span class="dato">${mejor('funciones')}</span></button></div></section>
-    <section><h2>Ordenar los pasos</h2><div class="lista">${D.SECUENCIAS.map((s) => `<button data-a="orden" data-v="${s[0]}"><b>${s[1]}</b><span class="suave">${s[4].length} pasos</span><span class="dato">${mejor('s-' + s[0])}</span></button>`).join('')}</div></section>
-  </div></div>`;
+    <section><h2>Ordenar los pasos</h2><div class="lista">${D.SECUENCIAS.filter((s) => s[2] !== NEURO).map(bOrden).join('')}</div></section>
+  </div><section><h2>Neurocirugía</h2><p class="suave">Procedimientos Quirúrgicos I y II, unidad 17. Las técnicas todavía no se cotejaron con un libro de instrumentación.</p><div class="dos"><div class="lista">${D.CIRUGIAS.filter((c) => c.e === 'neuro').map((c) => bPasaje(c) + bMesa(c, 'Mesa: ')).join('')}</div><div class="lista">${D.SECUENCIAS.filter((s) => s[2] === NEURO).map(bOrden).join('')}<button data-a="unidad" data-v="${NEURO}"><b>Preguntas de neurocirugía</b><span class="suave">${D.PREGUNTAS.filter((x) => x[0] === NEURO).length} preguntas</span><span class="dato">${mejor('u-' + NEURO)}</span></button></div></div></section>
+  </div>`;
 }
 
 /* ---------- pasaje ---------- */
@@ -48,7 +52,7 @@ function vPasaje() {
     ${J.bien ? '<div class="acc"><button class="btn" data-a="sigue">Siguiente paso</button></div>' : ''}
     <div class="bandeja">${J.b.map((x) => `<button class="pieza ${x === J.bien ? 'si' : J.err.includes(x) ? 'no' : ''}" data-a="paso" data-v="${x}" ${J.bien || J.err.includes(x) ? 'disabled' : ''} aria-label="${esc(nom(x))}">${dib(x)}${P.nombres || J.bien ? `<span>${esc(nom(x))}</span>` : ''}</button>`).join('')}</div>
     <label class="si-no"><input type="checkbox" id="nombres" data-c="nombres" ${P.nombres ? 'checked' : ''}> Mostrar los nombres</label></div></section>
-    <div class="w"><p class="suave">Técnica modelo para practicar (${c.m}). Cada equipo tiene su orden y sus preferencias.</p></div>`;
+    <div class="w"><p class="suave">Técnica modelo para practicar (${c.m}), todavía sin cotejar con un libro. Cada equipo tiene su orden y sus preferencias.</p></div>`;
 }
 
 /* ---------- mesa ---------- */
@@ -82,20 +86,21 @@ function vOrden() {
 }
 
 /* ---------- preguntas y funciones ---------- */
+const uni = (u) => (u === NEURO ? 'Procedimientos I y II, unidad 17' : 'Unidad ' + u), fundamentos = () => D.PREGUNTAS.map((_, i) => i).filter((i) => D.PREGUNTAS[i][0] !== NEURO);
 const tarea = (q) => { const [u, t, ok, mal, por, fu] = D.PREGUNTAS[q]; return { q, u, t, ok: [ok], op: C.baraja([ok, ...mal]), por, fu } };
-const funcion = (id) => { const f = D.FUNCIONES; return { id, t: `¿Para qué función es ${/^(Mango|Separador|Estilete|Histerómetro|Portaagujas)/.test(I[id][0]) ? 'el' : 'la'} ${I[id][0][0].toLowerCase() + I[id][0].slice(1)}?`, ok: I[id][1].map((x) => f[x]), op: Object.values(f), por: I[id][2] } };
+const funcion = (id) => { const f = D.FUNCIONES; return { id, t: `¿Para qué función es ${el(id)} ${I[id][0][0].toLowerCase() + I[id][0].slice(1)}?`, ok: I[id][1].map((x) => f[x]), op: Object.values(f), por: I[id][2] } };
 function vPreg() {
   const n = J.l.length; if (J.i === n) return final(J.t, J.nota, J.mal.length ? `<h2>Para repasar</h2><div class="lista">${J.mal.map((x) => `<div><b>${esc(x.t)}</b><span class="suave">${esc(x.ok.join(' o '))}. ${esc(x.por)}</span></div>`).join('')}</div>` : '<p>Todas bien.</p>', J.de);
   const x = J.l[J.i], ya = J.r !== null, bien = x.ok.includes(J.r);
-  return `<div class="w">${cabe(J.t, J.i, n)}${x.id ? `<div class="ficha" style="max-width:420px"><div class="campo">${dib(x.id)}</div></div>` : `<p class="suave">Unidad ${x.u}: ${D.UNIDADES[x.u - 1]}</p>`}<h2>${esc(x.t)}</h2>
+  return `<div class="w">${cabe(J.t, J.i, n)}${x.id ? `<div class="ficha" style="max-width:420px"><div class="campo">${dib(x.id)}</div></div>` : `<p class="suave">${uni(x.u)}: ${D.UNIDADES[x.u - 1]}</p>`}<h2>${esc(x.t)}</h2>
     <div class="ops">${x.op.map((o) => `<button class="op ${ya ? (x.ok.includes(o) ? 'si' : o === J.r ? 'no' : '') : ''}" data-a="resp" data-v="${esc(o)}" ${ya ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>
-    <div role="status">${ya ? `<div class="nota"><p><b class="${bien ? 'bien' : 'mal'}">${bien ? 'Bien.' : 'No.'}</b> ${esc(x.por)}</p>${x.fu ? `<p class="suave">Fuente: ${esc(x.fu)}</p>` : ''}</div>` : ''}</div>${ya ? `<div class="acc"><button class="btn" data-a="sigueq">${J.i + 1 === n ? 'Ver resultado' : 'Siguiente'}</button></div>` : ''}</div>`;
+    <div role="status">${ya ? `<div class="nota"><p><b class="${bien ? 'bien' : 'mal'}">${bien ? 'Bien.' : 'No.'}</b> ${esc(x.por)}</p>${x.fu ? `<p class="suave">Fuente: ${esc(x.fu)}</p>` : x.id ? '' : '<p class="suave">Todavía sin cotejar con una fuente.</p>'}</div>` : ''}</div>${ya ? `<div class="acc"><button class="btn" data-a="sigueq">${J.i + 1 === n ? 'Ver resultado' : 'Siguiente'}</button></div>` : ''}</div>`;
 }
 function preguntas() {
   const h = C.dia(), todas = D.PREGUNTAS.map((_, i) => i), rep = todas.filter((i) => P.q[i] && C.toca(P.q[i], h)).length, us = [...new Set(D.PREGUNTAS.map((x) => x[0]))];
-  return `<div class="w"><h1>Preguntas</h1><p>${rep ? `Hoy te toca repasar ${rep}. ` : ''}Siguen las unidades de Fundamentos de Instrumentación Quirúrgica. Lo que errás vuelve enseguida y lo que sabés se espacia.</p>
+  return `<div class="w"><h1>Preguntas</h1><p>${rep ? `Hoy te toca repasar ${rep}. ` : ''}Siguen las unidades de Fundamentos de Instrumentación Quirúrgica; neurocirugía va aparte y no entra en el simulacro. Lo que errás vuelve enseguida y lo que sabés se espacia.</p>
     <div class="acc"><button class="btn" data-a="examen" data-v="20">Simulacro de 20</button><button class="btn alt" data-a="examen" data-v="8">Ronda corta de 8</button></div>
-    <h2>Por unidad</h2><div class="lista">${us.map((u) => { const l = todas.filter((i) => D.PREGUNTAS[i][0] === u); return `<button data-a="unidad" data-v="${u}"><b>${D.UNIDADES[u - 1]}</b><span class="suave">Unidad ${u}, ${plu(l.length, 'pregunta', 'preguntas')}</span><span class="dato">${l.filter((i) => P.q[i]?.[0] >= 2).length} de ${l.length} firmes</span></button>` }).join('')}</div></div>`;
+    <h2>Por unidad</h2><div class="lista">${us.map((u) => { const l = todas.filter((i) => D.PREGUNTAS[i][0] === u); return `<button data-a="unidad" data-v="${u}"><b>${D.UNIDADES[u - 1]}</b><span class="suave">${uni(u)}, ${plu(l.length, 'pregunta', 'preguntas')}</span><span class="dato">${l.filter((i) => P.q[i]?.[0] >= 2).length} de ${l.length} firmes</span></button>` }).join('')}</div></div>`;
 }
 
 /* ---------- consulta ---------- */
@@ -142,7 +147,7 @@ const A = {
   cuenta() { J.fin = true; J.ok = J.r.every((x) => x.falta === J.d[x.k]); termino('recuento', J.ok ? 100 : 0); pinta(); $('.nota').scrollIntoView({ block: 'nearest' }) },
   orden(v) { const s = D.SECUENCIAS.find((x) => x[0] === v); J = { t0: 'orden', s, i: 0, b: C.baraja(s[4].map((_, i) => i)), err: [], f: 0, nota: 0 }; pinta(true) },
   sigueorden(v) { v = +v; if (v === J.i) { if (J.err.length) J.f++; J.i++; J.err = []; if (J.i === J.s[4].length) termino('s-' + J.s[0], J.nota = C.pct(J.i - J.f, J.i)) } else { J.err.push(v); toast('Todavía no: falta algo antes.') } pinta(J.i === J.s[4].length) },
-  examen(v) { arranca(C.elegir(D.PREGUNTAS.map((_, i) => i), P.q, C.dia(), +v).map(tarea), v === '20' ? 'Simulacro' : 'Ronda corta', ['examen', v], 'examen') },
+  examen(v) { arranca(C.elegir(fundamentos(), P.q, C.dia(), +v).map(tarea), v === '20' ? 'Simulacro' : 'Ronda corta', ['examen', v], 'examen') },
   unidad(v) { U = +v; arranca(C.baraja(D.PREGUNTAS.map((_, i) => i).filter((i) => D.PREGUNTAS[i][0] === U)).map(tarea), D.UNIDADES[U - 1], ['unidad', v], 'u-' + v) },
   funciones() { arranca(C.baraja(IDS).slice(0, 10).map(funcion), '¿Para qué sirve?', ['funciones'], 'funciones') },
   resp(v) { const x = J.l[J.i], bien = x.ok.includes(v); J.r = v; if (bien) J.b++; else J.mal.push(x); if (x.id) guardar(); else marca('q', x.q, bien); pinta(); $('[data-a=sigueq]').scrollIntoView({ block: 'nearest' }) },
