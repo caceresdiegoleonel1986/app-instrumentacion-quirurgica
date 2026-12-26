@@ -280,14 +280,14 @@ function programa() {
 }
 
 /* ---------- cirugía completa ---------- */
-const causa = (j, p) => Jo.camino(j, J.r).l.find((x) => x.op[J.r[x.id]]?.[2] === p.si);
+const causa = (j, p) => Jo.camino(j, J.r).l.find((x) => Jo.varios(p.si).includes(x.op[J.r[x.id]]?.[2]));
 function vJornada() {
   const j = Jo.JORNADAS[J.id], n = j.pasos.length;
   if (J.fin) return vLinea(j);
   if (!J.p) { const va = P.jor?.[J.id]; return `<section class="campo"><div class="w"><div class="fila"><h1>${j.n} completa</h1>${volver}</div>${Jo.Sala(0, J.id)}<p>${j.caso}</p><dl class="datos">${j.datos.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><p>Sos quien instrumenta. Vas a tomar todas las decisiones, desde la sala vacía hasta el final. Algunas vuelven más tarde.</p>
     <div class="acc">${va ? '<button class="btn" data-a="empieza" data-v="sigue">Seguir donde quedaste</button><button class="btn alt" data-a="empieza" data-v="">Empezar de nuevo</button>' : '<button class="btn" data-a="empieza" data-v="">Empezar</button>'}</div></div></section>` }
   const p = j.pasos.find((x) => x.id === J.p), r = J.r[p.id], ya = r !== undefined, o = p.op[r], de = p.si && causa(j, p), cl = (i) => (ya && i === r ? (i ? 'no' : 'si') : '');
-  return `<section class="campo"><div class="w">${cabe(j.n, j.pasos.indexOf(p), n)}${Jo.Sala(p.e, J.id, Jo.camino(j, J.r).hay)}<div><p>Etapa ${p.e + 1} de ${j.etapas.length}: ${min(j.etapas[p.e])}</p><h2 style="font-size:26px">${p.t}</h2>${de ? `<p class="viene">Viene de antes. En «${de.t}» elegiste: ${esc(min(textoOp(de, J.r[de.id])))}.</p>` : ''}<p>${p.q}${/\?$/.test(p.q) ? '' : p.dib ? ' ¿Qué entregás?' : ' ¿Qué hacés?'}</p></div>
+  return `<section class="campo"><div class="w">${cabe(j.n, j.pasos.indexOf(p), n)}${Jo.Sala(p.e, J.id, Jo.camino(j, J.r).hay, p.ve)}<div><p>Etapa ${p.e + 1} de ${j.etapas.length}: ${min(j.etapas[p.e])}</p><h2 style="font-size:26px">${p.t}</h2>${de ? `<p class="viene">Viene de antes. En «${de.t}» elegiste: ${esc(min(textoOp(de, J.r[de.id])))}.</p>` : ''}<p>${p.q}${/\?$/.test(p.q) ? '' : p.dib ? ' ¿Qué entregás?' : ' ¿Qué hacés?'}</p></div>
     ${p.dib ? `<div class="bandeja cuatro">${J.b.map((i, k) => `<button class="pieza ${cl(i)}" data-a="decide" data-v="${i}" ${ya ? 'disabled' : ''} aria-label="${P.nombres || ya ? esc(nom(p.op[i][0])) : 'Elemento ' + (k + 1)}">${dib(p.op[i][0])}${P.nombres || ya ? `<span>${esc(nom(p.op[i][0]))}</span>` : ''}</button>`).join('')}</div>` : `<div class="ops">${J.b.map((i, k) => `<button class="op ${cl(i)}" data-a="decide" data-v="${i}" ${ya ? 'disabled' : ''}><kbd aria-hidden="true">${k + 1}</kbd>${p.op[i][0]}</button>`).join('')}</div>`}
     <div role="status">${ya ? `<div class="nota"><p><b class="${r ? 'mal' : 'bien'}">${r ? 'No era lo mejor.' : 'Bien.'}</b> ${o[1]}</p><p class="suave">${p.fu ? 'Fuente: ' + p.fu : 'Todavía sin cotejar con una fuente.'}</p></div>` : ''}</div>
     ${ya ? `<div class="acc"><button class="btn" data-a="siguej">${Jo.camino(j, J.r).sig ? 'Seguir' : 'Ver todas tus decisiones'}</button></div>` : ''}</div></section>`;
