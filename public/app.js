@@ -82,14 +82,14 @@ function vOrden() {
 }
 
 /* ---------- preguntas y funciones ---------- */
-const tarea = (q) => { const [u, t, ok, mal, por] = D.PREGUNTAS[q]; return { q, u, t, ok: [ok], op: C.baraja([ok, ...mal]), por } };
+const tarea = (q) => { const [u, t, ok, mal, por, fu] = D.PREGUNTAS[q]; return { q, u, t, ok: [ok], op: C.baraja([ok, ...mal]), por, fu } };
 const funcion = (id) => { const f = D.FUNCIONES; return { id, t: `¿Para qué función es ${/^(Mango|Separador|Estilete|Histerómetro|Portaagujas)/.test(I[id][0]) ? 'el' : 'la'} ${I[id][0][0].toLowerCase() + I[id][0].slice(1)}?`, ok: I[id][1].map((x) => f[x]), op: Object.values(f), por: I[id][2] } };
 function vPreg() {
   const n = J.l.length; if (J.i === n) return final(J.t, J.nota, J.mal.length ? `<h2>Para repasar</h2><div class="lista">${J.mal.map((x) => `<div><b>${esc(x.t)}</b><span class="suave">${esc(x.ok.join(' o '))}. ${esc(x.por)}</span></div>`).join('')}</div>` : '<p>Todas bien.</p>', J.de);
   const x = J.l[J.i], ya = J.r !== null, bien = x.ok.includes(J.r);
   return `<div class="w">${cabe(J.t, J.i, n)}${x.id ? `<div class="ficha" style="max-width:420px"><div class="campo">${dib(x.id)}</div></div>` : `<p class="suave">Unidad ${x.u}: ${D.UNIDADES[x.u - 1]}</p>`}<h2>${esc(x.t)}</h2>
     <div class="ops">${x.op.map((o) => `<button class="op ${ya ? (x.ok.includes(o) ? 'si' : o === J.r ? 'no' : '') : ''}" data-a="resp" data-v="${esc(o)}" ${ya ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>
-    <div role="status">${ya ? `<div class="nota"><p><b class="${bien ? 'bien' : 'mal'}">${bien ? 'Bien.' : 'No.'}</b> ${esc(x.por)}</p></div>` : ''}</div>${ya ? `<div class="acc"><button class="btn" data-a="sigueq">${J.i + 1 === n ? 'Ver resultado' : 'Siguiente'}</button></div>` : ''}</div>`;
+    <div role="status">${ya ? `<div class="nota"><p><b class="${bien ? 'bien' : 'mal'}">${bien ? 'Bien.' : 'No.'}</b> ${esc(x.por)}</p>${x.fu ? `<p class="suave">Fuente: ${esc(x.fu)}</p>` : ''}</div>` : ''}</div>${ya ? `<div class="acc"><button class="btn" data-a="sigueq">${J.i + 1 === n ? 'Ver resultado' : 'Siguiente'}</button></div>` : ''}</div>`;
 }
 function preguntas() {
   const h = C.dia(), todas = D.PREGUNTAS.map((_, i) => i), rep = todas.filter((i) => P.q[i] && C.toca(P.q[i], h)).length, us = [...new Set(D.PREGUNTAS.map((x) => x[0]))];
@@ -111,7 +111,8 @@ function programa() {
   return `<div class="w"><h1>Programa y libros</h1><p>Tecnicatura Universitaria en Instrumentación Quirúrgica, Facultad de Ciencias Médicas, UBA. Los programas son los del plan nuevo que publica la facultad. ${a(p.plan, 'Ver correlatividades')}.</p>
     <div class="dos"><section><h2>Materias ligadas al quirófano</h2><div class="lista">${p.materias.map(([y, m, u, q]) => `<div><b>${a(u, m)}</b><span class="suave">${q ? 'Acá practicás: ' + q[0].toLowerCase() + q.slice(1) : 'Todavía sin ejercicios'}</span><span class="dato">${y}.º año</span></div>`).join('')}</div></section>
     <section><h2>Bibliografía de los programas</h2>${p.libros.map(([m, l]) => `<h3>${m}</h3><ul class="libros">${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</section></div>
-    <p class="aviso"><b>Antes de estudiar con esto:</b> los ejercicios siguen los temas del programa, pero no están tomados de estos libros ni revisados por un docente. Si algo no coincide con tus apuntes o con tu institución, valen ellos. No es una app oficial de la UBA.</p>
+    <h2>Con qué se cotejó</h2><p>${D.PREGUNTAS.filter((x) => x[5]).length} de ${D.PREGUNTAS.length} preguntas muestran la fuente y la página. El resto todavía no se cotejó.</p><ul class="libros">${Object.values(D.FUENTES).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+    <p class="aviso"><b>Antes de estudiar con esto:</b> los ejercicios siguen los temas del programa, pero no están tomados de los libros de la bibliografía ni revisados por un docente. Si algo no coincide con tus apuntes o con tu institución, valen ellos. No es una app oficial de la UBA.</p>
     <h2>Tu progreso</h2><p>Se guarda solo en este navegador. Si borrás sus datos, se pierde.</p><div class="acc"><button class="btn alt" data-a="borrar">${borrar ? 'Tocá otra vez para borrar todo' : 'Borrar mi progreso'}</button></div></div>`;
 }
 

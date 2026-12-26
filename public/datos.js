@@ -1,6 +1,6 @@
 'use strict';
 /* Todo el contenido de estudio está acá. Lo redactó un asistente con conocimiento general, siguiendo los temas del
-   programa de la UBA; NO está copiado ni cotejado con los libros. Lo tiene que revisar un docente (PENDIENTES.md). */
+   programa de la UBA; NO está copiado de los libros. Solo lo que lleva fuente fue cotejado (docs/fuentes.md). Lo tiene que revisar un docente. */
 {
 const FUNCIONES = { dieresis: 'Diéresis', diseccion: 'Disección', hemostasia: 'Hemostasia', separacion: 'Separación', prension: 'Prensión', exploracion: 'Exploración', sintesis: 'Síntesis' };
 
@@ -93,7 +93,7 @@ const CIRUGIAS = [
 /* Pasos en orden correcto. [id, nombre, unidad de Fundamentos, aclaración, pasos] */
 const SECUENCIAS = [
   ['acto', 'Etapas del acto quirúrgico', 12, 'Es el orden que da el programa.', ['Anestesia', 'Posición del paciente', 'Antisepsia de la zona operatoria', 'Colocación de campos', 'Diéresis o abordaje', 'Operación propiamente dicha', 'Síntesis de los tejidos']],
-  ['lavado', 'Lavado quirúrgico de manos', 14, 'Los tiempos y el antiséptico dependen de cada institución.', ['Gorro y barbijo puestos; manos sin anillos ni reloj', 'Mojar manos y antebrazos, con las manos más altas que los codos', 'Limpiar las uñas', 'Frotar dedos, palmas y dorsos con antiséptico', 'Seguir por los antebrazos hasta los codos, sin volver atrás', 'Enjuagar desde las manos hacia los codos', 'Entrar al quirófano con las manos en alto, sin tocar nada', 'Secar con toalla estéril, de la mano al codo']],
+  ['lavado', 'Lavado quirúrgico de manos', 14, 'Los tiempos, el antiséptico y hasta dónde se llega dependen de cada institución. Acá, como en el apunte de Guerreiro (p. 6 a 9), se frena antes del codo.', ['Gorro y barbijo puestos; manos sin anillos ni reloj', 'Mojar manos y antebrazos, con las manos más altas que los codos', 'Limpiar las uñas', 'Frotar dedos, palmas y dorsos con antiséptico', 'Seguir por los antebrazos hasta poco antes del codo, sin volver atrás', 'Enjuagar desde las manos hacia los codos', 'Entrar al quirófano con las manos en alto, sin tocar nada', 'Secar con toalla estéril, de la mano al codo']],
   ['vestir', 'Vestimenta estéril con guante cerrado', 14, 'Con técnica cerrada, las manos no asoman por el puño hasta tener el guante.', ['Secarse las manos con toalla estéril', 'Tomar el camisolín por su cara interna', 'Desplegarlo lejos del cuerpo, sin tocar nada', 'Meter los brazos sin sacar las manos por los puños', 'El circulante lo ajusta por detrás', 'Colocarse los guantes con técnica cerrada', 'Cerrar la lazada exterior con ayuda']],
   ['segura', 'Lista de cirugía segura (OMS)', 11, 'Tres momentos: entrada, pausa y salida.', ['Confirmar identidad, sitio y consentimiento con el paciente despierto', 'Confirmar alergias y riesgo de la vía aérea', 'Inducir la anestesia', 'Pausa: todo el equipo se presenta y confirma paciente, sitio y procedimiento', 'Incisión de piel', 'Salida: confirmar el recuento y el rótulo de las muestras', 'El paciente sale del quirófano']],
   ['circuito', 'Circuito del instrumental usado', 14, 'Lo que no está limpio no se puede esterilizar.', ['Descontaminación o prelavado', 'Limpieza con detergente enzimático y cepillo', 'Enjuague', 'Secado', 'Inspección del estado y funcionamiento', 'Empaque con indicador químico', 'Esterilización', 'Almacenamiento']]
@@ -108,7 +108,7 @@ const SUTURAS = [ // nombre, origen, estructura, permanencia, uso típico
 
 const UNIDADES = ['Salud y sociedad', 'El instrumentador quirúrgico', 'Infecciones asociadas al cuidado de la salud', 'Antisepsia, desinfección y esterilización', 'El centro quirúrgico', 'Equipamiento de quirófano', 'Instrumental quirúrgico', 'Suturas quirúrgicas', 'Materiales quirúrgicos', 'Farmacología', 'El circulante y el paciente quirúrgico', 'El acto quirúrgico', 'Bioseguridad en quirófano', 'Técnica de la instrumentación'];
 
-/* [unidad, pregunta, correcta, tres incorrectas, explicación]. El orden importa: agregar siempre al final. */
+/* [unidad, pregunta, correcta, tres incorrectas, explicación, fuente si se cotejó (clave de FUENTES y página)]. El orden importa: agregar siempre al final. */
 const PREGUNTAS = [
   [1, 'Vacunar al equipo de salud es un ejemplo de prevención…', 'Primaria', ['Secundaria', 'Terciaria', 'Cuaternaria'], 'La primaria actúa antes de que aparezca la enfermedad.'],
   [1, 'Un estudio para detectar una enfermedad antes de los síntomas es prevención…', 'Secundaria', ['Primaria', 'Terciaria', 'Ninguna: es tratamiento'], 'La secundaria busca el diagnóstico temprano.'],
@@ -116,14 +116,14 @@ const PREGUNTAS = [
   [2, '¿Quién arma la mesa y pasa el instrumental durante la cirugía?', 'El instrumentador aséptico', ['El instrumentador circulante', 'El segundo ayudante', 'El personal de limpieza'], 'Está vestido con ropa estéril y dentro del campo.'],
   [3, 'Una infección que pasa de un paciente a otro por las manos del personal es…', 'Cruzada', ['Endógena', 'Congénita', 'Latente'], 'La higiene de manos es la medida que más la previene.'],
   [3, 'La profilaxis antibiótica, cuando está indicada, se administra…', 'Antes de la incisión', ['Al cerrar la piel', 'En la sala de recuperación', 'Al día siguiente'], 'Tiene que haber una concentración útil en el tejido en el momento del corte.'],
-  [4, 'Un objeto que entra en tejido estéril se clasifica como…', 'Crítico', ['Semicrítico', 'No crítico', 'Descartable'], 'Lo crítico se esteriliza siempre.'],
-  [4, 'Un laringoscopio que toca mucosa sana es un objeto…', 'Semicrítico', ['Crítico', 'No crítico', 'Biopatogénico'], 'Necesita, como mínimo, desinfección de alto nivel.'],
+  [4, 'Un objeto que entra en tejido estéril se clasifica como…', 'Crítico', ['Semicrítico', 'No crítico', 'Descartable'], 'Lo crítico se esteriliza siempre.', 'OPS, p. 55'],
+  [4, 'Un laringoscopio que toca mucosa sana es un objeto…', 'Semicrítico', ['Crítico', 'No crítico', 'Biopatogénico'], 'Necesita, como mínimo, desinfección de alto nivel.', 'OPS, p. 34 y 55'],
   [4, 'La antisepsia se aplica sobre…', 'Piel y tejidos vivos', ['Instrumental', 'Pisos y paredes', 'Cualquier superficie'], 'Sobre objetos se habla de desinfección.'],
-  [4, '¿Qué comprueba que un ciclo destruyó esporas?', 'El indicador biológico', ['La cinta testigo externa', 'El manómetro', 'La fecha de vencimiento'], 'Los químicos muestran exposición a ciertas condiciones; el biológico, muerte de microorganismos.'],
-  [4, 'La cinta testigo que viró de color demuestra que…', 'El paquete pasó por el proceso', ['El contenido está estéril', 'El paquete no se mojó', 'El ciclo mató esporas'], 'Es un indicador de exposición. No prueba esterilidad por sí solo.'],
-  [4, 'Para un material que no tolera calor ni humedad se puede usar…', 'Óxido de etileno', ['Autoclave a 134 °C', 'Estufa a 160 °C', 'Hervido'], 'Es un gas a baja temperatura. Exige aireación por su toxicidad.'],
-  [4, '¿Qué envoltorio no se usa con plasma de peróxido de hidrógeno?', 'Papel de celulosa', ['Polipropileno no tejido', 'Pouch de Tyvek', 'Contenedor compatible'], 'La celulosa absorbe el peróxido y aborta el ciclo.'],
-  [4, 'Encontrás un paquete estéril húmedo. ¿Qué hacés?', 'No lo uso: se considera contaminado', ['Lo seco y lo uso', 'Lo uso si no venció', 'Lo uso solo en piel'], 'La humedad deja pasar microorganismos a través del envoltorio.'],
+  [4, '¿Qué comprueba que un ciclo destruyó esporas?', 'El indicador biológico', ['La cinta testigo externa', 'El manómetro', 'La fecha de vencimiento'], 'Los químicos muestran exposición a ciertas condiciones; el biológico, muerte de microorganismos.', 'OPS, p. 119'],
+  [4, 'La cinta testigo que viró de color demuestra que…', 'El paquete pasó por el proceso', ['El contenido está estéril', 'El paquete no se mojó', 'El ciclo mató esporas'], 'Es un indicador de exposición. No prueba esterilidad por sí solo.', 'OPS, p. 116 y 117'],
+  [4, 'Para un material que no tolera calor ni humedad se puede usar…', 'Óxido de etileno', ['Autoclave a 134 °C', 'Estufa a 160 °C', 'Hervido'], 'Es un gas a baja temperatura. Exige aireación por su toxicidad.', 'OPS, p. 92'],
+  [4, '¿Qué envoltorio no se usa con plasma de peróxido de hidrógeno?', 'Papel de celulosa', ['Polipropileno no tejido', 'Pouch de Tyvek', 'Contenedor compatible'], 'La celulosa absorbe el peróxido y aborta el ciclo.', 'OPS, p. 46'],
+  [4, 'Encontrás un paquete estéril húmedo. ¿Qué hacés?', 'No lo uso: se considera contaminado', ['Lo seco y lo uso', 'Lo uso si no venció', 'Lo uso solo en piel'], 'La humedad deja pasar microorganismos a través del envoltorio.', 'OPS, p. 104 y 108'],
   [5, 'La presión de aire del quirófano, respecto del pasillo, debe ser…', 'Positiva', ['Negativa', 'Igual', 'Indiferente'], 'El aire sale y no entra desde zonas menos limpias.'],
   [5, 'En la zona restringida se circula con…', 'Ambo, gorro y barbijo', ['Ropa de calle', 'Guardapolvo sobre la ropa', 'Solo gorro'], 'Cada zona define su vestimenta y circulación.'],
   [5, 'Las gasas con sangre se descartan en…', 'Bolsa roja', ['Bolsa negra', 'Descartador rígido', 'Bolsa de ropa'], 'Son residuos biopatogénicos, tipo B. Antes, se cuentan.'],
@@ -137,11 +137,11 @@ const PREGUNTAS = [
   [7, 'La cremallera de una pinza sirve para…', 'Mantenerla cerrada', ['Cortar', 'Medir', 'Desarmarla'], 'Permite graduar y sostener el cierre.'],
   [7, '¿Cuál no debería usarse para tomar intestino?', 'Kocher', ['Babcock', 'Clamp intestinal blando', 'Disección sin dientes'], 'Tiene dientes: lo perfora.'],
   [7, 'Para cortar hilos se entrega…', 'Tijera de Mayo recta', ['Tijera de Metzenbaum', 'Bisturí N.º 3', 'Portaagujas'], 'El hilo arruina el filo de la Metzenbaum.'],
-  [8, '¿Cuál es absorbible?', 'Poliglactina 910', ['Seda', 'Polipropileno', 'Nailon'], 'Es sintética y trenzada.'],
+  [8, '¿Cuál es absorbible?', 'Poliglactina 910', ['Seda', 'Polipropileno', 'Nailon'], 'Es sintética y trenzada.', 'Manual de suturas, p. 6'],
   [8, '¿Cuál es monofilamento e irreabsorbible?', 'Polipropileno', ['Seda', 'Poliglactina 910', 'Polidioxanona'], 'La polidioxanona es monofilamento, pero absorbible.'],
-  [8, '¿Cuál de estos hilos es más fino?', '5-0', ['3-0', '0', '1'], 'Cuantos más ceros, más fino.'],
-  [8, 'Para intestino se elige una aguja de punta…', 'Cilíndrica (redonda)', ['Triangular cortante', 'Espatulada', 'Recta cortante'], 'Separa las fibras sin cortarlas.'],
-  [8, 'Para piel se elige una aguja…', 'Triangular o cortante', ['Cilíndrica', 'Roma', 'Sin punta'], 'La piel ofrece mucha resistencia.'],
+  [8, '¿Cuál de estos hilos es más fino?', '5-0', ['3-0', '0', '1'], 'Cuantos más ceros, más fino.', 'Manual de suturas, p. 6'],
+  [8, 'Para intestino se elige una aguja de punta…', 'Cilíndrica (redonda)', ['Triangular cortante', 'Espatulada', 'Recta cortante'], 'Separa las fibras sin cortarlas.', 'Manual de suturas, p. 7'],
+  [8, 'Para piel se elige una aguja…', 'Triangular o cortante', ['Cilíndrica', 'Roma', 'Sin punta'], 'La piel ofrece mucha resistencia.', 'Manual de suturas, p. 7'],
   [8, 'Una sutura trenzada, frente a una monofilamento…', 'Se anuda mejor, pero retiene más microorganismos', ['No se puede anudar', 'Tiene más memoria', 'Siempre es irreabsorbible'], 'Los espacios entre hebras actúan por capilaridad.'],
   [8, 'La memoria de un hilo es…', 'La tendencia a volver a su forma original', ['El tiempo que tarda en absorberse', 'La fuerza que resiste', 'Su diámetro'], 'Con mucha memoria hacen falta más nudos.'],
   [9, 'Las gasas que entran al campo operatorio deben tener…', 'Marca radiopaca', ['Color rojo', 'Polvo', 'Antiséptico'], 'Permite encontrarlas con una radiografía.'],
@@ -164,9 +164,22 @@ const PREGUNTAS = [
   [14, 'Falta una gasa antes de cerrar. Lo primero es…', 'Avisar al cirujano y frenar el cierre', ['Anotarlo y seguir', 'Abrir otro paquete para completar', 'Esperar al recuento final'], 'Después se recuenta, se busca y, si no aparece, se pide una radiografía.'],
   [14, 'El recuento inicial se hace…', 'Antes de la incisión', ['Al abrir el peritoneo', 'Al terminar', 'Solo en cirugías largas'], 'Sin un número inicial confiable, el final no sirve.'],
   [14, 'De la mesa vestida, se considera estéril…', 'Solo la superficie, a la altura de la mesa', ['Todo el campo hasta el piso', 'También las patas', 'Los costados que cuelgan'], 'Lo que cuelga por debajo del borde no se controla.'],
-  [14, 'Con ropa estéril puesta, las manos van…', 'A la vista, entre la cintura y el pecho', ['Cruzadas bajo las axilas', 'Colgando a los costados', 'Detrás de la espalda'], 'La espalda, las axilas y lo que está bajo la cintura no se consideran estériles.'],
-  [14, 'Dudás si un instrumento se contaminó. Entonces…', 'Se considera contaminado y se cambia', ['Se limpia con alcohol', 'Se usa solo en piel', 'Se consulta al terminar'], 'Ante la duda, no es estéril.']
+  [14, 'Con ropa estéril puesta, las manos van…', 'A la vista, entre la cintura y el pecho', ['Cruzadas bajo las axilas', 'Colgando a los costados', 'Detrás de la espalda'], 'La espalda, las axilas y lo que está bajo la cintura no se consideran estériles.', 'Guerreiro, p. 11'],
+  [14, 'Dudás si un instrumento se contaminó. Entonces…', 'Se considera contaminado y se cambia', ['Se limpia con alcohol', 'Se usa solo en piel', 'Se consulta al terminar'], 'Ante la duda, no es estéril.'],
+  [4, '¿De qué depende que un paquete bien preparado siga estéril?', 'De lo que le pase: roturas, humedad y manipulación', ['Solo de la fecha', 'Del color del envoltorio', 'Del tamaño del paquete'], 'Por eso se revisa el envoltorio siempre, aunque la fecha esté vigente.', 'OPS, p. 107 y 108'],
+  [4, 'Una pinza de Kocher, según el riesgo de infección, es un artículo…', 'Crítico: se esteriliza', ['Semicrítico: alcanza la desinfección', 'No crítico: alcanza la limpieza', 'Descartable'], 'El instrumental quirúrgico entra en tejidos estériles.', 'OPS, p. 55'],
+  [8, 'Para un tejido que se desgarra fácil, como el hígado, conviene una aguja…', 'De punta roma', ['Triangular cortante', 'Recta cortante', 'Espatulada'], 'Separa el tejido friable en vez de cortarlo.', 'Manual de suturas, p. 7'],
+  [9, 'Un Penrose es un drenaje…', 'Abierto', ['Cerrado con vacío', 'Con balón', 'Metálico'], 'Comunica la zona con el exterior. El Redon, en cambio, es cerrado.', 'Manual de suturas, p. 16'],
+  [14, 'El lavado quirúrgico de manos…', 'Reduce los microorganismos, pero no esteriliza la piel', ['Esteriliza la piel', 'Reemplaza a los guantes', 'Solo saca la suciedad visible'], 'La piel viva no se puede esterilizar: por eso se usan camisolín y guantes estériles.', 'Guerreiro, p. 5'],
+  [14, 'Al terminar la cirugía, primero te sacás…', 'El camisolín', ['Los guantes', 'El barbijo', 'El gorro'], 'Los guantes van después, sin que la mano desnuda toque su cara externa.', 'Guerreiro, p. 22 a 24']
 ];
+
+/* Con qué se cotejó. Las páginas son las impresas; en el apunte, las del PDF. */
+const FUENTES = {
+  OPS: 'Acosta-Gnass, S.; Andrade Stempliuk, V. de (2008) Manual de esterilización para centros de salud. OPS.',
+  'Manual de suturas': 'Manual sobre suturas, ligaduras, nudos y drenajes, para médicos residentes.',
+  Guerreiro: 'Guerreiro, N. Fundamentos de Instrumentación Quirúrgica I, unidad 3: Técnica aséptica. Apunte de clase; no es de la UBA, hasta donde se sabe.'
+};
 
 const WEB = 'https://fmed.uba.ar', PF = WEB + '/sites/default/files/2026-09/Programa%20';
 const PROGRAMA = {
@@ -183,6 +196,6 @@ const PROGRAMA = {
     ['Fisiología', ['Reyes Toso, C.; Linares, L. (2008) Fisiología aplicada a las ciencias de la salud. 2.ª edición. Librería de la Ciencia.', 'Guyton, A. (2022) Tratado de fisiología médica. Interamericana.']],
     ['Microbiología', ['Obligatoria: material de los docentes y del campus virtual.', 'Murray, P.; Rosenthal, K.; Pfaller, M. Microbiología médica. 9.ª edición. Elsevier.', 'OMS (2023) Manual de bioseguridad en el laboratorio. 4.ª edición.']]]
 };
-const D = { FUNCIONES, INSTRUMENTAL, MATERIAL, CIRUGIAS, SECUENCIAS, SUTURAS, UNIDADES, PREGUNTAS, PROGRAMA };
+const D = { FUNCIONES, INSTRUMENTAL, MATERIAL, CIRUGIAS, SECUENCIAS, SUTURAS, UNIDADES, PREGUNTAS, FUENTES, PROGRAMA };
 if (typeof window === 'undefined') globalThis.Datos = D; else window.Datos = D;
 }

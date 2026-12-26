@@ -2,7 +2,7 @@
 
 App para practicar instrumentación quirúrgica, siguiendo los temas de la Tecnicatura de la UBA. Funciona en el celular y en la computadora, y sin internet después de abrirla una vez.
 
-> **Primera versión.** El contenido no está revisado por un docente ni cotejado con los libros. Ver [PENDIENTES.md](PENDIENTES.md). No es una app oficial de la UBA.
+> **Primera versión.** El contenido no está revisado por un docente. Solo una parte de las preguntas se cotejó, y muestra su fuente ([docs/fuentes.md](docs/fuentes.md)). Ver [PENDIENTES.md](PENDIENTES.md). No es una app oficial de la UBA.
 
 ## Qué hace
 
