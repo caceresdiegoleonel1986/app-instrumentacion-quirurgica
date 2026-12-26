@@ -1,0 +1,26 @@
+# Corre en cada cambio: sintaxis, contenido y la app completa en el navegador.
+name: Controles
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Sintaxis y contenido
+        run: for f in public/*.js; do node --check "$f"; done; node tests/calculos.mjs
+      - name: App en el navegador
+        run: |
+          npm install --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+          node tests/servidor.mjs &
+          sleep 2
+          node tests/recorrido.mjs
