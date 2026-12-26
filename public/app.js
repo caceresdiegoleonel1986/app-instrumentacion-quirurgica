@@ -1,7 +1,7 @@
 'use strict';
 {
 const $ = (s) => document.querySelector(s), esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
-const D = window.Datos, C = window.Core, dib = window.Dibujo, An = window.Anatomia, Cl = window.Clases, Cs = window.Casos, L = An.LAMINAS, I = D.INSTRUMENTAL, IDS = Object.keys(I), el = (id) => (/^(Mango|Separador|Estilete|Histerómetro|Portaagujas|Periostótomo|Disector|Clamp|Abrebocas|Costótomo|Escariador)/.test(I[id][0]) ? 'el' : 'la'), NEURO = 15, nom = (id) => (I[id] || D.MATERIAL[id])[0], plu = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+const D = window.Datos, C = window.Core, dib = window.Dibujo, An = window.Anatomia, Cl = window.Clases, Cs = window.Casos, L = An.LAMINAS, I = D.INSTRUMENTAL, IDS = Object.keys(I), el = (id) => (/^(Mango|Separador|Estilete|Histerómetro|Portaagujas|Periostótomo|Disector|Clamp|Abrebocas|Costótomo|Escariador|Escoplo|Calibrador)/.test(I[id][0]) ? 'el' : 'la'), NEURO = 15, nom = (id) => (I[id] || D.MATERIAL[id])[0], plu = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 
 /* ---------- progreso: solo en este navegador ---------- */
 const SIM = { pide: 'que', voz: false, oido: false, reloj: false, imp: true }; // cómo pide el cirujano

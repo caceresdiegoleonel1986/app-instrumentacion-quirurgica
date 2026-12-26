@@ -12,7 +12,7 @@
 - [ ] 👤 Fotos reales del instrumental, propias o con permiso, para acompañar los dibujos.
 - [ ] 👤 Elegir nombre y dominio. "Mesa de Mayo" es provisorio y no se verificó como marca.
 
-- [ ] 👤 Lo que sigue sin fuente, para preguntar a un docente: el estilete, y dos imprevistos (te piden algo que no tenés; fibrilación con paletas internas). Todas las preguntas ya tienen fuente, varias de apuntes de cursos y no de la UBA. En cuatro imprevistos la fuente respalda la idea principal, no cada detalle.
+- [ ] 👤 Lo que sigue sin fuente, para preguntar a un docente: el estilete; de traumatología, las pinzas de Verbrugge, de reducción y de Bengolea, los separadores de Langenbeck y de Charnley y la sonda acanalada; y dos imprevistos (te piden algo que no tenés; fibrilación con paletas internas). Todas las preguntas ya tienen fuente, varias de apuntes de cursos y no de la UBA. En cuatro imprevistos la fuente respalda la idea principal, no cada detalle.
 - [ ] 👤 Preguntar el protocolo de pinchazos de la institución. La fuente usada es española y vieja: pide agua corriente sin restregar; en Argentina suele enseñarse agua y jabón.
 
 ## Mejoras posibles
