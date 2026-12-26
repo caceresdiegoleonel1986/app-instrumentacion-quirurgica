@@ -4,7 +4,7 @@
 
 ## Antes de que la usen estudiantes
 
-- [ ] 👤 Un docente o instrumentador matriculado revisa `datos.js`, `especialidades.js`, `clases.js`, `casos.js` y `anatomia.js` (en `public/`): respuestas, cirugías, clases, láminas, imprevistos, secuencias y suturas. Es lo más importante: ahora hay el doble de contenido.
+- [ ] 👤 Un docente o instrumentador matriculado revisa `datos.js`, `especialidades.js`, `clases.js`, `casos.js` y `anatomia.js` (en `public/`): respuestas, cirugías, clases, láminas, imprevistos, secuencias y suturas. Es lo más importante. Empezar por las 12 cirugías de la tercera tanda (tumor, aneurisma, hipófisis, craneosinostosis, rodilla, cruzado, manguito, tabique, colon, bazo, mamoplastia y trasplante renal): se apoyan en una sola fuente, que es un apunte.
 - [ ] 👤 Mostrarle a un instrumentador del lugar de práctica las señas del cirujano, el orden de la mesa por sectores y los imprevistos: cambian según el equipo. Las señas ya tienen fuente (Saldaña).
 - [ ] 👤 Probar el pedido con voz en varios teléfonos. La voz la pone cada navegador y se probó solo con una simulada.
 - [ ] 👤 Conseguir los apuntes de cátedra (son la bibliografía obligatoria) y los libros, y cotejar el resto del contenido. Lo cotejado hasta ahora está en `docs/fuentes.md`.
@@ -17,8 +17,9 @@
 
 ## Mejoras posibles
 
-- [ ] Más cirugías de Procedimientos Quirúrgicos I y II (hay 26). Faltan, entre otras, plástica, pediátrica y trasplantes (de donación y trasplante hay una clase y preguntas, no una cirugía paso a paso).
-- [ ] Neurocirugía: faltan tumores, aneurismas y vía transeptoesfenoidal como cirugías paso a paso: en el material de Diego se nombran, pero sin la técnica.
-- [ ] Parasitología: hay una clase y cuatro preguntas. Faltan cisticercosis, miasis y tunguiasis. Más láminas: rodilla, hombro y nariz.
+- [ ] 👤 Averiguar de qué institución son los apuntes *Técnicas quirúrgicas* (2021): los archivos no lo aclaran.
+- [ ] Más cirugías de Procedimientos Quirúrgicos I y II (hay 38). Plástica, infantil y trasplantes tienen una cada una. En los mismos apuntes hay técnicas que no se pasaron: Hartmann, prótesis de cadera parcial, luxación de hombro, trasplantes de hígado y corazón, rinoplastia y cirugía de los senos.
+- [ ] 👤 Faltan leer seis documentos propios que no estaban descargados: columna, colecistectomía laparoscópica, trauma e instrumental por especialidad.
+- [ ] Parasitología: hay una clase y cuatro preguntas. Faltan cisticercosis, miasis y tunguiasis.
 - [ ] Usuarios con Supabase: progreso en varios dispositivos sin pasar un archivo, y panel para docentes.
 - [ ] Reconocer con la cámara un instrumento real: hace falta un conjunto propio de fotos.
