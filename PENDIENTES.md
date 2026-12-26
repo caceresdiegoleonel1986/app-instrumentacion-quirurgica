@@ -5,6 +5,8 @@
 ## Antes de que la usen estudiantes
 
 - [ ] 👤 Un docente o instrumentador matriculado revisa `datos.js`, `especialidades.js`, `clases.js`, `casos.js` y `anatomia.js` (en `public/`): respuestas, cirugías, clases, láminas, imprevistos, secuencias y suturas. Es lo más importante. Empezar por las 12 cirugías de la tercera tanda (tumor, aneurisma, hipófisis, craneosinostosis, rodilla, cruzado, manguito, tabique, colon, bazo, mamoplastia y trasplante renal): se apoyan en una sola fuente, que es un apunte.
+- [ ] 👤 Que un docente juegue dos o tres cirugías en "Decidir vos" y diga si alguna decisión marcada como error se acepta en su equipo (orden de los pasos y qué se entrega).
+- [ ] 👤 Revisar las 39 preguntas nuevas de las unidades 1, 2, 3, 10 y 13. Las de la ley de instrumentadores son de la provincia de Buenos Aires, y las de profilaxis antibiótica siguen la guía SADI de 2017 (hay una de 2024 para comparar).
 - [ ] 👤 Mostrarle a un instrumentador del lugar de práctica las señas del cirujano, el orden de la mesa por sectores y los imprevistos: cambian según el equipo. Las señas ya tienen fuente (Saldaña).
 - [ ] 👤 Probar el pedido con voz en varios teléfonos. La voz la pone cada navegador y se probó solo con una simulada.
 - [ ] 👤 Conseguir los apuntes de cátedra (son la bibliografía obligatoria) y los libros, y cotejar el resto del contenido. Lo cotejado hasta ahora está en `docs/fuentes.md`.
