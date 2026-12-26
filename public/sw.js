@@ -1,5 +1,5 @@
 // Red primero; si no hay internet, la última copia. Así se puede practicar sin señal.
-const N = 'mesa-1', L = ['./', 'app.css', 'datos.js', 'core.js', 'dibujos.js', 'app.js', 'letra.woff', 'icono.svg', 'manifest.webmanifest'];
+const N = 'mesa-3', L = ['./', 'app.css', 'datos.js', 'core.js', 'dibujos.js', 'anatomia.js', 'clases.js', 'especialidades.js', 'casos.js', 'app.js', 'letra.woff', 'icono.svg', 'manifest.webmanifest'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(N).then((c) => c.addAll(L)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== N).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => { if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return; e.respondWith(fetch(e.request).then((r) => { if (r.ok) { const c = r.clone(); e.waitUntil(caches.open(N).then((x) => x.put(e.request, c))) } return r }).catch(() => caches.match(e.request, { ignoreSearch: true }).then((r) => r || Response.error()))) });

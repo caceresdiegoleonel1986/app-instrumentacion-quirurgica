@@ -4,7 +4,9 @@
 
 ## Antes de que la usen estudiantes
 
-- [ ] 👤 Un docente o instrumentador matriculado revisa `public/datos.js`: respuestas, cirugías, secuencias y suturas.
+- [ ] 👤 Un docente o instrumentador matriculado revisa `datos.js`, `especialidades.js`, `clases.js`, `casos.js` y `anatomia.js` (en `public/`): respuestas, cirugías, clases, láminas, imprevistos, secuencias y suturas. Es lo más importante: ahora hay el doble de contenido.
+- [ ] 👤 Cotejar las señas del cirujano, el orden de la mesa por sectores y los imprevistos sin fuente con un instrumentador del lugar de práctica: cambian según el equipo.
+- [ ] 👤 Probar el pedido con voz en varios teléfonos. La voz la pone cada navegador y se probó solo con una simulada.
 - [ ] 👤 Conseguir los apuntes de cátedra (son la bibliografía obligatoria) y los libros, y cotejar el resto del contenido. Lo cotejado hasta ahora está en `docs/fuentes.md`.
 - [ ] 👤 Permiso de autores o editorial antes de copiar textos o figuras. Los temas del programa se pueden seguir; el texto de los libros, no.
 - [ ] 👤 Fotos reales del instrumental, propias o con permiso, para acompañar los dibujos.
@@ -12,9 +14,8 @@
 
 ## Mejoras posibles
 
-- [ ] Más cirugías de Procedimientos Quirúrgicos I (hay 5) y de Procedimientos Quirúrgicos II (hay 1).
+- [ ] Más cirugías de Procedimientos Quirúrgicos I y II (hay 22). Faltan, entre otras, plástica, pediátrica y trasplantes.
 - [ ] Neurocirugía: faltan craneoplastia, tumores, aneurismas, vía transeptoesfenoidal y nervio periférico como cirugías paso a paso.
-- [ ] Anatomía, Fisiología y Microbiología.
-- [ ] Usuarios con Supabase: progreso en varios dispositivos y panel para docentes.
-- [ ] Disposición sobre la mesa: ubicar cada instrumento en su sector.
-- [ ] Pasaje contra reloj y con comandos de voz.
+- [ ] Parasitología, que está en el programa de Microbiología. Más láminas: columna, rodilla, hombro y nariz.
+- [ ] Usuarios con Supabase: progreso en varios dispositivos sin pasar un archivo, y panel para docentes.
+- [ ] Reconocer con la cámara un instrumento real: hace falta un conjunto propio de fotos.
