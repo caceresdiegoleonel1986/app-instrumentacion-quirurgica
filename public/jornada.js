@@ -3,7 +3,7 @@
 {
 /* Lo que puede pasar por una mala decisión. Se lee después de "Provocó:" o "Evitaste:". */
 const EFECTOS = {
-  latex: 'descubrir la alergia con la mesa llena de látex', reaccion: 'exponer a la paciente a una reacción alérgica grave', asp: 'quedarse sin aspiración en pleno sangrado',
+  latex: 'descubrir la alergia con la mesa llena de látex', reaccion: 'una reacción alérgica grave', asp: 'quedarse sin aspiración en pleno sangrado',
   esteril: 'operar con una caja sin prueba de esterilidad', oculto: 'ocultar un riesgo de infección que se podía tratar', recip: 'no tener dónde recibir el apéndice', asepsia: 'llevar microbios de tu mano a la herida',
   rotulo: 'tener dos líquidos iguales sin saber cuál es cuál', droga: 'usar un líquido equivocado', gasas: 'un recuento que no cierra', falso: 'dejar escrito un recuento falso', retenida: 'cerrar sin saber si quedó algo adentro',
   fuego: 'un incendio debajo de los campos', pausa: 'hacer la incisión sin el antibiótico', corte: 'un corte al pasar el bisturí', conta: 'mezclar lo contaminado con lo limpio', infeccion: 'cerrar la herida con instrumental contaminado',
@@ -17,7 +17,8 @@ const EFECTOS = {
   falta: 'que falte un tornillo con la herida abierta', broca: 'una broca partida adentro', tapa: 'una imagen que no muestra el hueso', plomo: 'recibir radiación sin protección', gatillo: 'un taladro que arranca solo', arco: 'contaminar el campo con el arco en C', lado: 'operar el tobillo sano',
   piel: 'lastimar la piel debajo del manguito', reloj: 'no saber cuánto lleva el torniquete', calor: 'quemar el hueso', largo: 'un tornillo de otra medida', metales: 'mezclar dos metales', registro: 'no saber qué implante lleva',
   clampes: 'no tener con qué cerrar el intestino', cartucho: 'llevar una grapadora que no se puede cargar', helado: 'que pierda calor', mesa: 'no tener nada limpio para cerrar', chupa: 'lastimar el intestino con la aspiración', vomito: 'no tener la aspiración lista al dormirlo',
-  turno: 'un cambio de turno sin recuento', derrame: 'que se derrame contenido del intestino', dispara: 'una grapadora que se dispara sola', grapas: 'grapas sueltas en la herida'
+  turno: 'un cambio de turno sin recuento', derrame: 'que se derrame contenido del intestino', dispara: 'una grapadora que se dispara sola', grapas: 'grapas sueltas en la herida',
+  marca: 'que falle el marcapasos', carro: 'dormir a alguien en riesgo sin la medicación de emergencia', ojos: 'que te salpique sangre en los ojos'
 };
 
 /* e: etapa. t: título. q: situación. op: [[respuesta, qué pasa, efecto que provoca]...], la correcta primero.
@@ -313,6 +314,54 @@ const hasta = (j, r, id) => { const n = {}; for (const p of camino(j, r).l) { if
 /* Una partida guardada puede ser de una versión anterior: se queda con lo que todavía existe. */
 const sana = (j, r) => Object.fromEntries(j.pasos.filter((p) => Number.isInteger(r?.[p.id]) && p.op[r[p.id]]).map((p) => [p.id, r[p.id]]));
 
+/* ---------- la guardia sorpresa: una cirugía al azar, con un dato que cambia la preparación ---------- */
+/* dato: reemplaza o suma una línea de la historia. en: cirugías donde puede tocar. Los pasos van al principio de su etapa, o al final con fin. */
+const LEIDO = { latex: 'Una alergia al látex', marcapasos: 'Un marcapasos', hipertermia: 'Una reacción grave a la anestesia en la familia', hepatitis: 'Una hepatitis B' };
+/* Las otras opciones son antecedentes que esta persona no tiene: hay que haber leído. En la apendicitis el látex ya está en la historia, así que no se ofrece. */
+const lectura = (k, c, por, fu) => ({ id: 'g-lee', e: 0, m: 'paciente', t: 'Lo que leíste', q: 'Ya no tenés la historia adelante. ¿Qué dato obliga a preparar algo distinto?', fu, op: [[LEIDO[c], por], ['Ninguno: preparo lo de siempre', 'Había uno, y se te pasó.', c === 'hipertermia' ? 'carro' : c === 'marcapasos' ? 'marca' : c], ...Object.keys(LEIDO).filter((x) => x !== c && !(k === 'apendice' && x === 'latex')).slice(0, 2).map((x) => [LEIDO[x], 'No estaba en la historia. Había otro dato, y se te pasó.', c === 'hipertermia' ? 'carro' : c === 'marcapasos' ? 'marca' : c])] });
+const CAMBIOS = {
+  latex: { en: ['cesarea', 'vesicula', 'tobillo', 'intestino'], dato: ['Alergias', 'Látex'], pasos: (x, k) => [
+    lectura(k, 'latex', 'Avisás al equipo y se prepara todo sin látex desde el principio.', 'Fuller, p. 312'),
+    { id: 'g-guantes', no: 'latex', e: 1, m: 'paciente', fin: 1, t: 'Los guantes del ayudante', q: 'Tu mesa no tiene látex. El ayudante llega apurado y abre un par de guantes comunes.', fu: 'Fuller, p. 312', op: [['Lo freno y le doy unos sin látex', 'Alcanza con que uno solo los use para tener un problema.'], ['Lo dejo: él no toca la herida', 'La va a tocar en diez minutos.', 'reaccion'], ['Que se ponga otros encima', 'El látex sigue ahí, y el de arriba se puede romper.', 'reaccion'], ['Se lo digo al terminar', 'Para entonces ya pasó.', 'reaccion']] },
+    { id: 'g-son', si: 'latex', e: 2, m: 'paciente', t: '"¿Esos guantes son de látex?"', q: `${x} mira tu mesa y pregunta. Sí, son de látex, y no son lo único.`, fu: 'Fuller, p. 312', op: [['Freno, y se cambia todo lo que tenga látex', 'Hay demora y otra mesa que armar, pero a tiempo.'], [`Le digo a ${x} que no pasa nada`, 'Una alergia verdadera al látex puede ser mortal.', 'reaccion'], ['Me enjuago los guantes', 'El látex es el guante, no el polvo.', 'reaccion'], ['Cambio solo los míos', 'La herida la tocan todos.', 'reaccion']] }] },
+  marcapasos: { en: ['vesicula', 'intestino'], dato: ['Corazón', 'Tiene un marcapasos'], pasos: (x, k) => [
+    lectura(k, 'marcapasos', 'El electrobisturí puede hacerlo fallar. Avisás al equipo.', 'Fuller, p. 414'),
+    { id: 'g-modelo', no: 'marca', e: 2, m: 'seguro', t: 'El marcapasos', q: 'Hoy se usa electrobisturí. ¿Qué tiene que estar resuelto antes de empezar?', fu: 'Fuller, p. 414', op: [['Qué modelo es, dónde está y qué indica el protocolo', 'A veces hay que consultar al fabricante. Lo definen anestesia y el equipo antes de cortar.'], ['Nada: el marcapasos se arregla solo', 'La corriente lo puede confundir.', 'marca'], ['Que la placa quede encima del marcapasos', 'Llevás la corriente justo ahí.', 'marca'], ['Se ve si aparece un problema', 'Con el abdomen abierto es peor momento.', 'marca']] },
+    { id: 'g-pulso', si: 'marca', e: 3, m: 'seguro', t: 'El pulso se altera', q: `Cada vez que usan el electrobisturí, el monitor muestra latidos raros. Te acordás: ${x} tiene un marcapasos.`, fu: 'Fuller, p. 414', op: [['Lo digo ya y se deja de usar', 'Los latidos vuelven a ser normales. Anestesia y el equipo deciden cómo seguir.'], ['Espero a ver si se repite', 'Ya se repitió.'], ['Que suban la potencia para terminar antes', 'Lo empeora.'], ['Digo que es el cable del monitor', 'No lo sabés, y tenés un dato que ellos no.']] }] },
+  hipertermia: { en: ['apendice', 'vesicula', 'intestino'], dato: ['Familia', 'Un hermano tuvo hipertermia maligna con una anestesia'], pasos: (x, k) => [
+    lectura(k, 'hipertermia', 'Es la hipertermia maligna, y viene de familia. Avisás a anestesia.', 'Fuller, p. 251'),
+    { id: 'g-carro', no: 'carro', e: 1, m: 'prep', fin: 1, t: 'El carro de emergencia', q: 'Hay uno para hipertermia maligna. ¿Dónde tiene que estar?', fu: 'Fuller, p. 251', op: [['En la sala, revisado y con la medicación', 'Lleva dantroleno y lo necesario para enfriar. Si hace falta, es en segundos.'], ['En su lugar de siempre, en otro piso', 'Está demasiado lejos.', 'carro'], ['En la sala, sin abrirlo ni mirarlo', 'Puede faltar justo la medicación.', 'carro'], ['No hace falta: es raro', 'En esta familia ya pasó.', 'carro']] },
+    { id: 'g-falta', si: 'carro', e: 2, m: 'prep', t: 'Anestesia pregunta', q: 'Antes de dormir a nadie, anestesia pregunta: "Con ese antecedente, ¿está el carro de hipertermia maligna?". No está.', fu: 'Fuller, p. 251', op: [['Lo digo, y no se empieza hasta que llegue revisado', 'Diez minutos de espera. Dormir sin eso era un riesgo enorme.'], ['Digo que sí y lo mando a buscar', 'Anestesia decide creyendo algo que no es cierto.'], ['Digo que es muy raro', 'Con ese antecedente, no tanto.'], ['Digo que lo pida si pasa algo', 'Si pasa, no hay tiempo.']] },
+    { id: 'g-crisis', e: 2, m: 'paciente', t: 'Por si acaso', q: 'Repasan qué haría cada uno si le subiera la temperatura de golpe. ¿Qué te toca?', fu: 'Fuller, p. 251 y 261', op: [['Seguir estéril, proteger la herida y recibir solución fría', 'El equipo frena la cirugía y enfría. Vos cuidás el campo. Hoy no hizo falta.'], ['Salir a buscar hielo', 'Dejás la herida sin nadie. Lo trae el circulante.'], ['Dar la medicación', 'La da anestesia.'], ['Desarmar la mesa', 'Hay que poder cerrar rápido.']] }] },
+  hepatitis: { en: ['apendice', 'cesarea', 'vesicula', 'tobillo', 'intestino'], dato: ['Infecciones', 'Hepatitis B'], pasos: (x) => [
+    { id: 'g-cuido', e: 1, m: 'seguro', t: 'Cómo te protegés', q: `Te acordás de que ${x} tiene hepatitis B. ¿Qué te ponés?`, fu: 'Fuller, p. 309', op: [['Guantes, barbijo y antiparras, como con cualquier paciente', 'La sangre de todos se trata igual: mucha gente no sabe que tiene una infección.'], ['Lo mismo, sin antiparras: se empañan', 'Los ojos quedan sin protección.', 'ojos'], ['Todo doble, y mañana lo normal', 'Mañana puede haber alguien con lo mismo que no lo sepa.'], ['Nada especial, y toco lo menos posible', 'Así tampoco ayudás, y la sangre salta igual.', 'ojos']] },
+    { id: 'g-salpica', si: 'ojos', e: 3, m: 'seguro', t: 'Una salpicadura', q: 'Te salta sangre a un ojo.', op: [['Aviso, me reemplazan, me lavo con mucha agua y lo informo', 'Te atienden enseguida. Con antiparras no pasaba nada.'], ['Parpadeo y sigo', 'Cada minuto cuenta.'], ['Me seco con la manga', 'Lo extendés, y contaminás el camisolín.'], ['Lo informo mañana', 'El tratamiento funciona mejor cuanto antes empieza.']] }] }
+};
+const TRABAJO = ['Docente', 'Taxista', 'Comerciante', 'Electricista', 'Contable', 'Pianista'], VIVE = ['Su hermana', 'Sus hijos', 'Su pareja', 'Dos amigas'];
+const TOCAN = Object.keys(JORNADAS).map((k) => [k, Object.keys(CAMBIOS).filter((c) => CAMBIOS[c].en.includes(k))]);
+/* antes: la guardia anterior, para que no toque dos veces seguidas la misma cirugía. */
+const sortea = (antes, azar = Math.random) => { const de = (l) => l[Math.floor(azar() * l.length)], [k, cs] = de(TOCAN.filter(([k]) => k !== antes)); return { k, c: de(cs), d: [de(TRABAJO), de(VIVE)] } };
+/* Arma el caso. Si lo guardado es de otra versión y ya no existe, devuelve null. */
+const arma = (g) => { const j = JORNADAS[g?.k], x = CAMBIOS[g?.c]; if (!j || !x?.en.includes(g.k) || !Array.isArray(g.d)) return null;
+  const mas = x.pasos(j.quien, g.k), [k, v] = x.dato, hay = j.datos.some(([a]) => a === k);
+  return { ...j, k: g.k, cambio: x.dato, datos: [...(hay ? j.datos.map((d) => (d[0] === k ? [k, v] : d)) : [...j.datos, [k, v]]), ['Trabajo', g.d[0]], ['Vive con', g.d[1]]],
+    pasos: j.etapas.flatMap((_, e) => [...mas.filter((p) => p.e === e && !p.fin), ...j.pasos.filter((p) => p.e === e), ...mas.filter((p) => p.e === e && p.fin)]) } };
+
+/* ---------- en qué fallás más ---------- */
+/* Tema: nombre y clase para repasarlo. */
+const TEMAS = { prep: ['Preparar la sala y los equipos', 'Tu lugar en el equipo'], esteril: ['Cuidar lo estéril', 'Qué es estéril y qué no'], cuenta: ['Recuentos', 'El recuento'], paciente: ['Cuidar a la persona', 'Cada paciente es distinto'], instr: ['Qué entregar y cuándo', 'Las familias del instrumental'], seguro: ['Filos, energía y tu protección', 'Entregar bien'], registro: ['Avisar, rotular y registrar', 'Tu lugar en el equipo'] };
+const DE = {
+  apendice: { prep: 'sala material mayo mesa lavado', esteril: 'caja manos guante recibe sucio lava curacion', cuenta: 'cuenta recuento', paciente: 'historia identidad duerme posicion pausa traslado', instr: 'bisturi sangra separa toma base cose borde', seguro: 'piel pase filos', registro: 'liquidos pieza salida' },
+  cesarea: { prep: 'dos cordonkit tubuladura fuente orden', cuenta: 'perdida cuando cuentautero otravez', paciente: 'tambalea contarle cojin charla cunacaliente encima piernas', instr: 'aponeurosis vejiga liquido nace alumbra contrae labios hilo', seguro: 'retira bulto', registro: 'presentan antes tubos pulseras mancha' },
+  vesicula: { prep: 'plan tanque resorte blancos tibia aparta lente', esteril: 'cubeta', cuenta: 'contar entra cierra', paciente: 'hernia medias ecografia apoya inclina despega hombro', instr: 'mira tracciona diseca convierte higado arteria', seguro: 'gancho cables placa purga potencia punzones', registro: 'calculo piedras relevo' },
+  tobillo: { prep: 'rejilla mecha apoyo', esteril: 'enfunda cayo', cuenta: 'cuenta cierran', paciente: 'cual acolcha chorrea pausan esmarch miran', instr: 'sosten perfora moja largo metal vuelve ferula', seguro: 'plomado seguro mirar pinchan', registro: 'hora catorce sello noventa' },
+  intestino: { prep: 'caja cartucho poole', esteril: 'mesas protege tramo sucia limpio', cuenta: 'apuro relevo6 hueco', paciente: 'tibio lleno destapado pausar manta', instr: 'toma vasos cierra2 planos', seguro: 'pasa filosos', registro: 'frasco cuentan' }
+};
+for (const [k, ts] of Object.entries(DE)) { JORNADAS[k].k = k; for (const [m, ids] of Object.entries(ts)) for (const id of ids.split(' ')) JORNADAS[k].pasos.find((p) => p.id === id).m = m }
+/* Suma una cirugía terminada: por tema, cuántas mal y cuántas en total. Igual que la nota, no cuenta lo que apareció por un error. */
+const suma = (tem, j, r) => { const n = { ...tem }; for (const p of camino(j, r).l) if (!p.si && r[p.id] !== undefined) { const [a, b] = n[p.m] || [0, 0]; n[p.m] = [a + (r[p.id] ? 1 : 0), b + 1] } return n };
+const flojo = (tem) => Object.entries(tem || {}).filter(([k, v]) => TEMAS[k] && v[0] > 0).sort((a, b) => b[1][0] / b[1][1] - a[1][0] / a[1][1] || b[1][0] - a[1][0]).slice(0, 3);
+
 /* ---------- la sala, que cambia con cada etapa ---------- */
 const { r, c, t, p, cara, gorro, barbijo, PIEL, GUANTE, BATA, CAMPO, METAL } = (typeof window === 'undefined' || !window.document ? globalThis : window).Casos.PINCEL;
 const pon = (s, x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})">${s}</g>`;
@@ -383,6 +432,6 @@ SALAS.intestino = [
 /* hay: lo que ya se provocó. La cuna térmica se ve encendida solo si se la prendió. */
 const Sala = (e, k, hay, ve) => { const s = (SALAS[k] || SALAS)[e]; return `<svg class="lam escena sala" viewBox="0 0 480 256" role="img" aria-label="${ve ? s[0].replace(/muestra [^.:,]*/, ve === 'blanco' ? 'está blanco' : 'está negro') : s[0]}">${r(0, 0, 480, 214, '#dcebe9', 0)}${r(0, 214, 480, 42, '#b7cecb', 0)}${s[1](!hay?.has('cuna'), ve)}</svg>` };
 
-const X = { JORNADAS, EFECTOS, varios, camino, nota, evita, hasta, sana, Sala };
+const X = { JORNADAS, EFECTOS, varios, camino, nota, evita, hasta, sana, Sala, CAMBIOS, TEMAS, sortea, arma, suma, flojo };
 if (typeof window === 'undefined' || !window.document) globalThis.Jornada = X; else window.Jornada = X;
 }

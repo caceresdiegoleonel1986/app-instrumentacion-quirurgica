@@ -25,6 +25,7 @@ const deMesa = (c) => [...new Set(c.p.flatMap((x) => x[2]))].filter((x) => x !==
 const num = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
 const une = (a, b) => { const o = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : {}), s = { ...a }; b = o(b);
   for (const k of ['i', 'q', 'a', 't']) { s[k] = { ...a[k] }; for (const [id, v] of Object.entries(o(b[k]))) if (Array.isArray(v) && v.length === 2 && num(v[0], 0, DIAS.length - 1) && num(v[1], 0, 1e6) && (!s[k][id] || v[0] > s[k][id][0])) s[k][id] = [v[0], v[1]] }
+  if (b.tem) { s.tem = { ...a.tem }; for (const [id, v] of Object.entries(o(b.tem))) if (Array.isArray(v) && v.length === 2 && num(v[1], 1, 1e6) && num(v[0], 0, v[1]) && !(s.tem[id]?.[1] >= v[1])) s.tem[id] = [v[0], v[1]] }
   s.j = { ...a.j }; for (const [id, v] of Object.entries(o(b.j))) if (num(v?.mejor, 0, 100) && num(v?.veces, 0, 1e6)) s.j[id] = { mejor: Math.max(v.mejor, s.j[id]?.mejor ?? 0), veces: Math.max(v.veces, s.j[id]?.veces ?? 0) };
   s.dias = [...new Set([...a.dias, ...(Array.isArray(b.dias) ? b.dias.filter((x) => num(x, 0, 1e6)) : [])])].sort((x, y) => x - y).slice(-400); return s };
 /* Plan hasta el examen: cuántas tareas tocan hoy. Los dos últimos días quedan para repasar, si hay lugar. */

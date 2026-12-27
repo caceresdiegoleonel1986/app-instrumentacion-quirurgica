@@ -17,7 +17,7 @@
 
 ## Mejoras posibles
 
-- [ ] Cirugía completa: hoy están la apendicectomía, la cesárea, la vesícula, la fractura de tobillo y la resección de intestino. Para después: una guardia sorpresa, que elige una sin avisar y cambia datos del paciente. Sumar otras es escribir su caso en `public/jornada.js`; la app ya las muestra sola.
+- [ ] Cirugía completa: hoy están la apendicectomía, la cesárea, la vesícula, la fractura de tobillo y la resección de intestino. Sumar otras es escribir su caso en `public/jornada.js`; la app ya las muestra sola.
 - [ ] Más cirugías de Procedimientos Quirúrgicos I y II (hay 32). Faltan, entre otras, más de plástica y pediátrica (hay una de cada una), colon, ginecología por vía baja y trasplantes (de donación y trasplante hay una clase y preguntas, no una cirugía paso a paso).
 - [ ] Parasitología: hay una clase y cuatro preguntas. Faltan cisticercosis, miasis y tunguiasis. Más láminas: hombro, nariz y oído.
 - [ ] Usuarios con Supabase: progreso en varios dispositivos sin pasar un archivo, y panel para docentes.
