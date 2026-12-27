@@ -11,7 +11,7 @@ App para practicar instrumentación quirúrgica, siguiendo los temas de la Tecni
 - **Anatomía:** 20 láminas para tocar (abdomen, tórax, corazón, vía urinaria, cadera, rodilla, pierna, mano, cuello, boca, ojo, mama, cabeza, vértebra y otras) y un ejercicio para ubicar cada parte.
 - **Cirugías:** 32, de nueve especialidades. Cada una tiene ficha previa, elección del material, mesa ordenada por sectores y pasaje paso a paso.
 - **El pasaje se puede hacer más difícil:** el cirujano cuenta qué pasa o pide por el nombre, con voz (la del navegador) o sin ver el texto, contra reloj y con imprevistos en el medio.
-- **Cirugía completa:** una apendicectomía, una cesárea, una vesícula que empieza por laparoscopía y termina abierta, y una fractura de tobillo, desde la sala vacía hasta que el paciente se va. Lo que se decide al principio puede volver más tarde (si no se probó la aspiración, falla cuando sangra). Al final, una línea de tiempo muestra cada decisión, lo que provocó y lo que convenía, y se puede volver a decidir desde cualquier error.
+- **Cirugía completa:** una apendicectomía, una cesárea, una vesícula que empieza por laparoscopía y termina abierta, una fractura de tobillo y una resección de intestino de urgencia, desde la sala vacía hasta que el paciente se va. Lo que se decide al principio puede volver más tarde (si no se probó la aspiración, falla cuando sangra). Al final, una línea de tiempo muestra cada decisión, lo que provocó y lo que convenía, y se puede volver a decidir desde cualquier error.
 - **En el quirófano:** 17 imprevistos con la consecuencia de cada decisión, una escena con fallas para encontrar, recuento y posiciones.
 - **Plan hasta el examen:** se pone la fecha y reparte lo que falta por día.
 - **Instrumental:** 68 instrumentos dibujados, con buscador, función, cómo reconocerlos y con cuáles se confunden. Ejercicios de agujas, hilos y señas.
@@ -37,6 +37,6 @@ tests/             pruebas del contenido y recorrido en el navegador
 docs/fuentes.md    de dónde salió cada cosa
 ```
 
-Probar: `node tests/calculos.mjs`, y con `node tests/servidor.mjs` abierto, `node tests/recorrido.mjs` (con una palabra al final corre solo esa parte). Al cambiar algo de `public/`, subir el número de `mesa-17` en `sw.js` para que llegue a quienes ya la instalaron.
+Probar: `node tests/calculos.mjs`, y con `node tests/servidor.mjs` abierto, `node tests/recorrido.mjs` (con una palabra al final corre solo esa parte). Al cambiar algo de `public/`, subir el número de `mesa-18` en `sw.js` para que llegue a quienes ya la instalaron.
 
 Publicar: Cloudflare Pages, carpeta `public`, sin comando de compilación. No usa base de datos: el progreso queda en cada navegador.
